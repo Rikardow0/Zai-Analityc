@@ -1,0 +1,346 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== GLOBAL PRIMITIVES ====================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isStringInRange(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function ownsParentProfile(userId, profileId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/profiles/$(profileId))
+        && get(/databases/$(database)/documents/users/$(userId)/profiles/$(profileId)).data.ownerId == request.auth.uid;
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidUserAccount(data, userId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && isStringInRange(data.displayName, 1, 120)
+        && isStringInRange(data.email, 3, 254)
+        && (!('photoURL' in data) || isStringInRange(data.photoURL, 0, 500))
+        && data.activeProfileId is string
+        && data.activeProfileId.size() <= 128
+        && data.activeProfileId.matches('^[a-zA-Z0-9_\\-]*$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFinancialProfile(data, userId, profileId) {
+      return data.id is string
+        && data.id == profileId
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && isStringInRange(data.name, 1, 80)
+        && data.profileType in ['Personal', 'Negocio', 'Familia', 'Inversiones']
+        && data.currencyCode in ['USD', 'EUR', 'MXN', 'COP', 'ARS', 'CLP', 'PEN']
+        && data.currencySymbol in ['$', '€', 'S/']
+        && data.monthlyIncomeGoal is number
+        && data.monthlyIncomeGoal >= 0
+        && isStringInRange(data.bananaNotes, 0, 2000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFinancialRecord(data, userId, profileId, recordId) {
+      return data.id is string
+        && data.id == recordId
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.profileId is string
+        && data.profileId == profileId
+        && isValidId(data.profileId)
+        && data.module in ['presupuestos', 'activos', 'pasivos', 'patrimonios', 'trading', 'objetivos']
+        && isStringInRange(data.fecha, 0, 20)
+        && isStringInRange(data.hora, 0, 10)
+        && isStringInRange(data.title, 1, 140)
+        && isStringInRange(data.category, 0, 80)
+        && isStringInRange(data.status, 0, 40)
+        && data.primaryAmount is number
+        && data.secondaryAmount is number
+        && data.rateOrPlan is number
+        && isStringInRange(data.metaLabel, 0, 120)
+        && isStringInRange(data.plannedDate, 0, 20)
+        && isStringInRange(data.actualDate, 0, 20)
+        && isStringInRange(data.extraTag, 0, 40)
+        && isStringInRange(data.notas, 0, 1000)
+        && isStringInRange(data.attachmentName, 0, 200)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAutofillTemplate(data, userId, profileId, templateId) {
+      return data.id is string
+        && data.id == templateId
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.profileId is string
+        && data.profileId == profileId
+        && isValidId(data.profileId)
+        && isStringInRange(data.name, 1, 80)
+        && data.ruleAssetMin is number
+        && data.ruleAssetMax is number
+        && data.ruleLiabilityMin is number
+        && data.ruleLiabilityMax is number
+        && isStringInRange(data.ruleTradingAssets, 0, 300)
+        && isStringInRange(data.ruleIncomeConcepts, 0, 300)
+        && isStringInRange(data.ruleBudgetCategories, 0, 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ==================== USER ACCOUNTS (STRICT PII ISOLATION) ====================
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && incoming().keys().hasAll(['uid', 'displayName', 'email', 'activeProfileId', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'activeProfileId', 'createdAt', 'updatedAt'])
+        && isValidUserAccount(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['activeProfileId', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'activeProfileId', 'updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(userId);
+
+      // ==================== FINANCIAL PROFILES ====================
+      match /profiles/{profileId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(profileId)
+          && existing().ownerId == request.auth.uid;
+
+        allow list: if isOwner(userId)
+          && isValidId(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(profileId)
+          && incoming().keys().hasAll([
+            'id', 'ownerId', 'name', 'profileType', 'currencyCode', 'currencySymbol',
+            'monthlyIncomeGoal', 'bananaNotes', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'id', 'ownerId', 'name', 'profileType', 'currencyCode', 'currencySymbol',
+            'monthlyIncomeGoal', 'bananaNotes', 'createdAt', 'updatedAt'
+          ])
+          && isValidFinancialProfile(incoming(), userId, profileId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(profileId)
+          && isValidFinancialProfile(incoming(), userId, profileId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'profileType', 'currencyCode', 'currencySymbol', 'monthlyIncomeGoal', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['bananaNotes', 'updatedAt'])
+          );
+
+        allow delete: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(profileId)
+          && existing().ownerId == request.auth.uid;
+
+        // ==================== FINANCIAL RECORDS ====================
+        match /records/{recordId} {
+          allow get: if isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && isValidId(recordId)
+            && existing().ownerId == request.auth.uid
+            && existing().profileId == profileId;
+
+          allow list: if isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && resource.data.ownerId == request.auth.uid
+            && resource.data.profileId == profileId;
+
+          allow create: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && isValidId(recordId)
+            && incoming().keys().hasAll([
+              'id', 'ownerId', 'profileId', 'module', 'fecha', 'hora', 'title',
+              'category', 'status', 'primaryAmount', 'secondaryAmount', 'rateOrPlan',
+              'metaLabel', 'plannedDate', 'actualDate', 'extraTag', 'notas',
+              'attachmentName', 'createdAt', 'updatedAt'
+            ])
+            && incoming().keys().hasOnly([
+              'id', 'ownerId', 'profileId', 'module', 'fecha', 'hora', 'title',
+              'category', 'status', 'primaryAmount', 'secondaryAmount', 'rateOrPlan',
+              'metaLabel', 'plannedDate', 'actualDate', 'extraTag', 'notas',
+              'attachmentName', 'createdAt', 'updatedAt'
+            ])
+            && isValidFinancialRecord(incoming(), userId, profileId, recordId)
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && ownsParentProfile(userId, profileId);
+
+          allow update: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && isValidId(recordId)
+            && isValidFinancialRecord(incoming(), userId, profileId, recordId)
+            && incoming().id == existing().id
+            && incoming().ownerId == existing().ownerId
+            && incoming().profileId == existing().profileId
+            && incoming().module == existing().module
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && (
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'fecha', 'hora', 'title', 'category', 'status', 'primaryAmount',
+                'secondaryAmount', 'rateOrPlan', 'metaLabel', 'plannedDate',
+                'actualDate', 'extraTag', 'notas', 'attachmentName', 'updatedAt'
+              ])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['secondaryAmount', 'status', 'updatedAt'])
+              || incoming().diff(existing()).affectedKeys().hasOnly(['secondaryAmount', 'status', 'actualDate', 'extraTag', 'updatedAt'])
+            )
+            && ownsParentProfile(userId, profileId);
+
+          allow delete: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && isValidId(recordId)
+            && existing().ownerId == request.auth.uid
+            && existing().profileId == profileId
+            && ownsParentProfile(userId, profileId);
+        }
+
+        // ==================== AUTOFILL TEMPLATES ====================
+        match /templates/{templateId} {
+          allow get: if isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && isValidId(templateId)
+            && existing().ownerId == request.auth.uid
+            && existing().profileId == profileId;
+
+          allow list: if isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && resource.data.ownerId == request.auth.uid
+            && resource.data.profileId == profileId;
+
+          allow create: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && isValidId(templateId)
+            && incoming().keys().hasAll([
+              'id', 'ownerId', 'profileId', 'name', 'ruleAssetMin', 'ruleAssetMax',
+              'ruleLiabilityMin', 'ruleLiabilityMax', 'ruleTradingAssets',
+              'ruleIncomeConcepts', 'ruleBudgetCategories', 'createdAt', 'updatedAt'
+            ])
+            && incoming().keys().hasOnly([
+              'id', 'ownerId', 'profileId', 'name', 'ruleAssetMin', 'ruleAssetMax',
+              'ruleLiabilityMin', 'ruleLiabilityMax', 'ruleTradingAssets',
+              'ruleIncomeConcepts', 'ruleBudgetCategories', 'createdAt', 'updatedAt'
+            ])
+            && isValidAutofillTemplate(incoming(), userId, profileId, templateId)
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && ownsParentProfile(userId, profileId);
+
+          allow update: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && isValidId(templateId)
+            && isValidAutofillTemplate(incoming(), userId, profileId, templateId)
+            && incoming().id == existing().id
+            && incoming().ownerId == existing().ownerId
+            && incoming().profileId == existing().profileId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'ruleAssetMin', 'ruleAssetMax', 'ruleLiabilityMin',
+              'ruleLiabilityMax', 'ruleTradingAssets', 'ruleIncomeConcepts',
+              'ruleBudgetCategories', 'updatedAt'
+            ])
+            && ownsParentProfile(userId, profileId);
+
+          allow delete: if isVerifiedUser()
+            && isOwner(userId)
+            && isValidId(userId)
+            && isValidId(profileId)
+            && isValidId(templateId)
+            && existing().ownerId == request.auth.uid
+            && existing().profileId == profileId
+            && ownsParentProfile(userId, profileId);
+        }
+      }
+    }
+  }
+}

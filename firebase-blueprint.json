@@ -1,0 +1,316 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private Google-authenticated user account metadata and active profile pointer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "activeProfileId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "activeProfileId", "createdAt", "updatedAt"]
+    },
+    "FinancialProfile": {
+      "title": "FinancialProfile",
+      "description": "Independent financial workspace profile owned by a Google account (e.g. Personal, Negocio, Familia).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "profileType": {
+          "type": "string",
+          "enum": ["Personal", "Negocio", "Familia", "Inversiones"]
+        },
+        "currencyCode": {
+          "type": "string",
+          "enum": ["USD", "EUR", "MXN", "COP", "ARS", "CLP", "PEN"]
+        },
+        "currencySymbol": {
+          "type": "string",
+          "enum": ["$", "€", "S/"]
+        },
+        "monthlyIncomeGoal": {
+          "type": "number"
+        },
+        "bananaNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "profileType",
+        "currencyCode",
+        "currencySymbol",
+        "monthlyIncomeGoal",
+        "bananaNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinancialRecord": {
+      "title": "FinancialRecord",
+      "description": "Unified financial entry belonging to a specific user profile across presupuestos, activos, pasivos, patrimonios, trading, and objetivos.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "module": {
+          "type": "string",
+          "enum": ["presupuestos", "activos", "pasivos", "patrimonios", "trading", "objetivos"]
+        },
+        "fecha": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "hora": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "primaryAmount": {
+          "type": "number"
+        },
+        "secondaryAmount": {
+          "type": "number"
+        },
+        "rateOrPlan": {
+          "type": "number"
+        },
+        "metaLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "plannedDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "actualDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "extraTag": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notas": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "profileId",
+        "module",
+        "fecha",
+        "hora",
+        "title",
+        "category",
+        "status",
+        "primaryAmount",
+        "secondaryAmount",
+        "rateOrPlan",
+        "metaLabel",
+        "plannedDate",
+        "actualDate",
+        "extraTag",
+        "notas",
+        "attachmentName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AutofillTemplateDoc": {
+      "title": "AutofillTemplateDoc",
+      "description": "Custom simulation and autofill rule template owned by a user profile.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "ruleAssetMin": {
+          "type": "number"
+        },
+        "ruleAssetMax": {
+          "type": "number"
+        },
+        "ruleLiabilityMin": {
+          "type": "number"
+        },
+        "ruleLiabilityMax": {
+          "type": "number"
+        },
+        "ruleTradingAssets": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ruleIncomeConcepts": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ruleBudgetCategories": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "profileId",
+        "name",
+        "ruleAssetMin",
+        "ruleAssetMax",
+        "ruleLiabilityMin",
+        "ruleLiabilityMax",
+        "ruleTradingAssets",
+        "ruleIncomeConcepts",
+        "ruleBudgetCategories",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private Google user account document containing PII (email) and active profile pointer; strictly owner-only."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/FinancialProfile" },
+      "description": "Independent financial profiles belonging to a Google account."
+    },
+    "/users/{userId}/profiles/{profileId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/FinancialRecord" },
+      "description": "Financial records (presupuestos, activos, pasivos, patrimonios, trading, objetivos) scoped to a specific profile."
+    },
+    "/users/{userId}/profiles/{profileId}/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/AutofillTemplateDoc" },
+      "description": "Custom autofill simulation templates scoped to a specific profile."
+    }
+  }
+}

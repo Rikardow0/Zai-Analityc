@@ -1,0 +1,6 @@
+{
+  "name": "Zai Analytics",
+  "description": "No recolectamos datos. Forjamos estrategias. Plataforma offline de presupuestos, finanzas personales, patrimonio, inversiones y simuladores económicos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

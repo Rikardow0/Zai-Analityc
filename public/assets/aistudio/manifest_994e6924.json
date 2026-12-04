@@ -1,0 +1,41 @@
+{
+  "name": "Zai Analytics",
+  "short_name": "Zai",
+  "description": "No recolectamos datos. Forjamos estrategias. Finanzas personales offline.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0f1412",
+  "theme_color": "#0f1412",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "url": "./index.html#dashboard"
+    },
+    {
+      "name": "Registrar activo",
+      "short_name": "Activo",
+      "url": "./index.html#activos"
+    }
+  ]
+}

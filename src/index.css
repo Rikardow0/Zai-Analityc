@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-zai-bg: #0f1412;
+  --color-zai-card: #17201c;
+  --color-zai-surface: #1d2823;
+  --color-zai-primary: #2e453a;
+  --color-zai-accent: #bfdd31;
+  --color-zai-gold: #d9a324;
+  --color-zai-text: #e3ece8;
+  --color-zai-muted: #98aba2;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-kanji: "Noto Sans JP", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #0f1412;
+    color: #e3ece8;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+  }
+
+  body {
+    background-color: #0f1412;
+    color: #e3ece8;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #17201c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a4f45;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #bfdd31;
+  }
+}
+
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

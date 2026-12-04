@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f1412"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#2e453a" stroke-width="10"/>
+  <circle cx="256" cy="256" r="136" fill="none" stroke="#bfdd31" stroke-width="4"/>
+  <text x="256" y="314" font-family="'Noto Sans JP','Hiragino Sans',sans-serif" font-size="172" font-weight="800" fill="#d9a324" text-anchor="middle">財</text>
+  <circle cx="352" cy="160" r="16" fill="#bfdd31"/>
+</svg>
