@@ -6,10 +6,22 @@ import { FirebaseProvider } from './contexts/FirebaseContext.tsx';
 import './index.css';
 
 if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-  try {
-    registerSW({ immediate: true });
-  } catch (err) {
-    console.warn('Service worker registration skipped:', err);
+  if (import.meta.env.PROD) {
+    try {
+      registerSW({
+        immediate: true,
+        onNeedRefresh() {
+          window.location.reload();
+        },
+      });
+    } catch (err) {
+      console.warn('Service worker registration skipped:', err);
+    }
+  } else {
+    navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+      .catch(() => {});
   }
 }
 

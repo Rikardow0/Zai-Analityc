@@ -19,18 +19,25 @@ import {
   Briefcase,
   Home,
   User as UserIcon,
+  HardDrive,
+  Cloud,
+  Loader2,
 } from 'lucide-react';
 import type { FinancialProfile, ProfileType, TabId, UserAccount } from '../types/finance';
+import type { StorageMode } from '../services/localWorkspaceService';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface SidebarProps {
   activeTab: TabId;
   onSelectTab: (tab: TabId) => void;
+  storageMode: StorageMode;
+  signingIn: boolean;
   userAccount: UserAccount | null;
   profiles: FinancialProfile[];
   activeProfile: FinancialProfile | null;
   onSwitchProfile: (profileId: string) => void;
   onOpenProfileManager: () => void;
+  onLinkGoogle: () => void;
   onSignOut: () => void;
   onOpenExcel: () => void;
   onRequestReset: () => void;
@@ -72,11 +79,14 @@ function getInitials(name: string): string {
 export const Sidebar: React.FC<SidebarProps> = ({
   activeTab,
   onSelectTab,
+  storageMode,
+  signingIn,
   userAccount,
   profiles,
   activeProfile,
   onSwitchProfile,
   onOpenProfileManager,
+  onLinkGoogle,
   onSignOut,
   onOpenExcel,
   onRequestReset,
@@ -270,7 +280,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </button>
           </div>
 
-          {userAccount && (
+          {storageMode === 'cloud' && userAccount && (
             <div className="pt-3 border-t border-[#2e453a]/40 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 {userAccount.photoURL && !imgError ? (
@@ -303,6 +313,54 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 className="p-2 text-[#98aba2] hover:text-white hover:bg-[#2e453a]/40 rounded-lg transition-colors shrink-0"
               >
                 <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          {storageMode === 'local' && (
+            <div className="pt-3 border-t border-[#2e453a]/40 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-8 h-8 rounded-full bg-[#0f1412] border border-[#2e453a] text-[#bfdd31] flex items-center justify-center shrink-0">
+                    <HardDrive className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold text-[#e3ece8] truncate">
+                      Modo Navegador
+                    </span>
+                    <span className="block text-[10px] text-[#98aba2] truncate">
+                      Guardado local en este equipo
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  aria-label="Volver a la pantalla de acceso"
+                  title="Volver al inicio"
+                  className="p-2 text-[#98aba2] hover:text-white hover:bg-[#2e453a]/40 rounded-lg transition-colors shrink-0"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+              <button
+                type="button"
+                data-testid="sidebar-link-google-btn"
+                onClick={onLinkGoogle}
+                disabled={signingIn}
+                className="w-full py-2 px-3 bg-[#bfdd31]/15 hover:bg-[#bfdd31]/25 text-[#bfdd31] border border-[#bfdd31]/35 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
+              >
+                {signingIn ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    Enlazando Google...
+                  </>
+                ) : (
+                  <>
+                    <Cloud className="w-3.5 h-3.5" />
+                    Vincular cuenta Google
+                  </>
+                )}
               </button>
             </div>
           )}

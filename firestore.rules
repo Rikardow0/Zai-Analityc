@@ -37,8 +37,7 @@ service cloud.firestore {
     }
 
     function ownsParentProfile(userId, profileId) {
-      return exists(/databases/$(database)/documents/users/$(userId)/profiles/$(profileId))
-        && get(/databases/$(database)/documents/users/$(userId)/profiles/$(profileId)).data.ownerId == request.auth.uid;
+      return get(/databases/$(database)/documents/users/$(userId)/profiles/$(profileId)).data.ownerId == request.auth.uid;
     }
 
     // ==================== VALIDATION BLUEPRINTS ====================
@@ -220,8 +219,7 @@ service cloud.firestore {
           allow list: if isOwner(userId)
             && isValidId(userId)
             && isValidId(profileId)
-            && resource.data.ownerId == request.auth.uid
-            && resource.data.profileId == profileId;
+            && resource.data.ownerId == request.auth.uid;
 
           allow create: if isVerifiedUser()
             && isOwner(userId)
@@ -290,8 +288,7 @@ service cloud.firestore {
           allow list: if isOwner(userId)
             && isValidId(userId)
             && isValidId(profileId)
-            && resource.data.ownerId == request.auth.uid
-            && resource.data.profileId == profileId;
+            && resource.data.ownerId == request.auth.uid;
 
           allow create: if isVerifiedUser()
             && isOwner(userId)

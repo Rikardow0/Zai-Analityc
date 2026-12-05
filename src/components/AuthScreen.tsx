@@ -1,5 +1,13 @@
-import React from 'react';
-import { ShieldCheck, Layers, PieChart, AlertCircle, Loader2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  ShieldCheck,
+  Layers,
+  PieChart,
+  AlertCircle,
+  Loader2,
+  HardDrive,
+  ExternalLink,
+} from 'lucide-react';
 import { useFirebase } from '../contexts/FirebaseContext';
 
 const GoogleLogo: React.FC = () => (
@@ -24,7 +32,35 @@ const GoogleLogo: React.FC = () => (
 );
 
 export const AuthScreen: React.FC = () => {
-  const { signInWithGoogle, signingIn, authError } = useFirebase();
+  const {
+    signInWithGoogle,
+    signInWithGoogleRedirect,
+    cancelSignIn,
+    enterLocalMode,
+    signingIn,
+    authStage,
+    authError,
+    canOfferRedirect,
+  } = useFirebase();
+  const [showSlowFallback, setShowSlowFallback] = useState(false);
+
+  useEffect(() => {
+    if (!signingIn) {
+      setShowSlowFallback(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setShowSlowFallback(true);
+    }, 3500);
+    return () => window.clearTimeout(timer);
+  }, [signingIn]);
+
+  const signInStatusText =
+    authStage === 'verifying_account'
+      ? 'Verificando cuenta de Google...'
+      : authStage === 'redirecting'
+        ? 'Redirigiendo a Google...'
+        : 'Abriendo ventana de Google...';
 
   return (
     <div className="min-h-[100dvh] bg-[#0f1412] text-[#e3ece8] flex flex-col justify-between relative overflow-hidden">
@@ -54,11 +90,12 @@ export const AuthScreen: React.FC = () => {
 
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-white leading-[1.12]">
-                Tus perfiles financieros, protegidos con tu cuenta de Google.
+                Tus perfiles financieros, sincronizados en la nube o guardados en tu navegador.
               </h1>
               <p className="text-sm sm:text-base text-[#98aba2] leading-relaxed max-w-xl">
                 Separa presupuestos personales, finanzas de negocio, economía familiar o portafolios
-                de inversión en perfiles independientes sincronizados en tiempo real.
+                de inversión. Enlaza tu cuenta de Google para respaldar en la nube o empieza ahora
+                mismo guardando todo en este navegador.
               </p>
             </div>
 
@@ -88,73 +125,126 @@ export const AuthScreen: React.FC = () => {
               <div className="space-y-1.5 pt-2">
                 <div className="flex items-center gap-2 text-[#e3ece8]">
                   <ShieldCheck className="w-4 h-4 shrink-0 text-[#bfdd31]" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Acceso privado</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Nube o local</span>
                 </div>
                 <p className="text-xs text-[#98aba2] leading-relaxed">
-                  Acceso exclusivo mediante cuenta de Google verificada. Solo tú puedes leer y
-                  modificar tus datos.
+                  Respaldo privado con tu cuenta de Google o almacenamiento inmediato 100% local en
+                  tu navegador.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Google-Only Sign-In Card */}
+          {/* Right Column: Google Link + Browser Local Storage Card */}
           <div className="lg:col-span-5">
             <section
-              aria-label="Acceso con Google"
-              className="bg-[#17201c] border border-[#2e453a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6"
+              aria-label="Acceso a Zai Analytics"
+              className="bg-[#17201c] border border-[#2e453a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5"
             >
               <div className="space-y-1.5">
                 <p className="text-xs font-mono uppercase tracking-wider text-[#bfdd31]">
-                  Acceso exclusivo
+                  Acceso y respaldo
                 </p>
                 <h2 className="text-2xl font-extrabold text-white tracking-tight">
-                  Inicia sesión para entrar
+                  Elige cómo empezar
                 </h2>
                 <p className="text-xs sm:text-sm text-[#98aba2] leading-relaxed">
-                  Usa tu cuenta de Google para crear o abrir tus perfiles financieros sincronizados
-                  en la nube.
+                  Enlaza tu cuenta de Google para sincronizar entre dispositivos, o continúa sin
+                  cuenta guardando tus datos en este navegador.
                 </p>
               </div>
 
               {authError && (
                 <div
                   role="alert"
-                  className="p-3.5 rounded-xl bg-red-950/50 border border-red-800/60 text-red-200 text-xs flex items-start gap-2.5 leading-relaxed"
+                  className="p-3.5 rounded-xl bg-red-950/50 border border-red-800/60 text-red-200 text-xs space-y-2.5 leading-relaxed"
                 >
-                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                  <span>{authError}</span>
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <span>{authError}</span>
+                  </div>
+                  {canOfferRedirect && (
+                    <button
+                      type="button"
+                      disabled={signingIn}
+                      onClick={() => void signInWithGoogleRedirect()}
+                      className="w-full py-2 px-3 rounded-lg bg-[#2e453a] hover:bg-[#3b574a] text-white font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      Abrir enlace con Google en esta misma pestaña
+                    </button>
+                  )}
                 </div>
               )}
 
-              <button
-                type="button"
-                data-testid="google-signin-btn"
-                disabled={signingIn}
-                onClick={() => void signInWithGoogle()}
-                className="w-full min-h-[48px] px-5 py-3.5 bg-white hover:bg-[#f3f6f4] disabled:opacity-65 text-[#0f1412] rounded-xl font-bold text-sm flex items-center justify-center gap-3 shadow-md transition-colors cursor-pointer disabled:cursor-wait focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfdd31]"
-              >
-                {signingIn ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin text-[#0f1412]" />
-                    Conectando con Google...
-                  </>
-                ) : (
-                  <>
-                    <GoogleLogo />
-                    Continuar con Google
-                  </>
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  data-testid="google-signin-btn"
+                  disabled={signingIn}
+                  onClick={() => void signInWithGoogle()}
+                  className="w-full min-h-[48px] px-5 py-3.5 bg-white hover:bg-[#f3f6f4] disabled:opacity-65 text-[#0f1412] rounded-xl font-bold text-sm flex items-center justify-center gap-3 shadow-md transition-colors cursor-pointer disabled:cursor-wait focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfdd31]"
+                >
+                  {signingIn ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin text-[#0f1412]" />
+                      {signInStatusText}
+                    </>
+                  ) : (
+                    <>
+                      <GoogleLogo />
+                      Continuar con Google
+                    </>
+                  )}
+                </button>
+
+                {showSlowFallback && (
+                  <div className="p-3 rounded-xl bg-[#0f1412] border border-[#2e453a] text-xs text-[#98aba2] space-y-2">
+                    <p>¿No se abrió la ventana emergente de Google?</p>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void signInWithGoogleRedirect()}
+                        className="flex-1 py-1.5 px-3 rounded-lg bg-[#2e453a] hover:bg-[#3b574a] text-white font-semibold transition-colors"
+                      >
+                        Usar misma pestaña
+                      </button>
+                      <button
+                        type="button"
+                        onClick={cancelSignIn}
+                        className="py-1.5 px-3 rounded-lg border border-[#2e453a] text-[#98aba2] hover:text-white transition-colors"
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  </div>
                 )}
-              </button>
+
+                <div className="flex items-center gap-3 py-1">
+                  <div className="h-px flex-1 bg-[#2e453a]/60" />
+                  <span className="text-[11px] text-[#98aba2] uppercase tracking-wider">o</span>
+                  <div className="h-px flex-1 bg-[#2e453a]/60" />
+                </div>
+
+                <button
+                  type="button"
+                  data-testid="continue-local-btn"
+                  onClick={enterLocalMode}
+                  className="w-full min-h-[48px] px-5 py-3 bg-[#0f1412] hover:bg-[#1c2822] text-[#e3ece8] border border-[#2e453a] hover:border-[#bfdd31]/50 rounded-xl font-bold text-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfdd31]"
+                >
+                  <HardDrive className="w-4 h-4 text-[#bfdd31] shrink-0" />
+                  Continuar sin cuenta (guardar en navegador)
+                </button>
+              </div>
 
               <div className="pt-4 border-t border-[#2e453a]/50 space-y-2 text-xs text-[#98aba2]">
                 <p className="flex items-center justify-between">
-                  <span>Autenticación requerida</span>
-                  <span className="font-mono text-[#e3ece8]">Solo Google</span>
+                  <span>Con Google</span>
+                  <span className="font-mono text-[#e3ece8]">Nube + multidispositivo</span>
                 </p>
                 <p className="flex items-center justify-between">
-                  <span>Aislamiento de perfiles</span>
-                  <span className="font-mono text-[#bfdd31]">Por cuenta</span>
+                  <span>Sin cuenta</span>
+                  <span className="font-mono text-[#bfdd31]">Guardado en este navegador</span>
                 </p>
               </div>
             </section>

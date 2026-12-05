@@ -309,6 +309,8 @@ export function firestoreDocsToAppData(docs: FinancialRecordDoc[]): AppData {
         const estado: PasivoItem['estado'] = d.status === 'Pagado' ? 'Pagado' : 'Activo';
         const prevNum =
           d.extraTag && /^\d+(\.\d+)?$/.test(d.extraTag) ? Number(d.extraTag) : undefined;
+        const fechaPresupuestadaPago =
+          d.extraTag && /^\d{4}-\d{2}-\d{2}/.test(d.extraTag) ? d.extraTag : '';
         result.pasivos.push({
           ...common,
           acreedor: d.title,
@@ -316,6 +318,7 @@ export function firestoreDocsToAppData(docs: FinancialRecordDoc[]): AppData {
           montoRestante: safeNumber(d.secondaryAmount, 0),
           fechaIngreso: d.metaLabel || d.fecha,
           fechaLimite: d.plannedDate || '',
+          fechaPresupuestadaPago,
           fechaPagoReal: d.actualDate || '',
           tasaInteres: safeNumber(d.rateOrPlan, 0),
           estado,

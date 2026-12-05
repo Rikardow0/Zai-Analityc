@@ -5,6 +5,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  limit,
   onSnapshot,
   query,
   serverTimestamp,
@@ -14,7 +15,12 @@ import {
   writeBatch,
   type Unsubscribe,
 } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import {
+  createFirestoreError,
+  db,
+  handleFirestoreError,
+  OperationType,
+} from '../firebase';
 import type {
   AppData,
   AutofillTemplate,
@@ -41,10 +47,48 @@ import {
   type AnyFinanceRecord,
 } from '../utils/firestoreMapper';
 
-const BATCH_LIMIT = 400;
+// Keep batch chunks <= 8 so every child write stays safely under Firestore's 10 get() rule lookup limit
+const BATCH_LIMIT = 8;
+const BOOTSTRAP_TIMEOUT_MS = 12000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = globalThis.setTimeout(() => {
+      const err = new Error(`Tiempo de espera agotado al conectar con Firestore (${label}).`) as Error & {
+        code?: string;
+      };
+      err.code = 'auth/account-bootstrap-timeout';
+      reject(err);
+    }, ms);
+
+    promise.then(
+      (val) => {
+        globalThis.clearTimeout(timer);
+        resolve(val);
+      },
+      (err) => {
+        globalThis.clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
+}
+
+function mapSnapshotProfile(id: string, uid: string, raw: Partial<FinancialProfile>): FinancialProfile {
+  return sanitizeProfileInput({
+    id,
+    ownerId: raw.ownerId || uid,
+    name: raw.name || 'Perfil',
+    profileType: (raw.profileType as ProfileType) || 'Personal',
+    currencyCode: (raw.currencyCode as CurrencyCode) || 'USD',
+    monthlyIncomeGoal: typeof raw.monthlyIncomeGoal === 'number' ? raw.monthlyIncomeGoal : 0,
+    bananaNotes: typeof raw.bananaNotes === 'string' ? raw.bananaNotes : '',
+  });
+}
 
 export async function ensureUserAndDefaultProfile(user: User): Promise<{
   account: UserAccount;
+  profiles: FinancialProfile[];
   activeProfileId: string;
 }> {
   const uid = sanitizeFirestoreId(user.uid, 'usr');
@@ -59,17 +103,21 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
   let activeProfileId = '';
 
   try {
-    const userSnap = await getDoc(userRef);
+    const userSnap = await withTimeout(getDoc(userRef), BOOTSTRAP_TIMEOUT_MS, 'leer cuenta');
     if (!userSnap.exists()) {
-      await setDoc(userRef, {
-        uid,
-        displayName,
-        email,
-        photoURL,
-        activeProfileId: '',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
+      await withTimeout(
+        setDoc(userRef, {
+          uid,
+          displayName,
+          email,
+          photoURL,
+          activeProfileId: '',
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        }),
+        BOOTSTRAP_TIMEOUT_MS,
+        'crear cuenta'
+      );
     } else {
       const existing = userSnap.data() as Partial<UserAccount>;
       activeProfileId = typeof existing.activeProfileId === 'string' ? existing.activeProfileId : '';
@@ -78,12 +126,16 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
         existing.email !== email ||
         (existing.photoURL || '') !== photoURL
       ) {
-        await updateDoc(userRef, {
-          displayName,
-          email,
-          photoURL,
-          updatedAt: serverTimestamp(),
-        });
+        await withTimeout(
+          updateDoc(userRef, {
+            displayName,
+            email,
+            photoURL,
+            updatedAt: serverTimestamp(),
+          }),
+          BOOTSTRAP_TIMEOUT_MS,
+          'actualizar cuenta'
+        );
       }
     }
   } catch (err) {
@@ -91,17 +143,23 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
   }
 
   const profilesPath = `users/${uid}/profiles`;
-  const profilesQuery = query(collection(db, 'users', uid, 'profiles'), where('ownerId', '==', uid));
+  const profilesQuery = query(
+    collection(db, 'users', uid, 'profiles'),
+    where('ownerId', '==', uid),
+    limit(50)
+  );
 
-  let profileIds: string[] = [];
+  let profiles: FinancialProfile[] = [];
   try {
-    const snap = await getDocs(profilesQuery);
-    profileIds = snap.docs.map((d) => d.id);
+    const snap = await withTimeout(getDocs(profilesQuery), BOOTSTRAP_TIMEOUT_MS, 'cargar perfiles');
+    profiles = snap.docs
+      .map((d) => mapSnapshotProfile(d.id, uid, d.data() as Partial<FinancialProfile>))
+      .sort((a, b) => a.name.localeCompare(b.name, 'es'));
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, profilesPath);
   }
 
-  if (profileIds.length === 0) {
+  if (profiles.length === 0) {
     const defaultProfile = sanitizeProfileInput({
       id: 'prof_personal',
       ownerId: uid,
@@ -123,10 +181,9 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
       handleFirestoreError(err, OperationType.CREATE, profilePath);
     }
 
-    // Seed starter records & default autofill templates into the new personal profile
-    await seedProfileStarterData(uid, defaultProfile.id);
-
+    profiles = [defaultProfile];
     activeProfileId = defaultProfile.id;
+
     try {
       await updateDoc(userRef, {
         activeProfileId,
@@ -135,8 +192,15 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
     } catch (err) {
       handleFirestoreError(err, OperationType.UPDATE, userPath);
     }
-  } else if (!activeProfileId || !profileIds.includes(activeProfileId)) {
-    activeProfileId = profileIds[0];
+
+    // Seed starter records & default autofill templates idempotently (non-blocking if partially seeded)
+    try {
+      await seedProfileStarterData(uid, defaultProfile.id);
+    } catch (seedErr) {
+      console.warn('Starter seed skipped or partially completed:', seedErr);
+    }
+  } else if (!activeProfileId || !profiles.some((p) => p.id === activeProfileId)) {
+    activeProfileId = profiles[0].id;
     try {
       await updateDoc(userRef, {
         activeProfileId,
@@ -155,45 +219,68 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
       photoURL,
       activeProfileId,
     },
+    profiles,
     activeProfileId,
   };
 }
 
 async function seedProfileStarterData(uid: string, profileId: string): Promise<void> {
-  const seed = createSeedData();
-  const entries: Array<{ module: DataModuleKey; item: AnyFinanceRecord }> = [];
-  (['presupuestos', 'activos', 'pasivos', 'patrimonios', 'trading', 'objetivos'] as DataModuleKey[]).forEach(
-    (mod) => {
-      seed[mod].forEach((item) => {
-        entries.push({ module: mod, item });
-      });
-    }
+  // Guard: skip seeding if records already exist in this profile
+  const existingRecSnap = await getDocs(
+    query(
+      collection(db, 'users', uid, 'profiles', profileId, 'records'),
+      where('ownerId', '==', uid),
+      limit(1)
+    )
   );
-
-  await batchCreateRecordsInDb(uid, profileId, entries);
-
-  const templatesPath = `users/${uid}/profiles/${profileId}/templates`;
-  try {
-    const batch = writeBatch(db);
-    DEFAULT_TEMPLATES.forEach((tpl) => {
-      const sanitized = sanitizeTemplateDoc(tpl, uid, profileId);
-      const ref = doc(db, 'users', uid, 'profiles', profileId, 'templates', sanitized.id);
-      batch.set(ref, {
-        ...sanitized,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+  if (existingRecSnap.empty) {
+    const seed = createSeedData();
+    const entries: Array<{ module: DataModuleKey; item: AnyFinanceRecord }> = [];
+    (
+      ['presupuestos', 'activos', 'pasivos', 'patrimonios', 'trading', 'objetivos'] as DataModuleKey[]
+    ).forEach((mod) => {
+      seed[mod].forEach((item) => {
+        entries.push({
+          module: mod,
+          item: { ...item, id: createUid(mod.slice(0, 3)) },
+        });
       });
     });
-    await batch.commit();
-  } catch (err) {
-    handleFirestoreError(err, OperationType.WRITE, templatesPath);
+
+    await batchCreateRecordsInDb(uid, profileId, entries);
+  }
+
+  const existingTplSnap = await getDocs(
+    query(
+      collection(db, 'users', uid, 'profiles', profileId, 'templates'),
+      where('ownerId', '==', uid),
+      limit(1)
+    )
+  );
+  if (existingTplSnap.empty) {
+    const templatesPath = `users/${uid}/profiles/${profileId}/templates`;
+    try {
+      const batch = writeBatch(db);
+      DEFAULT_TEMPLATES.forEach((tpl) => {
+        const sanitized = sanitizeTemplateDoc(tpl, uid, profileId);
+        const ref = doc(db, 'users', uid, 'profiles', profileId, 'templates', sanitized.id);
+        batch.set(ref, {
+          ...sanitized,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      });
+      await batch.commit();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, templatesPath);
+    }
   }
 }
 
 export function subscribeUserAccount(
   uid: string,
   onData: (account: UserAccount | null) => void,
-  onError?: (err: unknown) => void
+  onError?: (err: Error) => void
 ): Unsubscribe {
   const path = `users/${uid}`;
   return onSnapshot(
@@ -213,8 +300,8 @@ export function subscribeUserAccount(
       });
     },
     (err) => {
-      if (onError) onError(err);
-      handleFirestoreError(err, OperationType.GET, path);
+      const structured = createFirestoreError(err, OperationType.GET, path);
+      if (onError) onError(structured);
     }
   );
 }
@@ -222,32 +309,25 @@ export function subscribeUserAccount(
 export function subscribeProfiles(
   uid: string,
   onData: (profiles: FinancialProfile[]) => void,
-  onError?: (err: unknown) => void
+  onError?: (err: Error) => void
 ): Unsubscribe {
   const path = `users/${uid}/profiles`;
-  const q = query(collection(db, 'users', uid, 'profiles'), where('ownerId', '==', uid));
+  const q = query(
+    collection(db, 'users', uid, 'profiles'),
+    where('ownerId', '==', uid),
+    limit(50)
+  );
   return onSnapshot(
     q,
     (snap) => {
       const list = snap.docs
-        .map((d) => {
-          const raw = d.data() as Partial<FinancialProfile>;
-          return sanitizeProfileInput({
-            id: d.id,
-            ownerId: raw.ownerId || uid,
-            name: raw.name || 'Perfil',
-            profileType: (raw.profileType as ProfileType) || 'Personal',
-            currencyCode: (raw.currencyCode as CurrencyCode) || 'USD',
-            monthlyIncomeGoal: typeof raw.monthlyIncomeGoal === 'number' ? raw.monthlyIncomeGoal : 0,
-            bananaNotes: typeof raw.bananaNotes === 'string' ? raw.bananaNotes : '',
-          });
-        })
+        .map((d) => mapSnapshotProfile(d.id, uid, d.data() as Partial<FinancialProfile>))
         .sort((a, b) => a.name.localeCompare(b.name, 'es'));
       onData(list);
     },
     (err) => {
-      if (onError) onError(err);
-      handleFirestoreError(err, OperationType.LIST, path);
+      const structured = createFirestoreError(err, OperationType.LIST, path);
+      if (onError) onError(structured);
     }
   );
 }
@@ -256,25 +336,25 @@ export function subscribeProfileRecords(
   uid: string,
   profileId: string,
   onData: (data: AppData) => void,
-  onError?: (err: unknown) => void
+  onError?: (err: Error) => void
 ): Unsubscribe {
   const path = `users/${uid}/profiles/${profileId}/records`;
+  // Single where('ownerId', '==', uid) avoids composite index failures on Firestore Enterprise Edition
   const q = query(
     collection(db, 'users', uid, 'profiles', profileId, 'records'),
     where('ownerId', '==', uid),
-    where('profileId', '==', profileId)
+    limit(500)
   );
   return onSnapshot(
     q,
     (snap) => {
       const docs: FinancialRecordDoc[] = snap.docs.map((d) => d.data() as FinancialRecordDoc);
-      // Sort newest date first for consistent display
       docs.sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
       onData(firestoreDocsToAppData(docs));
     },
     (err) => {
-      if (onError) onError(err);
-      handleFirestoreError(err, OperationType.LIST, path);
+      const structured = createFirestoreError(err, OperationType.LIST, path);
+      if (onError) onError(structured);
     }
   );
 }
@@ -283,13 +363,13 @@ export function subscribeProfileTemplates(
   uid: string,
   profileId: string,
   onData: (templates: AutofillTemplate[]) => void,
-  onError?: (err: unknown) => void
+  onError?: (err: Error) => void
 ): Unsubscribe {
   const path = `users/${uid}/profiles/${profileId}/templates`;
   const q = query(
     collection(db, 'users', uid, 'profiles', profileId, 'templates'),
     where('ownerId', '==', uid),
-    where('profileId', '==', profileId)
+    limit(50)
   );
   return onSnapshot(
     q,
@@ -300,8 +380,8 @@ export function subscribeProfileTemplates(
       onData(templates);
     },
     (err) => {
-      if (onError) onError(err);
-      handleFirestoreError(err, OperationType.LIST, path);
+      const structured = createFirestoreError(err, OperationType.LIST, path);
+      if (onError) onError(structured);
     }
   );
 }
@@ -348,7 +428,6 @@ export async function createProfileInDb(
     handleFirestoreError(err, OperationType.CREATE, profilePath);
   }
 
-  // Provision default autofill templates for the new profile
   const templatesPath = `users/${uid}/profiles/${profile.id}/templates`;
   try {
     const batch = writeBatch(db);
@@ -424,8 +503,7 @@ export async function deleteProfileInDb(
   profileId: string,
   fallbackActiveProfileId: string
 ): Promise<void> {
-  // IMPORTANT: Delete child records & templates FIRST while parent profile still exists
-  // so `ownsParentProfile(uid, profileId)` evaluates to true in security rules.
+  // Delete child records & templates FIRST while parent profile exists
   await clearProfileRecordsInDb(uid, profileId);
 
   const templatesPath = `users/${uid}/profiles/${profileId}/templates`;
@@ -433,7 +511,7 @@ export async function deleteProfileInDb(
     const tplQuery = query(
       collection(db, 'users', uid, 'profiles', profileId, 'templates'),
       where('ownerId', '==', uid),
-      where('profileId', '==', profileId)
+      limit(100)
     );
     const tplSnap = await getDocs(tplQuery);
     for (let i = 0; i < tplSnap.docs.length; i += BATCH_LIMIT) {
@@ -467,7 +545,13 @@ export async function saveRecordInDb(
   const ref = doc(db, 'users', uid, 'profiles', profileId, 'records', payload.id);
 
   try {
+    let shouldUpdate = isEdit;
     if (isEdit) {
+      const existingSnap = await getDoc(ref);
+      shouldUpdate = existingSnap.exists();
+    }
+
+    if (shouldUpdate) {
       await updateDoc(ref, {
         fecha: payload.fecha,
         hora: payload.hora,
@@ -557,7 +641,7 @@ export async function clearProfileRecordsInDb(uid: string, profileId: string): P
     const q = query(
       collection(db, 'users', uid, 'profiles', profileId, 'records'),
       where('ownerId', '==', uid),
-      where('profileId', '==', profileId)
+      limit(500)
     );
     const snap = await getDocs(q);
     for (let i = 0; i < snap.docs.length; i += BATCH_LIMIT) {
@@ -607,7 +691,13 @@ export async function saveTemplateInDb(
   const ref = doc(db, 'users', uid, 'profiles', profileId, 'templates', payload.id);
 
   try {
+    let shouldUpdate = isEdit;
     if (isEdit) {
+      const existingSnap = await getDoc(ref);
+      shouldUpdate = existingSnap.exists();
+    }
+
+    if (shouldUpdate) {
       await updateDoc(ref, {
         name: payload.name,
         ruleAssetMin: payload.ruleAssetMin,

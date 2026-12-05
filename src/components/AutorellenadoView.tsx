@@ -41,9 +41,12 @@ export const AutorellenadoView: React.FC<AutorellenadoViewProps> = ({
     objetivos: false,
   });
 
+  const activeId = active?.id ?? '';
+
   useEffect(() => {
     if (active) setDraft(active);
-  }, [active]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeId]);
 
   if (!draft) return null;
 

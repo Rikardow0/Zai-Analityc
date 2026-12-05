@@ -1,5 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Menu, Zap, FileSpreadsheet, WifiOff, Layers, Loader2 } from 'lucide-react';
+import {
+  Menu,
+  Zap,
+  FileSpreadsheet,
+  WifiOff,
+  Layers,
+  Loader2,
+  HardDrive,
+  AlertTriangle,
+  RotateCcw,
+  LogOut,
+  Cloud,
+} from 'lucide-react';
 import type {
   ActivoItem,
   AppData,
@@ -13,12 +25,7 @@ import type {
   ToastMessage,
   TradingItem,
 } from './types/finance';
-import {
-  ACTIVE_TAB_KEY,
-  DATA_STORAGE_KEY,
-  createEmptyData,
-  loadAppData,
-} from './utils/storage';
+import { ACTIVE_TAB_KEY, createEmptyData } from './utils/storage';
 import {
   DEFAULT_TEMPLATES,
   createUid,
@@ -47,8 +54,22 @@ import {
   subscribeProfileTemplates,
   togglePasivoPaidInDb,
   updateBudgetSpentInDb,
-  updateProfileBananaNotesInDb,
 } from './services/firestoreService';
+import {
+  batchAddLocalRecords,
+  clearLocalMigrationData,
+  clearLocalProfileRecords,
+  collectLocalDataForCloudImport,
+  countLocalBrowserRecords,
+  deleteLocalRecord,
+  deleteLocalTemplate,
+  loadLocalProfileRecords,
+  loadLocalProfileTemplates,
+  saveLocalRecord,
+  saveLocalTemplate,
+  toggleLocalPasivoPaid,
+  updateLocalBudgetSpent,
+} from './services/localWorkspaceService';
 import type { AnyFinanceRecord } from './utils/firestoreMapper';
 import { AuthScreen } from './components/AuthScreen';
 import { ProfileManagerModal } from './components/ProfileManagerModal';
@@ -142,37 +163,28 @@ function resolveInitialTab(): TabId {
   return 'dashboard';
 }
 
-function detectLegacyLocalData(): boolean {
-  try {
-    const raw = localStorage.getItem(DATA_STORAGE_KEY);
-    if (!raw) return false;
-    const parsed = JSON.parse(raw) as Partial<AppData>;
-    return (
-      (Array.isArray(parsed.presupuestos) && parsed.presupuestos.length > 0) ||
-      (Array.isArray(parsed.activos) && parsed.activos.length > 0) ||
-      (Array.isArray(parsed.pasivos) && parsed.pasivos.length > 0) ||
-      (Array.isArray(parsed.patrimonios) && parsed.patrimonios.length > 0) ||
-      (Array.isArray(parsed.trading) && parsed.trading.length > 0) ||
-      (Array.isArray(parsed.objetivos) && parsed.objetivos.length > 0)
-    );
-  } catch {
-    return false;
-  }
-}
-
 export default function App() {
   const isOnline = useOnlineStatus();
   const {
     user,
+    storageMode,
     authReady,
+    authStage,
     initializingAccount,
+    signingIn,
+    authError,
+    bootstrapError,
     userAccount,
     profiles,
     activeProfile,
+    signInWithGoogle,
+    enterLocalMode,
+    retryAccountSetup,
     signOutUser,
     switchProfile,
     createProfile,
     updateProfile,
+    updateProfileBananaNotes,
     deleteProfile,
   } = useFirebase();
 
@@ -182,12 +194,12 @@ export default function App() {
     DEFAULT_TEMPLATES.map((t) => ({ ...t }))
   );
   const [activeTemplateId, setActiveTemplateId] = useState<string>(DEFAULT_TEMPLATES[0].id);
-  const [fatalSyncError, setFatalSyncError] = useState<Error | null>(null);
+  const [syncWarning, setSyncWarning] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<TabId>(() => resolveInitialTab());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [profileManagerOpen, setProfileManagerOpen] = useState(false);
-  const [hasLocalLegacyData, setHasLocalLegacyData] = useState(() => detectLegacyLocalData());
+  const [hasLocalLegacyData, setHasLocalLegacyData] = useState(() => countLocalBrowserRecords() > 0);
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [recordModal, setRecordModal] = useState<{
@@ -206,10 +218,6 @@ export default function App() {
 
   const [excelModalOpen, setExcelModalOpen] = useState(false);
 
-  if (fatalSyncError) {
-    throw fatalSyncError;
-  }
-
   const notify = useCallback((message: string, type: ToastMessage['type'] = 'success') => {
     const id = createUid('toast');
     setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
@@ -218,31 +226,81 @@ export default function App() {
     }, 4200);
   }, []);
 
-  // Subscribe to Firestore records & templates for the active profile
+  // Show auth errors as toast when linking Google from inside Local Mode
   useEffect(() => {
-    if (!authReady || !user || !activeProfile) {
+    if (storageMode === 'local' && authError) {
+      notify(authError, 'error');
+    }
+  }, [storageMode, authError, notify]);
+
+  // Refresh local-import banner availability when entering Cloud mode
+  useEffect(() => {
+    if (storageMode === 'cloud') {
+      setHasLocalLegacyData(countLocalBrowserRecords() > 0);
+    }
+  }, [storageMode]);
+
+  const userUid = user?.uid ?? '';
+  const activeProfileId = activeProfile?.id ?? '';
+
+  // Load / subscribe records & templates depending on storageMode (cloud vs local)
+  useEffect(() => {
+    if (!authReady || storageMode === 'none' || !activeProfileId) {
       setData(createEmptyData());
+      setLoadingProfileData(false);
+      setSyncWarning(null);
       return;
     }
 
+    if (storageMode === 'local') {
+      setSyncWarning(null);
+      setLoadingProfileData(false);
+      setData(loadLocalProfileRecords(activeProfileId));
+      const localTemplates = loadLocalProfileTemplates(activeProfileId);
+      setTemplates(localTemplates);
+      setActiveTemplateId((prev) =>
+        localTemplates.some((t) => t.id === prev) ? prev : localTemplates[0].id
+      );
+      return;
+    }
+
+    if (!userUid) return;
+
+    let settled = false;
     setLoadingProfileData(true);
+    setSyncWarning(null);
+
+    const safetyTimer = window.setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        setLoadingProfileData(false);
+      }
+    }, 6000);
 
     const unsubRecords = subscribeProfileRecords(
-      user.uid,
-      activeProfile.id,
+      userUid,
+      activeProfileId,
       (nextData) => {
+        settled = true;
+        window.clearTimeout(safetyTimer);
         setData(nextData);
         setLoadingProfileData(false);
+        setSyncWarning(null);
       },
       (err) => {
+        settled = true;
+        window.clearTimeout(safetyTimer);
         setLoadingProfileData(false);
-        setFatalSyncError(err instanceof Error ? err : new Error(String(err)));
+        console.error('Records subscription error:', err);
+        setSyncWarning(
+          'No se pudieron sincronizar los registros en tiempo real. Puedes reintentar o usar modo navegador.'
+        );
       }
     );
 
     const unsubTemplates = subscribeProfileTemplates(
-      user.uid,
-      activeProfile.id,
+      userUid,
+      activeProfileId,
       (nextTemplates) => {
         const usable =
           nextTemplates.length > 0 ? nextTemplates : DEFAULT_TEMPLATES.map((t) => ({ ...t }));
@@ -250,15 +308,16 @@ export default function App() {
         setActiveTemplateId((prev) => (usable.some((t) => t.id === prev) ? prev : usable[0].id));
       },
       (err) => {
-        setFatalSyncError(err instanceof Error ? err : new Error(String(err)));
+        console.error('Templates subscription error:', err);
       }
     );
 
     return () => {
+      window.clearTimeout(safetyTimer);
       unsubRecords();
       unsubTemplates();
     };
-  }, [authReady, user, activeProfile]);
+  }, [authReady, storageMode, userUid, activeProfileId]);
 
   const handleSelectTab = useCallback((tab: TabId) => {
     setActiveTab(tab);
@@ -288,10 +347,17 @@ export default function App() {
     [templates, activeTemplateId]
   );
 
-  // Auth loading state
-  if (!authReady || (user && initializingAccount && !activeProfile)) {
+  // 1. Auth & Cloud account initialization loader (with explicit stage feedback, never blank)
+  if (!authReady || (storageMode === 'cloud' && initializingAccount && !activeProfile)) {
+    const stageLabel =
+      authStage === 'loading_profiles'
+        ? 'Enlazado con Google · Cargando tus perfiles y datos...'
+        : authStage === 'verifying_account'
+          ? 'Verificando tu cuenta de Google...'
+          : 'Verificando sesión...';
+
     return (
-      <div className="min-h-[100dvh] bg-[#0f1412] text-[#e3ece8] flex flex-col items-center justify-center p-6 gap-4">
+      <div className="min-h-[100dvh] bg-[#0f1412] text-[#e3ece8] flex flex-col items-center justify-center p-6 gap-5">
         <div className="w-14 h-14 flex items-center justify-center bg-[#17201c] rounded-2xl border border-[#2e453a] shadow-lg">
           <span
             className="text-3xl font-extrabold text-[#d9a324] select-none leading-none"
@@ -300,16 +366,26 @@ export default function App() {
             財
           </span>
         </div>
-        <div className="flex items-center gap-2.5 text-sm text-[#98aba2]">
-          <Loader2 className="w-4 h-4 animate-spin text-[#bfdd31]" />
-          <span>{user ? 'Cargando tus perfiles financieros...' : 'Verificando sesión...'}</span>
+        <div className="flex items-center gap-2.5 text-sm text-[#98aba2] text-center">
+          <Loader2 className="w-4 h-4 animate-spin text-[#bfdd31] shrink-0" />
+          <span>{stageLabel}</span>
         </div>
+        {storageMode === 'cloud' && (
+          <button
+            type="button"
+            onClick={enterLocalMode}
+            className="mt-1 px-4 py-2 rounded-lg bg-[#17201c] hover:bg-[#2e453a]/60 border border-[#2e453a] text-xs font-semibold text-[#e3ece8] inline-flex items-center gap-2 transition-colors"
+          >
+            <HardDrive className="w-3.5 h-3.5 text-[#bfdd31]" />
+            Continuar sin esperar (guardar en navegador)
+          </button>
+        )}
       </div>
     );
   }
 
-  // Gate entire application behind Google Sign-In
-  if (!user) {
+  // 2. Entry Screen when neither Google account nor Local Browser mode is active
+  if (storageMode === 'none') {
     return (
       <>
         <AuthScreen />
@@ -318,8 +394,63 @@ export default function App() {
     );
   }
 
-  const uid = user.uid;
-  const profileId = activeProfile?.id || '';
+  // 3. Recovery View if Cloud account linked but Firestore bootstrap failed/empty
+  if (!activeProfile) {
+    return (
+      <div className="min-h-[100dvh] bg-[#0f1412] text-[#e3ece8] flex items-center justify-center p-6">
+        <div
+          role="alert"
+          className="w-full max-w-md bg-[#17201c] border border-[#2e453a] rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl"
+        >
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#d9a324]/15 border border-[#d9a324]/35 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-5 h-5 text-[#d9a324]" />
+            </div>
+            <div>
+              <h1 className="text-lg font-extrabold text-white">
+                No se pudo cargar tu perfil en la nube
+              </h1>
+              <p className="text-xs sm:text-sm text-[#98aba2] mt-1 leading-relaxed">
+                {bootstrapError ||
+                  'Tu cuenta de Google está activa, pero no se recibió respuesta de los perfiles.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={retryAccountSetup}
+              className="w-full px-4 py-2.5 bg-[#bfdd31] hover:bg-[#cde847] text-[#0f1412] rounded-lg text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <RotateCcw className="w-4 h-4" />
+              Reintentar sincronización
+            </button>
+            <button
+              type="button"
+              onClick={enterLocalMode}
+              className="w-full px-4 py-2.5 bg-[#2e453a]/60 hover:bg-[#2e453a] text-white border border-[#2e453a] rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <HardDrive className="w-4 h-4 text-[#bfdd31]" />
+              Continuar guardando en este navegador
+            </button>
+            <button
+              type="button"
+              onClick={() => void signOutUser()}
+              className="w-full px-4 py-2 bg-[#0f1412] hover:bg-[#2e453a]/30 text-[#98aba2] hover:text-white border border-[#2e453a]/60 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Volver a pantalla de inicio
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const isCloud = storageMode === 'cloud' && Boolean(userUid);
+  const uid = userUid;
+  const profileId = activeProfile.id;
 
   const openNewRecord = (moduleKey: DataModuleKey) =>
     setRecordModal({ open: true, moduleKey, editingId: null });
@@ -338,11 +469,24 @@ export default function App() {
       | ObjetivoItem,
     isEdit: boolean
   ) => {
-    if (!profileId) return;
     setRecordModal((prev) => ({ ...prev, open: false }));
+
+    if (!isCloud) {
+      const next = saveLocalRecord(profileId, moduleKey, record, isEdit);
+      setData(next);
+      notify(
+        isEdit ? 'Registro actualizado en el navegador' : 'Registro guardado en el navegador',
+        'success'
+      );
+      return;
+    }
+
     void saveRecordInDb(uid, profileId, moduleKey, record, isEdit)
       .then(() => {
-        notify(isEdit ? 'Registro actualizado en la nube' : 'Registro guardado en el perfil', 'success');
+        notify(
+          isEdit ? 'Registro actualizado en la nube' : 'Registro guardado en el perfil',
+          'success'
+        );
       })
       .catch(() => {
         notify('No se pudo guardar el registro en la nube.', 'error');
@@ -368,9 +512,24 @@ export default function App() {
   };
 
   const handleConfirmDelete = () => {
-    if (!profileId) return;
     const current = deleteDialog;
     setDeleteDialog((prev) => ({ ...prev, open: false }));
+
+    if (!isCloud) {
+      if (current.mode === 'record' && current.moduleKey && current.id) {
+        setData(deleteLocalRecord(profileId, current.moduleKey, current.id));
+        notify('Registro eliminado', 'success');
+      } else if (current.mode === 'reset') {
+        setData(clearLocalProfileRecords(profileId));
+        notify(`Registros del perfil "${activeProfile.name}" eliminados.`, 'info');
+      } else if (current.mode === 'template' && current.id) {
+        const nextTemplates = deleteLocalTemplate(profileId, current.id);
+        setTemplates(nextTemplates);
+        setActiveTemplateId(nextTemplates[0].id);
+        notify('Plantilla eliminada', 'info');
+      }
+      return;
+    }
 
     if (current.mode === 'record' && current.id) {
       void deleteRecordInDb(uid, profileId, current.id)
@@ -378,9 +537,7 @@ export default function App() {
         .catch(() => notify('No se pudo eliminar el registro.', 'error'));
     } else if (current.mode === 'reset') {
       void clearProfileRecordsInDb(uid, profileId)
-        .then(() =>
-          notify(`Registros del perfil "${activeProfile?.name || ''}" eliminados.`, 'info')
-        )
+        .then(() => notify(`Registros del perfil "${activeProfile.name}" eliminados.`, 'info'))
         .catch(() => notify('No se pudieron limpiar los registros del perfil.', 'error'));
     } else if (current.mode === 'template' && current.id) {
       void deleteTemplateInDb(uid, profileId, current.id)
@@ -390,32 +547,50 @@ export default function App() {
   };
 
   const handleLogBudgetExpense = (id: string, addedAmount: number) => {
-    if (!profileId) return;
     const target = data.presupuestos.find((item) => item.id === id);
     if (!target) return;
     const nextSpent = Math.round((target.montoGastado + addedAmount) * 100) / 100;
     const { estado } = evaluateBudgetStatus(target.montoAsignado, nextSpent);
+
+    if (!isCloud) {
+      setData(updateLocalBudgetSpent(profileId, id, nextSpent, estado));
+      notify('Gasto aplicado al presupuesto', 'success');
+      return;
+    }
+
     void updateBudgetSpentInDb(uid, profileId, id, nextSpent, estado)
       .then(() => notify('Gasto aplicado al presupuesto', 'success'))
       .catch(() => notify('No se pudo actualizar el presupuesto.', 'error'));
   };
 
   const handleTogglePasivoPaid = (id: string, checked: boolean) => {
-    if (!profileId) return;
     const target = data.pasivos.find((item) => item.id === id);
     if (!target) return;
+
+    if (!isCloud) {
+      setData(toggleLocalPasivoPaid(profileId, id, checked, todayISO()));
+      notify(`Pasivo marcado como ${checked ? 'Pagado' : 'Activo'}`, 'success');
+      return;
+    }
+
     void togglePasivoPaidInDb(uid, profileId, target, checked, todayISO())
       .then(() => notify(`Pasivo marcado como ${checked ? 'Pagado' : 'Activo'}`, 'success'))
       .catch(() => notify('No se pudo actualizar el pasivo.', 'error'));
   };
 
   const handleAutofillModule = (moduleKey: DataModuleKey) => {
-    if (!profileId) return;
     const generated = generateModuleRecords(moduleKey, activeTemplate, todayISO(), todayISO());
     const entries = generated.map((item) => ({
       module: moduleKey,
       item: item as AnyFinanceRecord,
     }));
+
+    if (!isCloud) {
+      setData(batchAddLocalRecords(profileId, entries));
+      notify(`${generated.length} registros generados en ${moduleKey}`, 'success');
+      return;
+    }
+
     void batchCreateRecordsInDb(uid, profileId, entries)
       .then(() => notify(`${generated.length} registros generados en ${moduleKey}`, 'success'))
       .catch(() => notify('No se pudieron generar los registros.', 'error'));
@@ -427,7 +602,6 @@ export default function App() {
     startDate: string,
     endDate: string
   ) => {
-    if (!profileId) return;
     if (modules.length === 0) {
       notify('Selecciona al menos un módulo para generar datos.', 'error');
       return;
@@ -437,6 +611,13 @@ export default function App() {
       const recs = generateModuleRecords(mod, template, startDate, endDate);
       recs.forEach((item) => entries.push({ module: mod, item: item as AnyFinanceRecord }));
     });
+
+    if (!isCloud) {
+      setData(batchAddLocalRecords(profileId, entries));
+      notify(`Plantilla "${template.name}" inyectada: ${entries.length} registros`, 'success');
+      return;
+    }
+
     void batchCreateRecordsInDb(uid, profileId, entries)
       .then(() =>
         notify(`Plantilla "${template.name}" inyectada: ${entries.length} registros`, 'success')
@@ -445,7 +626,6 @@ export default function App() {
   };
 
   const handleApplyRule503020ToBudgets = (monthlyIncome: number) => {
-    if (!profileId) return;
     if (monthlyIncome <= 0) {
       notify('Ingresa un ingreso mensual mayor a 0.', 'error');
       return;
@@ -453,7 +633,7 @@ export default function App() {
     const split = calculateRule503020(monthlyIncome);
     const mes = currentMonthISO();
     const fecha = `${mes}-01`;
-    const sym = activeProfile?.currencySymbol || '$';
+    const sym = activeProfile.currencySymbol || '$';
     const newBudgets: PresupuestoItem[] = [
       {
         id: createUid('pre'),
@@ -492,11 +672,16 @@ export default function App() {
         notas: `Calculado sobre ingreso mensual de ${sym}${monthlyIncome.toLocaleString('es-ES')}`,
       },
     ];
-    void batchCreateRecordsInDb(
-      uid,
-      profileId,
-      newBudgets.map((item) => ({ module: 'presupuestos', item }))
-    )
+    const entries = newBudgets.map((item) => ({ module: 'presupuestos' as const, item }));
+
+    if (!isCloud) {
+      setData(batchAddLocalRecords(profileId, entries));
+      notify('Regla 50 / 30 / 20 aplicada como presupuestos del mes', 'success');
+      handleSelectTab('presupuestos');
+      return;
+    }
+
+    void batchCreateRecordsInDb(uid, profileId, entries)
       .then(() => {
         notify('Regla 50 / 30 / 20 aplicada como presupuestos del mes', 'success');
         handleSelectTab('presupuestos');
@@ -505,17 +690,53 @@ export default function App() {
   };
 
   const handleImportExcelFile = async (file: File) => {
-    if (!profileId) return;
     try {
       const rows = await parseExcelFileToRows(file);
       const merged = mergeExcelRowsIntoAppData(createEmptyData(), rows);
-      const entries: Array<{ module: DataModuleKey; item: AnyFinanceRecord }> = [];
+
+      if (!isCloud) {
+        const entries: Array<{ module: DataModuleKey; item: AnyFinanceRecord }> = [];
+        (
+          ['presupuestos', 'activos', 'pasivos', 'patrimonios', 'trading', 'objetivos'] as DataModuleKey[]
+        ).forEach((mod) => {
+          merged.nextData[mod].forEach((item) => entries.push({ module: mod, item }));
+        });
+        setData(batchAddLocalRecords(profileId, entries));
+        setExcelModalOpen(false);
+        notify(`${merged.importedCount} filas importadas al perfil local`, 'success');
+        return;
+      }
+
+      const existingIds = new Set<string>([
+        ...data.presupuestos.map((i) => i.id),
+        ...data.activos.map((i) => i.id),
+        ...data.pasivos.map((i) => i.id),
+        ...data.patrimonios.map((i) => i.id),
+        ...data.trading.map((i) => i.id),
+        ...data.objetivos.map((i) => i.id),
+      ]);
+
+      const toCreate: Array<{ module: DataModuleKey; item: AnyFinanceRecord }> = [];
+      const toUpdate: Array<{ module: DataModuleKey; item: AnyFinanceRecord }> = [];
+
       (
         ['presupuestos', 'activos', 'pasivos', 'patrimonios', 'trading', 'objetivos'] as DataModuleKey[]
       ).forEach((mod) => {
-        merged.nextData[mod].forEach((item) => entries.push({ module: mod, item }));
+        merged.nextData[mod].forEach((item) => {
+          if (existingIds.has(item.id)) {
+            toUpdate.push({ module: mod, item });
+          } else {
+            toCreate.push({ module: mod, item: { ...item, id: createUid(mod.slice(0, 3)) } });
+          }
+        });
       });
-      await batchCreateRecordsInDb(uid, profileId, entries);
+
+      if (toCreate.length > 0) {
+        await batchCreateRecordsInDb(uid, profileId, toCreate);
+      }
+      for (const entry of toUpdate) {
+        await saveRecordInDb(uid, profileId, entry.module, entry.item, true);
+      }
       setExcelModalOpen(false);
       notify(`${merged.importedCount} filas importadas al perfil activo`, 'success');
     } catch {
@@ -524,17 +745,13 @@ export default function App() {
   };
 
   const handleImportLocalLegacyData = async () => {
-    if (!profileId) return;
-    const localData = loadAppData();
+    if (!isCloud) return;
+    const localData = collectLocalDataForCloudImport();
     const count = await importAppDataIntoProfile(uid, profileId, localData);
-    try {
-      localStorage.removeItem(DATA_STORAGE_KEY);
-    } catch {
-      // Ignore storage error
-    }
+    clearLocalMigrationData();
     setHasLocalLegacyData(false);
     setProfileManagerOpen(false);
-    notify(`${count} registros locales importados a "${activeProfile?.name || 'tu perfil'}"`, 'success');
+    notify(`${count} registros del navegador migrados a "${activeProfile.name}"`, 'success');
   };
 
   const meta = TAB_META[activeTab];
@@ -544,6 +761,8 @@ export default function App() {
       <Sidebar
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
+        storageMode={storageMode}
+        signingIn={signingIn}
         userAccount={userAccount}
         profiles={profiles}
         activeProfile={activeProfile}
@@ -556,6 +775,9 @@ export default function App() {
             .catch(() => notify('No se pudo cambiar el perfil.', 'error'));
         }}
         onOpenProfileManager={() => setProfileManagerOpen(true)}
+        onLinkGoogle={() => {
+          void signInWithGoogle();
+        }}
         onSignOut={() => {
           void signOutUser();
         }}
@@ -572,7 +794,37 @@ export default function App() {
             className="mb-4 px-4 py-2.5 rounded-lg bg-[#d9a324]/15 border border-[#d9a324]/40 text-[#d9a324] text-xs font-semibold flex items-center gap-2"
           >
             <WifiOff className="w-4 h-4 shrink-0" />
-            Sin conexión a internet — los cambios se sincronizarán al recuperar conexión.
+            {isCloud
+              ? 'Sin conexión a internet — los cambios se sincronizarán al recuperar conexión.'
+              : 'Sin conexión a internet — tus cambios se siguen guardando en este navegador.'}
+          </div>
+        )}
+
+        {syncWarning && isCloud && (
+          <div
+            role="alert"
+            className="mb-4 px-4 py-3 rounded-lg bg-red-950/50 border border-red-800/60 text-red-200 text-xs flex flex-wrap items-center justify-between gap-2"
+          >
+            <span className="flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+              {syncWarning}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={retryAccountSetup}
+                className="px-2.5 py-1 rounded bg-[#2e453a] hover:bg-[#3b574a] text-white font-semibold"
+              >
+                Reintentar
+              </button>
+              <button
+                type="button"
+                onClick={enterLocalMode}
+                className="px-2.5 py-1 rounded border border-[#2e453a] text-[#e3ece8] hover:text-white"
+              >
+                Usar modo navegador
+              </button>
+            </div>
           </div>
         )}
 
@@ -595,17 +847,19 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
-            {activeProfile && (
-              <button
-                type="button"
-                onClick={() => setProfileManagerOpen(true)}
-                className="px-3 py-2 bg-[#17201c] hover:bg-[#2e453a]/60 border border-[#2e453a] text-[#e3ece8] rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
-              >
-                <Layers className="w-3.5 h-3.5 text-[#bfdd31]" />
-                <span className="max-w-[130px] truncate">{activeProfile.name}</span>
-                <span className="font-mono text-[#98aba2]">{activeProfile.currencyCode}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setProfileManagerOpen(true)}
+              className="px-3 py-2 bg-[#17201c] hover:bg-[#2e453a]/60 border border-[#2e453a] text-[#e3ece8] rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            >
+              {isCloud ? (
+                <Cloud className="w-3.5 h-3.5 text-[#bfdd31]" />
+              ) : (
+                <Layers className="w-3.5 h-3.5 text-[#d9a324]" />
+              )}
+              <span className="max-w-[130px] truncate">{activeProfile.name}</span>
+              <span className="font-mono text-[#98aba2]">{activeProfile.currencyCode}</span>
+            </button>
             <button
               type="button"
               onClick={() =>
@@ -636,7 +890,7 @@ export default function App() {
           {loadingProfileData ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3 text-[#98aba2] text-sm">
               <Loader2 className="w-6 h-6 animate-spin text-[#bfdd31]" />
-              <span>Sincronizando perfil &ldquo;{activeProfile?.name}&rdquo;...</span>
+              <span>Sincronizando perfil &ldquo;{activeProfile.name}&rdquo;...</span>
             </div>
           ) : (
             <>
@@ -720,13 +974,16 @@ export default function App() {
                   activeTemplateId={activeTemplateId}
                   onSelectTemplate={(id) => setActiveTemplateId(id)}
                   onSaveTemplate={(updated) => {
-                    if (!profileId) return;
+                    if (!isCloud) {
+                      setTemplates(saveLocalTemplate(profileId, updated));
+                      notify('Plantilla guardada en el navegador', 'success');
+                      return;
+                    }
                     void saveTemplateInDb(uid, profileId, updated, true)
                       .then(() => notify('Plantilla guardada en el perfil', 'success'))
                       .catch(() => notify('No se pudo guardar la plantilla.', 'error'));
                   }}
                   onCreateTemplate={() => {
-                    if (!profileId) return;
                     const fresh: AutofillTemplate = {
                       id: createUid('tpl'),
                       name: 'Nueva plantilla',
@@ -739,6 +996,11 @@ export default function App() {
                       ruleBudgetCategories: 'Vivienda, Alimentación, Ahorro',
                     };
                     setActiveTemplateId(fresh.id);
+                    if (!isCloud) {
+                      setTemplates(saveLocalTemplate(profileId, fresh));
+                      notify('Nueva plantilla creada', 'info');
+                      return;
+                    }
                     void saveTemplateInDb(uid, profileId, fresh, false)
                       .then(() => notify('Nueva plantilla creada', 'info'))
                       .catch(() => notify('No se pudo crear la plantilla.', 'error'));
@@ -773,7 +1035,7 @@ export default function App() {
         isOpen={profileManagerOpen}
         profiles={profiles}
         activeProfile={activeProfile}
-        hasLocalLegacyData={hasLocalLegacyData}
+        hasLocalLegacyData={isCloud && hasLocalLegacyData}
         onClose={() => setProfileManagerOpen(false)}
         onSelectProfile={async (id) => {
           await switchProfile(id);
@@ -809,7 +1071,7 @@ export default function App() {
         isOpen={deleteDialog.open}
         title={
           deleteDialog.mode === 'reset'
-            ? `¿Limpiar registros de "${activeProfile?.name || 'este perfil'}"?`
+            ? `¿Limpiar registros de "${activeProfile.name}"?`
             : deleteDialog.mode === 'template'
               ? '¿Eliminar esta plantilla?'
               : '¿Seguro que deseas eliminar este registro?'
@@ -832,11 +1094,10 @@ export default function App() {
       />
 
       <BananaMascot
-        profileId={activeProfile?.id}
-        initialNotes={activeProfile?.bananaNotes ?? ''}
+        profileId={activeProfile.id}
+        initialNotes={activeProfile.bananaNotes ?? ''}
         onSaveNotes={(val) => {
-          if (!profileId) return;
-          void updateProfileBananaNotesInDb(uid, profileId, val).catch(() => {
+          void updateProfileBananaNotes(profileId, val).catch(() => {
             notify('No se pudieron sincronizar las notas.', 'error');
           });
         }}

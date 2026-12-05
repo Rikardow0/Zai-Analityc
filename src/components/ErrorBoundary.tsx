@@ -11,18 +11,33 @@ interface ErrorBoundaryState {
   hasError: boolean;
   friendlyMessage: string;
   detailCode: string;
+  diagnosticPath: string;
 }
 
-function parseErrorForUser(error: Error): { friendlyMessage: string; detailCode: string } {
+function parseErrorForUser(error: Error): {
+  friendlyMessage: string;
+  detailCode: string;
+  diagnosticPath: string;
+} {
   const raw = error.message || '';
   try {
     const parsed = JSON.parse(raw) as { error?: string; operationType?: string; path?: string };
     const inner = (parsed.error || '').toLowerCase();
+    const pathLabel = parsed.path ? `Ruta: ${parsed.path}` : '';
     if (inner.includes('permission') || inner.includes('insufficient')) {
       return {
         friendlyMessage:
           'No se pudieron validar los permisos de acceso con tu cuenta de Google. Vuelve a iniciar sesión o recarga la aplicación.',
         detailCode: `Firestore ${parsed.operationType || 'write'}`,
+        diagnosticPath: pathLabel,
+      };
+    }
+    if (inner.includes('failed-precondition') || inner.includes('index')) {
+      return {
+        friendlyMessage:
+          'Una consulta en la nube requiere sincronización de índice. Recarga la aplicación para reintentar.',
+        detailCode: `Firestore ${parsed.operationType || 'list'}`,
+        diagnosticPath: pathLabel,
       };
     }
     if (inner.includes('quota') || inner.includes('resource-exhausted')) {
@@ -30,18 +45,21 @@ function parseErrorForUser(error: Error): { friendlyMessage: string; detailCode:
         friendlyMessage:
           'Se alcanzó temporalmente el límite de sincronización en la nube. Intenta de nuevo en unos momentos.',
         detailCode: 'Límite de cuota',
+        diagnosticPath: pathLabel,
       };
     }
     return {
       friendlyMessage:
         'Ocurrió un error al sincronizar tus datos financieros. Puedes recargar de forma segura sin perder tu cuenta.',
       detailCode: parsed.operationType ? `Sync ${parsed.operationType}` : 'Error de sincronización',
+      diagnosticPath: pathLabel,
     };
   } catch {
     return {
       friendlyMessage:
         'Ocurrió un error inesperado en la interfaz. Recarga la aplicación para continuar.',
       detailCode: 'Error de aplicación',
+      diagnosticPath: '',
     };
   }
 }
@@ -53,15 +71,17 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
       hasError: false,
       friendlyMessage: '',
       detailCode: '',
+      diagnosticPath: '',
     };
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    const { friendlyMessage, detailCode } = parseErrorForUser(error);
+    const { friendlyMessage, detailCode, diagnosticPath } = parseErrorForUser(error);
     return {
       hasError: true,
       friendlyMessage,
       detailCode,
+      diagnosticPath,
     };
   }
 
@@ -108,6 +128,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           </div>
 
           <p className="text-sm text-[#98aba2] leading-relaxed">{this.state.friendlyMessage}</p>
+
+          {this.state.diagnosticPath && (
+            <p className="text-[11px] font-mono text-[#98aba2]/80 bg-[#0f1412] border border-[#2e453a]/60 rounded-lg px-3 py-2 break-all">
+              {this.state.diagnosticPath}
+            </p>
+          )}
 
           <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
             <button

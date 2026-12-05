@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Paperclip, Check } from 'lucide-react';
 import type {
   ActivoItem,
@@ -53,8 +53,10 @@ export const RecordModal: React.FC<RecordModalProps> = ({
   onNotify,
 }) => {
   const existing = editingId
-    ? (data[moduleKey] as Array<{ id: string }>).find((i) => i.id === editingId)
+    ? (data[moduleKey] as Array<{ id: string }>).find((i) => i.id === editingId) || null
     : null;
+  const existingRef = useRef(existing);
+  existingRef.current = existing;
 
   const [fields, setFields] = useState<Record<string, string>>({});
   const [attachmentData, setAttachmentData] = useState('');
@@ -62,12 +64,13 @@ export const RecordModal: React.FC<RecordModalProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
+    const currentExisting = existingRef.current;
     const today = todayISO();
     const nowTime = new Date().toTimeString().slice(0, 5);
     const month = currentMonthISO();
 
     if (moduleKey === 'presupuestos') {
-      const it = existing as PresupuestoItem | null;
+      const it = currentExisting as PresupuestoItem | null;
       setFields({
         categoria: it?.categoria || '',
         grupo: it?.grupo || 'Necesidades',
@@ -78,7 +81,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
         notas: it?.notas || '',
       });
     } else if (moduleKey === 'activos') {
-      const it = existing as ActivoItem | null;
+      const it = currentExisting as ActivoItem | null;
       setFields({
         concepto: it?.concepto || '',
         categoria: it?.categoria || 'Ingreso Extra',
@@ -91,7 +94,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
         notas: it?.notas || '',
       });
     } else if (moduleKey === 'pasivos') {
-      const it = existing as PasivoItem | null;
+      const it = currentExisting as PasivoItem | null;
       setFields({
         acreedor: it?.acreedor || '',
         tasaInteres: it ? String(it.tasaInteres) : '0',
@@ -104,7 +107,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
         notas: it?.notas || '',
       });
     } else if (moduleKey === 'patrimonios') {
-      const it = existing as PatrimonioItem | null;
+      const it = currentExisting as PatrimonioItem | null;
       setFields({
         tipoBien: it?.tipoBien || '',
         fechaAdquisicion: it?.fechaAdquisicion || it?.fecha || today,
@@ -113,7 +116,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
         notas: it?.notas || '',
       });
     } else if (moduleKey === 'trading') {
-      const it = existing as TradingItem | null;
+      const it = currentExisting as TradingItem | null;
       setFields({
         activo: it?.activo || '',
         nivelRiesgo: it?.nivelRiesgo || 'Medio',
@@ -123,7 +126,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
         fechaMovimiento: it?.fechaMovimiento || '',
       });
     } else if (moduleKey === 'objetivos') {
-      const it = existing as ObjetivoItem | null;
+      const it = currentExisting as ObjetivoItem | null;
       setFields({
         nombreObjetivo: it?.nombreObjetivo || '',
         fechaLimite: it?.fechaLimite || today,
@@ -136,10 +139,10 @@ export const RecordModal: React.FC<RecordModalProps> = ({
       });
     }
 
-    const base = existing as { attachmentData?: string; attachmentName?: string } | null;
+    const base = currentExisting as { attachmentData?: string; attachmentName?: string } | null;
     setAttachmentData(base?.attachmentData || '');
     setAttachmentName(base?.attachmentName || '');
-  }, [isOpen, moduleKey, editingId, existing]);
+  }, [isOpen, moduleKey, editingId]);
 
   if (!isOpen) return null;
 
