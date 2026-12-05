@@ -7,12 +7,14 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
+          'banana-rancia.png',
           'icon.svg',
           'icon-maskable.svg',
           'apple-touch-icon.png',
@@ -21,15 +23,15 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
         ],
         manifest: {
-          id: '/',
+          id: './',
           name: 'Zai Analytics',
           short_name: 'Zai',
           description:
-            'No recolectamos datos. Forjamos estrategias. Presupuestos, finanzas personales y economía offline.',
+            'No recolectamos datos. Forjamos estrategias. Presupuestos, finanzas personales y economía.',
           lang: 'es',
           dir: 'ltr',
-          start_url: '/',
-          scope: '/',
+          start_url: './',
+          scope: './',
           display: 'standalone',
           orientation: 'portrait-primary',
           background_color: '#0f1412',
@@ -37,25 +39,25 @@ export default defineConfig(() => {
           categories: ['finance', 'productivity', 'utilities'],
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: './pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: './pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: './pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
             },
             {
-              src: '/icon.svg',
+              src: './icon.svg',
               sizes: 'any',
               type: 'image/svg+xml',
               purpose: 'any',
@@ -65,22 +67,26 @@ export default defineConfig(() => {
             {
               name: 'Dashboard',
               short_name: 'Dashboard',
-              url: '/#dashboard',
+              url: './#dashboard',
             },
             {
               name: 'Presupuestos',
               short_name: 'Presupuestos',
-              url: '/#presupuestos',
+              url: './#presupuestos',
             },
             {
               name: 'Registrar activo',
               short_name: 'Activo',
-              url: '/#activos',
+              url: './#activos',
             },
           ],
         },
         workbox: {
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+          navigateFallback: 'index.html',
           navigateFallbackDenylist: [/^\/__\/auth/],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           runtimeCaching: [
@@ -111,8 +117,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs still resolve in production builds.

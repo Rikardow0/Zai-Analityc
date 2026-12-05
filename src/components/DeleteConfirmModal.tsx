@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { drawBananaMascot } from './BananaMascot';
+import React from 'react';
+import { BananaRanciaSvg } from './BananaMascot';
 
 interface DeleteConfirmModalProps {
   isOpen: boolean;
@@ -20,14 +20,6 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   onCancel,
   onConfirm,
 }) => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    if (isOpen && canvasRef.current) {
-      drawBananaMascot(canvasRef.current);
-    }
-  }, [isOpen]);
-
   if (!isOpen) return null;
 
   return (
@@ -35,15 +27,15 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="delete-modal-title"
-      className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[10000] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onCancel}
     >
       <div
         className="bg-[#17201c] border border-red-800/60 w-full max-w-md rounded-2xl shadow-2xl p-6 text-center space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-red-500/50 bg-[#0f1412]">
-          <canvas ref={canvasRef} width={96} height={96} className="w-full h-full" />
+        <div className="w-24 h-24 mx-auto">
+          <BananaRanciaSvg />
         </div>
         <div>
           <h3 id="delete-modal-title" className="text-lg font-bold text-red-400">

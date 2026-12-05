@@ -62,9 +62,77 @@
   }
 }
 
+@keyframes banana-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes banana-jump {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes banana-shake {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  20%, 60% {
+    transform: translateX(-3px);
+  }
+  40%, 80% {
+    transform: translateX(3px);
+  }
+}
+
+.banana-rancia-trigger {
+  width: clamp(60px, 8vw, 80px);
+  height: clamp(60px, 8vw, 80px);
+  min-width: 60px;
+  min-height: 60px;
+  max-width: 120px;
+  max-height: 120px;
+  background: transparent;
+  filter: drop-shadow(0 4px 12px rgba(46, 204, 113, 0.35));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.banana-rancia-trigger.is-idle {
+  animation: banana-float 3s ease-in-out infinite;
+}
+
+.banana-rancia-trigger.is-hovered {
+  animation: none;
+  transform: scale(1.1) rotate(var(--banana-hover-rot, 4deg));
+  filter: drop-shadow(0 6px 18px rgba(46, 204, 113, 0.55));
+}
+
+.banana-rancia-trigger.is-jumping {
+  animation: banana-jump 0.4s ease-out forwards;
+}
+
+.banana-rancia-trigger.is-shaking {
+  animation: banana-shake 0.5s ease-in-out infinite;
+  filter: drop-shadow(0 4px 16px rgba(231, 76, 60, 0.55));
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
+

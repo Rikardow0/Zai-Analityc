@@ -6,7 +6,11 @@ import { FirebaseProvider } from './contexts/FirebaseContext.tsx';
 import './index.css';
 
 if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-  registerSW({ immediate: true });
+  try {
+    registerSW({ immediate: true });
+  } catch (err) {
+    console.warn('Service worker registration skipped:', err);
+  }
 }
 
 createRoot(document.getElementById('root')!).render(

@@ -60,7 +60,10 @@ function mapAuthError(err: unknown): string {
     return 'Sin conexión a internet. Conéctate para iniciar sesión con tu cuenta de Google.';
   }
   if (code === 'auth/unauthorized-domain') {
-    return 'Este dominio aún no está autorizado en Firebase Authentication.';
+    const host = typeof window !== 'undefined' ? window.location.hostname : '';
+    return host
+      ? `El dominio "${host}" aún no está autorizado en Firebase Authentication (Configuración → Dominios autorizados).`
+      : 'Este dominio aún no está autorizado en Firebase Authentication.';
   }
   return 'No se pudo iniciar sesión con Google. Intenta nuevamente.';
 }
@@ -83,17 +86,39 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser);
-      setAuthReady(true);
-      if (!firebaseUser) {
-        setUserAccount(null);
-        setProfiles([]);
-        setLocalActiveProfileId('');
-        setInitializingAccount(false);
+    let settled = false;
+    const fallbackTimer = window.setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        setAuthReady(true);
       }
-    });
-    return () => unsub();
+    }, 4000);
+
+    const unsub = onAuthStateChanged(
+      auth,
+      (firebaseUser) => {
+        settled = true;
+        window.clearTimeout(fallbackTimer);
+        setUser(firebaseUser);
+        setAuthReady(true);
+        if (!firebaseUser) {
+          setUserAccount(null);
+          setProfiles([]);
+          setLocalActiveProfileId('');
+          setInitializingAccount(false);
+        }
+      },
+      (err) => {
+        settled = true;
+        window.clearTimeout(fallbackTimer);
+        setAuthError(mapAuthError(err));
+        setAuthReady(true);
+      }
+    );
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      unsub();
+    };
   }, []);
 
   useEffect(() => {

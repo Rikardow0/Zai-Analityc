@@ -310,7 +310,12 @@ export default function App() {
 
   // Gate entire application behind Google Sign-In
   if (!user) {
-    return <AuthScreen />;
+    return (
+      <>
+        <AuthScreen />
+        <BananaMascot isAuthenticated={false} />
+      </>
+    );
   }
 
   const uid = user.uid;

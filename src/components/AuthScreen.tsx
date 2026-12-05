@@ -162,7 +162,7 @@ export const AuthScreen: React.FC = () => {
         </div>
       </main>
 
-      <footer className="relative z-10 px-6 py-4 text-center text-xs text-[#98aba2]/75 border-t border-[#2e453a]/30">
+      <footer className="relative z-10 px-6 py-4 pb-20 sm:pb-4 text-center text-xs text-[#98aba2]/75 border-t border-[#2e453a]/30">
         Zai Analytics · &ldquo;No recolectamos datos. Forjamos estrategias.&rdquo;
       </footer>
     </div>
