@@ -51,6 +51,39 @@ import {
 const BATCH_LIMIT = 8;
 const BOOTSTRAP_TIMEOUT_MS = 12000;
 
+function isTransientFirestoreError(err: unknown): boolean {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code || '').toLowerCase()
+      : '';
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return (
+    code.includes('unavailable') ||
+    code.includes('deadline-exceeded') ||
+    msg.includes('unavailable') ||
+    msg.includes('client is offline') ||
+    msg.includes('could not reach cloud firestore')
+  );
+}
+
+async function withTransientRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
+  let attempt = 0;
+  let lastErr: unknown;
+  while (attempt <= maxRetries) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (!isTransientFirestoreError(err) || attempt === maxRetries) {
+        throw err;
+      }
+      await new Promise((resolve) => globalThis.setTimeout(resolve, 600 * (attempt + 1)));
+      attempt += 1;
+    }
+  }
+  throw lastErr;
+}
+
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const timer = globalThis.setTimeout(() => {
@@ -103,20 +136,24 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
   let activeProfileId = '';
 
   try {
-    const userSnap = await withTimeout(getDoc(userRef), BOOTSTRAP_TIMEOUT_MS, 'leer cuenta');
+    const userSnap = await withTransientRetry(() =>
+      withTimeout(getDoc(userRef), BOOTSTRAP_TIMEOUT_MS, 'leer cuenta')
+    );
     if (!userSnap.exists()) {
-      await withTimeout(
-        setDoc(userRef, {
-          uid,
-          displayName,
-          email,
-          photoURL,
-          activeProfileId: '',
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        }),
-        BOOTSTRAP_TIMEOUT_MS,
-        'crear cuenta'
+      await withTransientRetry(() =>
+        withTimeout(
+          setDoc(userRef, {
+            uid,
+            displayName,
+            email,
+            photoURL,
+            activeProfileId: '',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          }),
+          BOOTSTRAP_TIMEOUT_MS,
+          'crear cuenta'
+        )
       );
     } else {
       const existing = userSnap.data() as Partial<UserAccount>;
@@ -126,15 +163,17 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
         existing.email !== email ||
         (existing.photoURL || '') !== photoURL
       ) {
-        await withTimeout(
-          updateDoc(userRef, {
-            displayName,
-            email,
-            photoURL,
-            updatedAt: serverTimestamp(),
-          }),
-          BOOTSTRAP_TIMEOUT_MS,
-          'actualizar cuenta'
+        await withTransientRetry(() =>
+          withTimeout(
+            updateDoc(userRef, {
+              displayName,
+              email,
+              photoURL,
+              updatedAt: serverTimestamp(),
+            }),
+            BOOTSTRAP_TIMEOUT_MS,
+            'actualizar cuenta'
+          )
         );
       }
     }
@@ -151,7 +190,9 @@ export async function ensureUserAndDefaultProfile(user: User): Promise<{
 
   let profiles: FinancialProfile[] = [];
   try {
-    const snap = await withTimeout(getDocs(profilesQuery), BOOTSTRAP_TIMEOUT_MS, 'cargar perfiles');
+    const snap = await withTransientRetry(() =>
+      withTimeout(getDocs(profilesQuery), BOOTSTRAP_TIMEOUT_MS, 'cargar perfiles')
+    );
     profiles = snap.docs
       .map((d) => mapSnapshotProfile(d.id, uid, d.data() as Partial<FinancialProfile>))
       .sort((a, b) => a.name.localeCompare(b.name, 'es'));

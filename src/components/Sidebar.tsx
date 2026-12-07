@@ -22,6 +22,7 @@ import {
   HardDrive,
   Cloud,
   Loader2,
+  Bot,
 } from 'lucide-react';
 import type { FinancialProfile, ProfileType, TabId, UserAccount } from '../types/finance';
 import type { StorageMode } from '../services/localWorkspaceService';
@@ -52,6 +53,7 @@ export const NAV_ITEMS: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: 'dashboard', label: 'Dashboard', shortLabel: 'Inicio', icon: LayoutDashboard },
+  { id: 'asistente', label: 'Asistente IA', shortLabel: 'Asistente', icon: Bot },
   { id: 'presupuestos', label: 'Presupuestos', shortLabel: 'Presup.', icon: PieChart },
   { id: 'activos', label: 'Activos (Ingresos)', shortLabel: 'Activos', icon: Wallet },
   { id: 'pasivos', label: 'Pasivos (Deudas)', shortLabel: 'Pasivos', icon: CreditCard },

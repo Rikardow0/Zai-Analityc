@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   LayoutDashboard,
+  Bot,
   PieChart,
-  Wallet,
   Calculator,
   Menu,
 } from 'lucide-react';
@@ -25,8 +25,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     icon: React.ComponentType<{ className?: string }>;
   }> = [
     { id: 'dashboard', label: 'Inicio', icon: LayoutDashboard },
+    { id: 'asistente', label: 'IA', icon: Bot },
     { id: 'presupuestos', label: 'Presup.', icon: PieChart },
-    { id: 'activos', label: 'Activos', icon: Wallet },
     { id: 'economia', label: 'Economía', icon: Calculator },
   ];
 

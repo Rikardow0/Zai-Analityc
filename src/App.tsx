@@ -71,11 +71,13 @@ import {
   updateLocalBudgetSpent,
 } from './services/localWorkspaceService';
 import type { AnyFinanceRecord } from './utils/firestoreMapper';
+import type { ReceiptApplyPlan } from './types/ai';
 import { AuthScreen } from './components/AuthScreen';
 import { ProfileManagerModal } from './components/ProfileManagerModal';
 import { Sidebar } from './components/Sidebar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { DashboardView } from './components/DashboardView';
+import { AiAssistantView } from './components/AiAssistantView';
 import { PresupuestosView } from './components/PresupuestosView';
 import {
   ActivosView,
@@ -102,6 +104,7 @@ const BANANA_DELETE_QUOTES = [
 
 const VALID_TABS: TabId[] = [
   'dashboard',
+  'asistente',
   'presupuestos',
   'activos',
   'pasivos',
@@ -116,6 +119,10 @@ const TAB_META: Record<TabId, { title: string; desc: string }> = {
   dashboard: {
     title: 'Dashboard Analítico',
     desc: 'Resumen consolidado de patrimonio, presupuestos, flujo y vencimientos.',
+  },
+  asistente: {
+    title: 'Asistente IA Financiero',
+    desc: 'Escaneo de facturas de mercado para presupuestos y estructuración de proyectos de inversión.',
   },
   presupuestos: {
     title: 'Presupuestos Mensuales',
@@ -688,6 +695,43 @@ export default function App() {
       .catch(() => notify('No se pudieron crear los presupuestos 50/30/20.', 'error'));
   };
 
+  const handleApplyReceiptPlan = async (plan: ReceiptApplyPlan, comercio: string) => {
+    if (!isCloud) {
+      let nextData = data;
+      for (const upd of plan.budgetUpdates) {
+        nextData = updateLocalBudgetSpent(profileId, upd.budgetId, upd.nextSpent, upd.nextStatus);
+      }
+      if (plan.newBudgets.length > 0) {
+        nextData = batchAddLocalRecords(profileId, plan.newBudgets);
+      }
+      setData(nextData);
+      notify(`Factura de "${comercio}" aplicada a tus presupuestos`, 'success');
+      return;
+    }
+
+    for (const upd of plan.budgetUpdates) {
+      await updateBudgetSpentInDb(uid, profileId, upd.budgetId, upd.nextSpent, upd.nextStatus);
+    }
+    if (plan.newBudgets.length > 0) {
+      await batchCreateRecordsInDb(uid, profileId, plan.newBudgets);
+    }
+    notify(`Factura de "${comercio}" sincronizada en tus presupuestos`, 'success');
+  };
+
+  const handleApplyInvestmentRecords = async (
+    entries: Array<{ module: DataModuleKey; item: AnyFinanceRecord }>,
+    projectName: string
+  ) => {
+    if (entries.length === 0) return;
+    if (!isCloud) {
+      setData(batchAddLocalRecords(profileId, entries));
+      notify(`Proyecto "${projectName}" cargado (${entries.length} registros)`, 'success');
+      return;
+    }
+    await batchCreateRecordsInDb(uid, profileId, entries);
+    notify(`Proyecto "${projectName}" sincronizado (${entries.length} registros)`, 'success');
+  };
+
   const handleImportExcelFile = async (file: File) => {
     try {
       const rows = await parseExcelFileToRows(file);
@@ -895,6 +939,16 @@ export default function App() {
             <>
               {activeTab === 'dashboard' && (
                 <DashboardView data={data} onNavigate={handleSelectTab} />
+              )}
+
+              {activeTab === 'asistente' && (
+                <AiAssistantView
+                  data={data}
+                  activeProfile={activeProfile}
+                  onApplyReceiptPlan={handleApplyReceiptPlan}
+                  onApplyInvestmentRecords={handleApplyInvestmentRecords}
+                  onNavigate={handleSelectTab}
+                />
               )}
 
               {activeTab === 'presupuestos' && (

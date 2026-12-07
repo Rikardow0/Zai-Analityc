@@ -328,6 +328,10 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             setBootstrapError(
               'La nube tardó demasiado en responder al cargar tus perfiles. Reintenta o continúa guardando en este navegador.'
             );
+          } else if (lower.includes('unavailable') || lower.includes('offline')) {
+            setBootstrapError(
+              'No se pudo establecer conexión estable con Cloud Firestore (red o proxy temporalmente inestable). Reintenta o continúa en modo navegador.'
+            );
           } else if (lower.includes('permission') || lower.includes('insufficient')) {
             setBootstrapError(
               'Firestore rechazó el acceso inicial para tu cuenta. Reintenta, cambia de cuenta o continúa en modo navegador.'

@@ -87,7 +87,7 @@ export default defineConfig(() => {
           skipWaiting: true,
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           navigateFallback: 'index.html',
-          navigateFallbackDenylist: [/^\/__\/auth/, /\/assets\//, /\.[a-zA-Z0-9]+$/],
+          navigateFallbackDenylist: [/^\/__\/auth/, /^\/api\//, /\/assets\//, /\.[a-zA-Z0-9]+$/],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['**/assets/aistudio/**'],
           runtimeCaching: [

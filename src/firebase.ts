@@ -24,7 +24,8 @@ function createFirestoreInstance(): Firestore {
     return initializeFirestore(
       firebaseApp,
       {
-        experimentalAutoDetectLongPolling: true,
+        experimentalForceLongPolling: true,
+        ignoreUndefinedProperties: true,
       },
       firebaseConfig.firestoreDatabaseId
     );
@@ -132,4 +133,14 @@ async function testConnection(): Promise<void> {
   }
 }
 
-void testConnection();
+if (typeof window !== 'undefined' && typeof navigator !== 'undefined' && !navigator.onLine) {
+  window.addEventListener(
+    'online',
+    () => {
+      void testConnection();
+    },
+    { once: true }
+  );
+} else {
+  void testConnection();
+}

@@ -8,6 +8,7 @@ export type DataModuleKey =
 
 export type TabId =
   | 'dashboard'
+  | 'asistente'
   | 'presupuestos'
   | 'activos'
   | 'pasivos'
