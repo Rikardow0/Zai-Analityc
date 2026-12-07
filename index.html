@@ -210,19 +210,53 @@
           );
         });
 
+        function tryRedirectToPrebuiltDocs(onUnavailable) {
+          var p = window.location.pathname || '/';
+          if (p.indexOf('/docs/') !== -1) {
+            onUnavailable();
+            return;
+          }
+          var base = p.endsWith('/')
+            ? p
+            : p.endsWith('.html')
+              ? p.slice(0, p.lastIndexOf('/') + 1)
+              : p + '/';
+          var docsIndex = base + 'docs/index.html';
+          var docsUrl = base + 'docs/' + window.location.search + window.location.hash;
+          fetch(docsIndex, { method: 'HEAD', cache: 'no-store' })
+            .then(function (res) {
+              if (res && res.ok) {
+                window.location.replace(docsUrl);
+              } else {
+                onUnavailable();
+              }
+            })
+            .catch(function () {
+              onUnavailable();
+            });
+        }
+
         window.addEventListener('error', function (event) {
           if (window.__ZAI_BOOTED__) return;
           var target = event && event.target;
           if (target && target.tagName === 'SCRIPT') {
             var src = target.getAttribute('src') || '';
             bootError = 'No se pudo cargar el script: ' + src;
-            var isGithubRaw =
-              window.location.hostname.indexOf('github.io') !== -1 &&
-              src.indexOf('/src/main.tsx') !== -1;
-            var msg = isGithubRaw
-              ? 'GitHub Pages está sirviendo el código fuente sin compilar. En tu repositorio ve a Settings → Pages → Source y selecciona "GitHub Actions".'
-              : 'No se pudo descargar el paquete principal de la aplicación. Limpia caché y recarga.';
-            tryAutoHealOnce(msg, bootError);
+            var isRawTsx = src.indexOf('/src/main.tsx') !== -1;
+            if (isRawTsx) {
+              tryRedirectToPrebuiltDocs(function () {
+                var isGithub = window.location.hostname.indexOf('github.io') !== -1;
+                var msg = isGithub
+                  ? 'GitHub Pages está sirviendo el código fuente sin compilar. En tu repositorio ve a Settings → Pages → Source y selecciona "GitHub Actions" (o la carpeta "/docs").'
+                  : 'No se pudo descargar el paquete principal de la aplicación. Limpia caché y recarga.';
+                tryAutoHealOnce(msg, bootError);
+              });
+              return;
+            }
+            tryAutoHealOnce(
+              'No se pudo descargar el paquete principal de la aplicación. Limpia caché y recarga.',
+              bootError
+            );
             return;
           }
           if (event && event.message) {
@@ -239,12 +273,14 @@
 
         window.setTimeout(function () {
           if (window.__ZAI_BOOTED__) return;
-          var isGithub = window.location.hostname.indexOf('github.io') !== -1;
-          var msg = isGithub
-            ? 'La app no terminó de iniciar en GitHub Pages. Si publicaste desde rama main, cambia Settings → Pages → Source a "GitHub Actions", o limpia la caché.'
-            : 'La aplicación tardó más de lo esperado en iniciar. Prueba limpiar la caché y recargar.';
-          tryAutoHealOnce(msg, bootError || 'Tiempo de espera de inicio agotado');
-        }, 5000);
+          tryRedirectToPrebuiltDocs(function () {
+            var isGithub = window.location.hostname.indexOf('github.io') !== -1;
+            var msg = isGithub
+              ? 'La app no terminó de iniciar en GitHub Pages. Cambia Settings → Pages → Source a "GitHub Actions" o a la carpeta "/docs", o limpia la caché.'
+              : 'La aplicación tardó más de lo esperado en iniciar. Prueba limpiar la caché y recargar.';
+            tryAutoHealOnce(msg, bootError || 'Tiempo de espera de inicio agotado');
+          });
+        }, 3000);
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>

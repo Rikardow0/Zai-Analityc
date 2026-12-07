@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Zai Analytics — Presupuestos, Finanzas y Economía</title>
+    <meta
+      name="description"
+      content="No recolectamos datos. Forjamos estrategias. Plataforma offline de presupuestos, finanzas personales, patrimonio, inversiones y simuladores económicos."
+    />
+    <meta property="og:title" content="Zai Analytics — Presupuestos, Finanzas y Economía" />
+    <meta
+      property="og:description"
+      content="No recolectamos datos. Forjamos estrategias. Plataforma offline de presupuestos, finanzas personales, patrimonio, inversiones y simuladores económicos."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f1412" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Zai" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>html,body{color:#e3ece8;background-color:#0f1412;margin:0;font-family:Plus Jakarta Sans,-apple-system,BlinkMacSystemFont,sans-serif}#boot-fallback{box-sizing:border-box;color:#98aba2;text-align:center;background-color:#0f1412;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:100dvh;padding:24px;font-size:14px;display:flex}#boot-fallback .kanji{color:#d9a324;background:#17201c;border:1px solid #2e453a;border-radius:14px;justify-content:center;align-items:center;width:52px;height:52px;font-size:28px;font-weight:800;display:flex}#boot-fallback .boot-card{color:#e3ece8;text-align:left;background:#17201c;border:1px solid #2e453a;border-radius:16px;flex-direction:column;gap:12px;width:100%;max-width:440px;padding:20px;display:none}#boot-fallback .boot-card h1{color:#fff;margin:0;font-size:16px;font-weight:800}#boot-fallback .boot-card p{color:#98aba2;margin:0;font-size:13px;line-height:1.5}#boot-fallback .boot-card code{color:#f87171;word-break:break-word;background:#0f1412;border:1px solid #2e453a;border-radius:8px;padding:8px 10px;font-family:JetBrains Mono,monospace;font-size:11px;display:block}#boot-fallback .boot-btn{appearance:none;color:#0f1412;cursor:pointer;background:#bfdd31;border:0;border-radius:10px;width:100%;padding:10px 14px;font-size:13px;font-weight:800}</style>
+    <script type="module" crossorigin src="./assets/index-DLIAnvwG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-T6DLsRkN.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body class="bg-[#0f1412] text-[#e3ece8] antialiased selection:bg-[#bfdd31]/25 selection:text-[#bfdd31]">
+    <div id="root">
+      <div id="boot-fallback">
+        <div class="kanji">財</div>
+        <span id="boot-status">Iniciando Zai Analytics...</span>
+        <div id="boot-recovery" class="boot-card" role="alert">
+          <h1>No se pudo completar el inicio</h1>
+          <p id="boot-reason">La aplicación tardó demasiado en cargar sus archivos iniciales.</p>
+          <code id="boot-detail" style="display:none"></code>
+          <button id="boot-reset-btn" type="button" class="boot-btn">
+            Limpiar caché y recargar
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        window.__ZAI_BOOTED__ = false;
+        var bootError = '';
+
+        function clearCachesAndReload() {
+          var tasks = [];
+          try {
+            if ('serviceWorker' in navigator && navigator.serviceWorker) {
+              tasks.push(
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                }).catch(function () {})
+              );
+            }
+          } catch (e) {}
+          try {
+            if ('caches' in window && window.caches) {
+              tasks.push(
+                window.caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+                }).catch(function () {})
+              );
+            }
+          } catch (e) {}
+          Promise.all(tasks).finally(function () {
+            window.location.reload();
+          });
+        }
+
+        function showBootRecovery(reason, detail) {
+          if (window.__ZAI_BOOTED__) return;
+          var card = document.getElementById('boot-recovery');
+          var statusEl = document.getElementById('boot-status');
+          var reasonEl = document.getElementById('boot-reason');
+          var detailEl = document.getElementById('boot-detail');
+          var btn = document.getElementById('boot-reset-btn');
+          if (!card) return;
+          if (statusEl) statusEl.style.display = 'none';
+          if (reasonEl && reason) reasonEl.textContent = reason;
+          if (detailEl && detail) {
+            detailEl.textContent = String(detail).slice(0, 260);
+            detailEl.style.display = 'block';
+          }
+          card.style.display = 'flex';
+          if (btn && !btn.dataset.bound) {
+            btn.dataset.bound = '1';
+            btn.addEventListener('click', clearCachesAndReload);
+          }
+        }
+
+        function tryAutoHealOnce(reason, detail) {
+          if (window.__ZAI_BOOTED__) return;
+          var alreadyHealed = false;
+          try {
+            alreadyHealed = sessionStorage.getItem('zai_boot_healed_v1') === '1';
+          } catch (e) {}
+
+          var hasController = false;
+          try {
+            hasController = Boolean(
+              'serviceWorker' in navigator &&
+              navigator.serviceWorker &&
+              navigator.serviceWorker.controller
+            );
+          } catch (e) {}
+
+          if (hasController && !alreadyHealed) {
+            try { sessionStorage.setItem('zai_boot_healed_v1', '1'); } catch (e) {}
+            clearCachesAndReload();
+            return;
+          }
+          showBootRecovery(reason, detail);
+        }
+
+        window.addEventListener('vite:preloadError', function () {
+          tryAutoHealOnce(
+            'Se detectó una actualización pendiente en caché.',
+            'vite:preloadError'
+          );
+        });
+
+        function tryRedirectToPrebuiltDocs(onUnavailable) {
+          var p = window.location.pathname || '/';
+          if (p.indexOf('/docs/') !== -1) {
+            onUnavailable();
+            return;
+          }
+          var base = p.endsWith('/')
+            ? p
+            : p.endsWith('.html')
+              ? p.slice(0, p.lastIndexOf('/') + 1)
+              : p + '/';
+          var docsIndex = base + 'docs/index.html';
+          var docsUrl = base + 'docs/' + window.location.search + window.location.hash;
+          fetch(docsIndex, { method: 'HEAD', cache: 'no-store' })
+            .then(function (res) {
+              if (res && res.ok) {
+                window.location.replace(docsUrl);
+              } else {
+                onUnavailable();
+              }
+            })
+            .catch(function () {
+              onUnavailable();
+            });
+        }
+
+        window.addEventListener('error', function (event) {
+          if (window.__ZAI_BOOTED__) return;
+          var target = event && event.target;
+          if (target && target.tagName === 'SCRIPT') {
+            var src = target.getAttribute('src') || '';
+            bootError = 'No se pudo cargar el script: ' + src;
+            var isRawTsx = src.indexOf('/src/main.tsx') !== -1;
+            if (isRawTsx) {
+              tryRedirectToPrebuiltDocs(function () {
+                var isGithub = window.location.hostname.indexOf('github.io') !== -1;
+                var msg = isGithub
+                  ? 'GitHub Pages está sirviendo el código fuente sin compilar. En tu repositorio ve a Settings → Pages → Source y selecciona "GitHub Actions" (o la carpeta "/docs").'
+                  : 'No se pudo descargar el paquete principal de la aplicación. Limpia caché y recarga.';
+                tryAutoHealOnce(msg, bootError);
+              });
+              return;
+            }
+            tryAutoHealOnce(
+              'No se pudo descargar el paquete principal de la aplicación. Limpia caché y recarga.',
+              bootError
+            );
+            return;
+          }
+          if (event && event.message) {
+            bootError = event.message;
+            showBootRecovery('Error al iniciar la aplicación en este navegador.', bootError);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (event) {
+          if (window.__ZAI_BOOTED__) return;
+          var r = event && event.reason;
+          bootError = (r && r.message) ? r.message : String(r || 'Promise rejected');
+        });
+
+        window.setTimeout(function () {
+          if (window.__ZAI_BOOTED__) return;
+          tryRedirectToPrebuiltDocs(function () {
+            var isGithub = window.location.hostname.indexOf('github.io') !== -1;
+            var msg = isGithub
+              ? 'La app no terminó de iniciar en GitHub Pages. Cambia Settings → Pages → Source a "GitHub Actions" o a la carpeta "/docs", o limpia la caché.'
+              : 'La aplicación tardó más de lo esperado en iniciar. Prueba limpiar la caché y recargar.';
+            tryAutoHealOnce(msg, bootError || 'Tiempo de espera de inicio agotado');
+          });
+        }, 3000);
+      })();
+    </script>
+  </body>
+</html>
