@@ -42,10 +42,13 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 12px;
+        gap: 14px;
+        padding: 24px;
+        box-sizing: border-box;
         background-color: #0f1412;
         color: #98aba2;
         font-size: 14px;
+        text-align: center;
       }
       #boot-fallback .kanji {
         width: 52px;
@@ -60,29 +63,189 @@
         font-size: 28px;
         font-weight: 800;
       }
+      #boot-fallback .boot-card {
+        max-width: 440px;
+        width: 100%;
+        background: #17201c;
+        border: 1px solid #2e453a;
+        border-radius: 16px;
+        padding: 20px;
+        color: #e3ece8;
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        text-align: left;
+      }
+      #boot-fallback .boot-card h1 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+      #boot-fallback .boot-card p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #98aba2;
+      }
+      #boot-fallback .boot-card code {
+        display: block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #f87171;
+        background: #0f1412;
+        border: 1px solid #2e453a;
+        border-radius: 8px;
+        padding: 8px 10px;
+        word-break: break-word;
+      }
+      #boot-fallback .boot-btn {
+        appearance: none;
+        border: 0;
+        border-radius: 10px;
+        background: #bfdd31;
+        color: #0f1412;
+        font-weight: 800;
+        font-size: 13px;
+        padding: 10px 14px;
+        cursor: pointer;
+        width: 100%;
+      }
     </style>
   </head>
   <body class="bg-[#0f1412] text-[#e3ece8] antialiased selection:bg-[#bfdd31]/25 selection:text-[#bfdd31]">
     <div id="root">
       <div id="boot-fallback">
         <div class="kanji">財</div>
-        <span>Iniciando Zai Analytics...</span>
+        <span id="boot-status">Iniciando Zai Analytics...</span>
+        <div id="boot-recovery" class="boot-card" role="alert">
+          <h1>No se pudo completar el inicio</h1>
+          <p id="boot-reason">La aplicación tardó demasiado en cargar sus archivos iniciales.</p>
+          <code id="boot-detail" style="display:none"></code>
+          <button id="boot-reset-btn" type="button" class="boot-btn">
+            Limpiar caché y recargar
+          </button>
+        </div>
       </div>
     </div>
     <script>
-      window.addEventListener('vite:preloadError', function () {
-        try {
-          if (sessionStorage.getItem('zai_preload_reloaded')) return;
-          sessionStorage.setItem('zai_preload_reloaded', '1');
-          if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function (regs) {
-              return Promise.all(regs.map(function (r) { return r.unregister(); }));
-            }).finally(function () { window.location.reload(); });
-          } else {
+      (function () {
+        window.__ZAI_BOOTED__ = false;
+        var bootError = '';
+
+        function clearCachesAndReload() {
+          var tasks = [];
+          try {
+            if ('serviceWorker' in navigator && navigator.serviceWorker) {
+              tasks.push(
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                }).catch(function () {})
+              );
+            }
+          } catch (e) {}
+          try {
+            if ('caches' in window && window.caches) {
+              tasks.push(
+                window.caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+                }).catch(function () {})
+              );
+            }
+          } catch (e) {}
+          Promise.all(tasks).finally(function () {
             window.location.reload();
+          });
+        }
+
+        function showBootRecovery(reason, detail) {
+          if (window.__ZAI_BOOTED__) return;
+          var card = document.getElementById('boot-recovery');
+          var statusEl = document.getElementById('boot-status');
+          var reasonEl = document.getElementById('boot-reason');
+          var detailEl = document.getElementById('boot-detail');
+          var btn = document.getElementById('boot-reset-btn');
+          if (!card) return;
+          if (statusEl) statusEl.style.display = 'none';
+          if (reasonEl && reason) reasonEl.textContent = reason;
+          if (detailEl && detail) {
+            detailEl.textContent = String(detail).slice(0, 260);
+            detailEl.style.display = 'block';
           }
-        } catch (e) {}
-      });
+          card.style.display = 'flex';
+          if (btn && !btn.dataset.bound) {
+            btn.dataset.bound = '1';
+            btn.addEventListener('click', clearCachesAndReload);
+          }
+        }
+
+        function tryAutoHealOnce(reason, detail) {
+          if (window.__ZAI_BOOTED__) return;
+          var alreadyHealed = false;
+          try {
+            alreadyHealed = sessionStorage.getItem('zai_boot_healed_v1') === '1';
+          } catch (e) {}
+
+          var hasController = false;
+          try {
+            hasController = Boolean(
+              'serviceWorker' in navigator &&
+              navigator.serviceWorker &&
+              navigator.serviceWorker.controller
+            );
+          } catch (e) {}
+
+          if (hasController && !alreadyHealed) {
+            try { sessionStorage.setItem('zai_boot_healed_v1', '1'); } catch (e) {}
+            clearCachesAndReload();
+            return;
+          }
+          showBootRecovery(reason, detail);
+        }
+
+        window.addEventListener('vite:preloadError', function () {
+          tryAutoHealOnce(
+            'Se detectó una actualización pendiente en caché.',
+            'vite:preloadError'
+          );
+        });
+
+        window.addEventListener('error', function (event) {
+          if (window.__ZAI_BOOTED__) return;
+          var target = event && event.target;
+          if (target && target.tagName === 'SCRIPT') {
+            var src = target.getAttribute('src') || '';
+            bootError = 'No se pudo cargar el script: ' + src;
+            var isGithubRaw =
+              window.location.hostname.indexOf('github.io') !== -1 &&
+              src.indexOf('/src/main.tsx') !== -1;
+            var msg = isGithubRaw
+              ? 'GitHub Pages está sirviendo el código fuente sin compilar. En tu repositorio ve a Settings → Pages → Source y selecciona "GitHub Actions".'
+              : 'No se pudo descargar el paquete principal de la aplicación. Limpia caché y recarga.';
+            tryAutoHealOnce(msg, bootError);
+            return;
+          }
+          if (event && event.message) {
+            bootError = event.message;
+            showBootRecovery('Error al iniciar la aplicación en este navegador.', bootError);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (event) {
+          if (window.__ZAI_BOOTED__) return;
+          var r = event && event.reason;
+          bootError = (r && r.message) ? r.message : String(r || 'Promise rejected');
+        });
+
+        window.setTimeout(function () {
+          if (window.__ZAI_BOOTED__) return;
+          var isGithub = window.location.hostname.indexOf('github.io') !== -1;
+          var msg = isGithub
+            ? 'La app no terminó de iniciar en GitHub Pages. Si publicaste desde rama main, cambia Settings → Pages → Source a "GitHub Actions", o limpia la caché.'
+            : 'La aplicación tardó más de lo esperado en iniciar. Prueba limpiar la caché y recargar.';
+          tryAutoHealOnce(msg, bootError || 'Tiempo de espera de inicio agotado');
+        }, 5000);
+      })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>

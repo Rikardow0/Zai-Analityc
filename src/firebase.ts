@@ -1,5 +1,12 @@
 import { getApp, getApps, initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import {
+  browserPopupRedirectResolver,
+  getAuth,
+  GoogleAuthProvider,
+  initializeAuth,
+  inMemoryPersistence,
+  type Auth,
+} from 'firebase/auth';
 import {
   doc,
   getDocFromServer,
@@ -26,9 +33,20 @@ function createFirestoreInstance(): Firestore {
   }
 }
 
+function createAuthInstance(): Auth {
+  try {
+    return getAuth(firebaseApp);
+  } catch {
+    return initializeAuth(firebaseApp, {
+      persistence: inMemoryPersistence,
+      popupRedirectResolver: browserPopupRedirectResolver,
+    });
+  }
+}
+
 // Connect explicitly to the provisioned named Firestore database with auto long-polling.
 export const db = createFirestoreInstance();
-export const auth = getAuth(firebaseApp);
+export const auth = createAuthInstance();
 
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({

@@ -84,11 +84,37 @@ interface FirebaseContextValue {
 
 const FirebaseContext = createContext<FirebaseContextValue | null>(null);
 
+const REDIRECT_PENDING_KEY = 'zai_google_redirect_pending';
+
+function isRedirectPending(): boolean {
+  try {
+    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(REDIRECT_PENDING_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setRedirectPending(pending: boolean): void {
+  try {
+    if (typeof sessionStorage === 'undefined') return;
+    if (pending) {
+      sessionStorage.setItem(REDIRECT_PENDING_KEY, '1');
+    } else {
+      sessionStorage.removeItem(REDIRECT_PENDING_KEY);
+    }
+  } catch {
+    // Ignore sessionStorage errors in restricted iframes
+  }
+}
+
 export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const initialLocalMode = getSavedLocalModeFlag();
   const [user, setUser] = useState<User | null>(null);
-  const [localModeActive, setLocalModeActive] = useState<boolean>(() => getSavedLocalModeFlag());
-  const [authReady, setAuthReady] = useState(false);
-  const [authStage, setAuthStage] = useState<AuthVerificationStage>('checking_session');
+  const [localModeActive, setLocalModeActive] = useState<boolean>(initialLocalMode);
+  const [authReady, setAuthReady] = useState<boolean>(initialLocalMode);
+  const [authStage, setAuthStage] = useState<AuthVerificationStage>(
+    initialLocalMode ? 'ready' : 'checking_session'
+  );
   const [initializingAccount, setInitializingAccount] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -142,26 +168,29 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setUser(firebaseUser);
   }, []);
 
-  // 1. Auth session observer + pending redirect resolver
+  // 1. Auth session observer + pending redirect resolver (only runs getRedirectResult when a redirect was initiated)
   useEffect(() => {
     let settled = false;
     let active = true;
 
-    void resolvePendingGoogleRedirect(auth)
-      .then((redirectUser) => {
-        if (!active || !redirectUser) return;
-        settled = true;
-        applyAuthenticatedUser(redirectUser);
-        setAuthReady(true);
-      })
-      .catch((err) => {
-        if (!active) return;
-        console.error('Google redirect auth error:', err);
-        const mapped = mapGoogleAuthError(err);
-        setAuthError(mapped.message);
-        setAuthErrorCode(mapped.code);
-        setCanOfferRedirect(mapped.canOfferRedirect);
-      });
+    if (isRedirectPending()) {
+      setRedirectPending(false);
+      void resolvePendingGoogleRedirect(auth)
+        .then((redirectUser) => {
+          if (!active || !redirectUser) return;
+          settled = true;
+          applyAuthenticatedUser(redirectUser);
+          setAuthReady(true);
+        })
+        .catch((err) => {
+          if (!active) return;
+          console.error('Google redirect auth error:', err);
+          const mapped = mapGoogleAuthError(err);
+          setAuthError(mapped.message);
+          setAuthErrorCode(mapped.code);
+          setCanOfferRedirect(mapped.canOfferRedirect);
+        });
+    }
 
     const fallbackTimer = window.setTimeout(() => {
       if (!settled && active) {
@@ -169,7 +198,7 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setAuthReady(true);
         setAuthStage((prev) => (prev === 'checking_session' ? 'idle' : prev));
       }
-    }, 3500);
+    }, 1800);
 
     const unsub = onAuthStateChanged(
       auth,
@@ -364,8 +393,10 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setAuthStage('redirecting');
 
     try {
+      setRedirectPending(true);
       await linkGoogleAccountWithRedirect(auth, googleProvider);
     } catch (err) {
+      setRedirectPending(false);
       console.error('Google Sign-In redirect error:', err);
       const mapped = mapGoogleAuthError(err);
       setAuthError(mapped.message);

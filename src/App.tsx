@@ -370,16 +370,15 @@ export default function App() {
           <Loader2 className="w-4 h-4 animate-spin text-[#bfdd31] shrink-0" />
           <span>{stageLabel}</span>
         </div>
-        {storageMode === 'cloud' && (
-          <button
-            type="button"
-            onClick={enterLocalMode}
-            className="mt-1 px-4 py-2 rounded-lg bg-[#17201c] hover:bg-[#2e453a]/60 border border-[#2e453a] text-xs font-semibold text-[#e3ece8] inline-flex items-center gap-2 transition-colors"
-          >
-            <HardDrive className="w-3.5 h-3.5 text-[#bfdd31]" />
-            Continuar sin esperar (guardar en navegador)
-          </button>
-        )}
+        <button
+          type="button"
+          data-testid="loader-local-fallback-btn"
+          onClick={enterLocalMode}
+          className="mt-1 px-4 py-2 rounded-lg bg-[#17201c] hover:bg-[#2e453a]/60 border border-[#2e453a] text-xs font-semibold text-[#e3ece8] inline-flex items-center gap-2 transition-colors"
+        >
+          <HardDrive className="w-3.5 h-3.5 text-[#bfdd31]" />
+          Continuar sin esperar (guardar en navegador)
+        </button>
       </div>
     );
   }
