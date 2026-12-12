@@ -11731,6 +11731,43 @@ var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var BellOff = createLucideIcon("bell-off", [
+	["path", {
+		d: "M10.268 21a2 2 0 0 0 3.464 0",
+		key: "vwvbt9"
+	}],
+	["path", {
+		d: "M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742",
+		key: "178tsu"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}],
+	["path", {
+		d: "M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05",
+		key: "1hqiys"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Bell = createLucideIcon("bell", [["path", {
+	d: "M10.268 21a2 2 0 0 0 3.464 0",
+	key: "vwvbt9"
+}], ["path", {
+	d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+	key: "11g9vi"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Bot = createLucideIcon("bot", [
 	["path", {
 		d: "M12 8V4H8",
@@ -12295,6 +12332,46 @@ var Menu = createLucideIcon("menu", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Monitor = createLucideIcon("monitor", [
+	["rect", {
+		width: "20",
+		height: "14",
+		x: "2",
+		y: "3",
+		rx: "2",
+		key: "48i651"
+	}],
+	["line", {
+		x1: "8",
+		x2: "16",
+		y1: "21",
+		y2: "21",
+		key: "1svkeh"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12",
+		y1: "17",
+		y2: "21",
+		key: "vw1qmm"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Moon = createLucideIcon("moon", [["path", {
+	d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
+	key: "kfwtm"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var MousePointer2 = createLucideIcon("mouse-pointer-2", [["path", {
 	d: "M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z",
 	key: "edeuup"
@@ -12459,6 +12536,19 @@ var Search = createLucideIcon("search", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Send = createLucideIcon("send", [["path", {
+	d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+	key: "1ffxy3"
+}], ["path", {
+	d: "m21.854 2.147-10.94 10.939",
+	key: "12cjpa"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Share = createLucideIcon("share", [
 	["path", {
 		d: "M12 2v13",
@@ -12550,6 +12640,24 @@ var SlidersHorizontal = createLucideIcon("sliders-horizontal", [
 		key: "a7s4jb"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Smartphone = createLucideIcon("smartphone", [["rect", {
+	width: "14",
+	height: "20",
+	x: "5",
+	y: "2",
+	rx: "2",
+	ry: "2",
+	key: "1yt0o3"
+}], ["path", {
+	d: "M12 18h.01",
+	key: "mhygvu"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12738,6 +12846,26 @@ var User$1 = createLucideIcon("user", [["path", {
 	r: "4",
 	key: "17ys0d"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Volume2 = createLucideIcon("volume-2", [
+	["path", {
+		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+		key: "uqj9uw"
+	}],
+	["path", {
+		d: "M16 9a5 5 0 0 1 0 6",
+		key: "1q6k2b"
+	}],
+	["path", {
+		d: "M19.364 18.364a9 9 0 0 0 0-12.728",
+		key: "ijwkga"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -40542,6 +40670,15 @@ function validateIndexedDBOpenable() {
 	});
 }
 /**
+*
+* This method checks whether cookie is enabled within current browser
+* @return true if cookie is enabled within current browser
+*/
+function areCookiesEnabled() {
+	if (typeof navigator === "undefined" || !navigator.cookieEnabled) return false;
+	return true;
+}
+/**
 * @license
 * Copyright 2017 Google LLC
 *
@@ -40975,6 +41112,40 @@ function noop$1() {}
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+/**
+* The amount of milliseconds to exponentially increase.
+*/
+var DEFAULT_INTERVAL_MILLIS = 1e3;
+/**
+* The factor to backoff by.
+* Should be a number greater than 1.
+*/
+var DEFAULT_BACKOFF_FACTOR = 2;
+/**
+* The maximum milliseconds to increase to.
+*
+* <p>Visible for testing
+*/
+var MAX_VALUE_MILLIS = 144e5;
+/**
+* The percentage of backoff time to randomize by.
+* See
+* http://go/safe-client-behavior#step-1-determine-the-appropriate-retry-interval-to-handle-spike-traffic
+* for context.
+*
+* <p>Visible for testing
+*/
+var RANDOM_FACTOR = .5;
+/**
+* Based on the backoff method from
+* https://github.com/google/closure-library/blob/master/closure/goog/math/exponentialbackoff.js.
+* Extracted here so we don't need to pass metadata and a stateful ExponentialBackoff object around.
+*/
+function calculateBackoffMillis(backoffCount, intervalMillis = DEFAULT_INTERVAL_MILLIS, backoffFactor = DEFAULT_BACKOFF_FACTOR) {
+	const currBaseValue = intervalMillis * Math.pow(backoffFactor, backoffCount);
+	const randomWait = Math.round(RANDOM_FACTOR * currBaseValue * (Math.random() - .5) * 2);
+	return Math.min(MAX_VALUE_MILLIS, currBaseValue + randomWait);
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -41744,7 +41915,7 @@ var version$1$1 = "0.16.7";
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
-var logger = new Logger("@firebase/app");
+var logger$1 = new Logger("@firebase/app");
 var name$q = "@firebase/app-compat";
 var name$p = "@firebase/analytics-compat";
 var name$o = "@firebase/analytics";
@@ -41769,10 +41940,10 @@ var name$6 = "@firebase/remote-config-compat";
 var name$5 = "@firebase/storage";
 var name$4 = "@firebase/storage-compat";
 var name$3 = "@firebase/firestore";
-var name$2 = "@firebase/ai";
-var name$1 = "@firebase/firestore-compat";
+var name$2$1 = "@firebase/ai";
+var name$1$1 = "@firebase/firestore-compat";
 var name$10 = "firebase";
-var version$2 = "13.4.0";
+var version$4 = "13.4.0";
 /**
 * @license
 * Copyright 2019 Google LLC
@@ -41821,8 +41992,8 @@ var PLATFORM_LOG_STRING = {
 	[name$5]: "fire-gcs",
 	[name$4]: "fire-gcs-compat",
 	[name$3]: "fire-fst",
-	[name$1]: "fire-fst-compat",
-	[name$2]: "fire-vertex",
+	[name$1$1]: "fire-fst-compat",
+	[name$2$1]: "fire-vertex",
 	"fire-js": "fire-js",
 	[name$10]: "fire-js-all"
 };
@@ -41865,7 +42036,7 @@ function _addComponent(app, component) {
 	try {
 		app.container.addComponent(component);
 	} catch (e) {
-		logger.debug(`Component ${component.name} failed to register with FirebaseApp ${app.name}`, e);
+		logger$1.debug(`Component ${component.name} failed to register with FirebaseApp ${app.name}`, e);
 	}
 }
 /**
@@ -41878,7 +42049,7 @@ function _addComponent(app, component) {
 function _registerComponent(component) {
 	const componentName = component.name;
 	if (_components.has(componentName)) {
-		logger.debug(`There were multiple attempts to register component ${componentName}.`);
+		logger$1.debug(`There were multiple attempts to register component ${componentName}.`);
 		return false;
 	}
 	_components.set(componentName, component);
@@ -41928,7 +42099,7 @@ function _isFirebaseServerApp(obj) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
-var ERROR_FACTORY = new ErrorFactory("app", "Firebase", {
+var ERROR_FACTORY$2 = new ErrorFactory("app", "Firebase", {
 	["no-app"]: "No Firebase App '{$appName}' has been created - call initializeApp() first",
 	["bad-app-name"]: "Illegal App name: '{$appName}'",
 	["duplicate-app"]: "Firebase App named '{$appName}' already exists with different {$mismatchedParam}. Existing: '{$oldValue}'. New: '{$newValue}'.",
@@ -42004,7 +42175,7 @@ var FirebaseAppImpl = class {
 	* use before performing API actions on the App.
 	*/
 	checkDestroyed() {
-		if (this.isDeleted) throw ERROR_FACTORY.create("app-deleted", { appName: this._name });
+		if (this.isDeleted) throw ERROR_FACTORY$2.create("app-deleted", { appName: this._name });
 	}
 };
 /**
@@ -42044,7 +42215,7 @@ var FirebaseAppImpl = class {
 *
 * @public
 */
-var SDK_VERSION = version$2;
+var SDK_VERSION = version$4;
 function initializeApp(_options, rawConfig = {}) {
 	let options = _options;
 	if (typeof rawConfig !== "object") rawConfig = { name: rawConfig };
@@ -42054,18 +42225,18 @@ function initializeApp(_options, rawConfig = {}) {
 		...rawConfig
 	};
 	const name = config.name;
-	if (typeof name !== "string" || !name) throw ERROR_FACTORY.create("bad-app-name", { appName: String(name) });
+	if (typeof name !== "string" || !name) throw ERROR_FACTORY$2.create("bad-app-name", { appName: String(name) });
 	options || (options = getDefaultAppConfig());
-	if (!options) throw ERROR_FACTORY.create("no-options");
+	if (!options) throw ERROR_FACTORY$2.create("no-options");
 	const existingApp = _apps.get(name);
 	if (existingApp) {
-		if (!deepEqual(options, existingApp.options)) throw ERROR_FACTORY.create("duplicate-app", {
+		if (!deepEqual(options, existingApp.options)) throw ERROR_FACTORY$2.create("duplicate-app", {
 			appName: name,
 			mismatchedParam: "options",
 			oldValue: JSON.stringify(existingApp.options),
 			newValue: JSON.stringify(options)
 		});
-		else if (!deepEqual(config, existingApp.config)) throw ERROR_FACTORY.create("duplicate-app", {
+		else if (!deepEqual(config, existingApp.config)) throw ERROR_FACTORY$2.create("duplicate-app", {
 			appName: name,
 			mismatchedParam: "config",
 			oldValue: JSON.stringify(existingApp.config),
@@ -42111,7 +42282,7 @@ function initializeApp(_options, rawConfig = {}) {
 function getApp(name = DEFAULT_ENTRY_NAME) {
 	const app = _apps.get(name);
 	if (!app && name === "[DEFAULT]" && getDefaultAppConfig()) return initializeApp();
-	if (!app) throw ERROR_FACTORY.create("no-app", { appName: name });
+	if (!app) throw ERROR_FACTORY$2.create("no-app", { appName: name });
 	return app;
 }
 /**
@@ -42139,7 +42310,7 @@ function registerVersion(libraryKeyOrName, version, variant) {
 		if (libraryMismatch) warning.push(`library name "${library}" contains illegal characters (whitespace or "/")`);
 		if (libraryMismatch && versionMismatch) warning.push("and");
 		if (versionMismatch) warning.push(`version name "${version}" contains illegal characters (whitespace or "/")`);
-		logger.warn(warning.join(" "));
+		logger$1.warn(warning.join(" "));
 		return;
 	}
 	_registerComponent(new Component(`${library}-version`, () => ({
@@ -42166,9 +42337,9 @@ function registerVersion(libraryKeyOrName, version, variant) {
 var DB_NAME$1 = "firebase-heartbeat-database";
 var DB_VERSION$1 = 1;
 var STORE_NAME = "firebase-heartbeat-store";
-var dbPromise = null;
-function getDbPromise() {
-	if (!dbPromise) dbPromise = openDB(DB_NAME$1, DB_VERSION$1, { upgrade: (db, oldVersion) => {
+var dbPromise$1 = null;
+function getDbPromise$1() {
+	if (!dbPromise$1) dbPromise$1 = openDB(DB_NAME$1, DB_VERSION$1, { upgrade: (db, oldVersion) => {
 		switch (oldVersion) {
 			case 0: try {
 				db.createObjectStore(STORE_NAME);
@@ -42177,34 +42348,34 @@ function getDbPromise() {
 			}
 		}
 	} }).catch((e) => {
-		throw ERROR_FACTORY.create("idb-open", { originalErrorMessage: e.message });
+		throw ERROR_FACTORY$2.create("idb-open", { originalErrorMessage: e.message });
 	});
-	return dbPromise;
+	return dbPromise$1;
 }
 async function readHeartbeatsFromIndexedDB(app) {
 	try {
-		const tx = (await getDbPromise()).transaction(STORE_NAME);
+		const tx = (await getDbPromise$1()).transaction(STORE_NAME);
 		const result = await tx.objectStore(STORE_NAME).get(computeKey(app));
 		await tx.done;
 		return result;
 	} catch (e) {
-		if (e instanceof FirebaseError) logger.warn(e.message);
+		if (e instanceof FirebaseError) logger$1.warn(e.message);
 		else {
-			const idbGetError = ERROR_FACTORY.create("idb-get", { originalErrorMessage: e?.message });
-			logger.warn(idbGetError.message);
+			const idbGetError = ERROR_FACTORY$2.create("idb-get", { originalErrorMessage: e?.message });
+			logger$1.warn(idbGetError.message);
 		}
 	}
 }
 async function writeHeartbeatsToIndexedDB(app, heartbeatObject) {
 	try {
-		const tx = (await getDbPromise()).transaction(STORE_NAME, "readwrite");
+		const tx = (await getDbPromise$1()).transaction(STORE_NAME, "readwrite");
 		await tx.objectStore(STORE_NAME).put(heartbeatObject, computeKey(app));
 		await tx.done;
 	} catch (e) {
-		if (e instanceof FirebaseError) logger.warn(e.message);
+		if (e instanceof FirebaseError) logger$1.warn(e.message);
 		else {
-			const idbGetError = ERROR_FACTORY.create("idb-set", { originalErrorMessage: e?.message });
-			logger.warn(idbGetError.message);
+			const idbGetError = ERROR_FACTORY$2.create("idb-set", { originalErrorMessage: e?.message });
+			logger$1.warn(idbGetError.message);
 		}
 	}
 }
@@ -42277,7 +42448,7 @@ var HeartbeatServiceImpl = class {
 			}
 			return this._storage.overwrite(this._heartbeatsCache);
 		} catch (e) {
-			logger.warn(e);
+			logger$1.warn(e);
 		}
 	}
 	/**
@@ -42307,7 +42478,7 @@ var HeartbeatServiceImpl = class {
 			}
 			return headerString;
 		} catch (e) {
-			logger.warn(e);
+			logger$1.warn(e);
 			return "";
 		}
 	}
@@ -42524,7 +42695,7 @@ function _setTrustedScriptSrc(script, url) {
 	try {
 		script.src = url;
 	} catch (e) {
-		if (trustedTypesPolicyBlocked) logger.error(`Unable to load ${url} because this page requires Trusted Types for scripts but does not allow the "${_TRUSTED_TYPES_POLICY_NAME}" Trusted Types policy. To fix this, add "${_TRUSTED_TYPES_POLICY_NAME}" to the trusted-types directive of the page's Content-Security-Policy.`);
+		if (trustedTypesPolicyBlocked) logger$1.error(`Unable to load ${url} because this page requires Trusted Types for scripts but does not allow the "${_TRUSTED_TYPES_POLICY_NAME}" Trusted Types policy. To fix this, add "${_TRUSTED_TYPES_POLICY_NAME}" to the trusted-types directive of the page's Content-Security-Policy.`);
 		throw e;
 	}
 }
@@ -42551,6 +42722,1748 @@ function _setTrustedScriptSrc(script, url) {
 * limitations under the License.
 */
 registerCoreComponents("");
+// node_modules/firebase/app/dist/esm/index.esm.js
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+registerVersion("firebase", "13.4.0", "app");
+// node_modules/@firebase/installations/dist/esm/index.esm.js
+var name$2 = "@firebase/installations";
+var version$3 = "0.6.24";
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var PENDING_TIMEOUT_MS = 1e4;
+var PACKAGE_VERSION = `w:${version$3}`;
+var INTERNAL_AUTH_VERSION = "FIS_v2";
+var INSTALLATIONS_API_URL = "https://firebaseinstallations.googleapis.com/v1";
+var TOKEN_EXPIRATION_BUFFER = 36e5;
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var ERROR_FACTORY$1 = new ErrorFactory("installations", "Installations", {
+	["missing-app-config-values"]: "Missing App configuration value: \"{$valueName}\"",
+	["not-registered"]: "Firebase Installation is not registered.",
+	["installation-not-found"]: "Firebase Installation not found.",
+	["request-failed"]: "{$requestName} request failed with error \"{$serverCode} {$serverStatus}: {$serverMessage}\"",
+	["app-offline"]: "Could not process request. Application offline.",
+	["delete-pending-registration"]: "Can't delete installation while there is a pending registration request."
+});
+/** Returns true if error is a FirebaseError that is based on an error from the server. */
+function isServerError(error) {
+	return error instanceof FirebaseError && error.code.includes("request-failed");
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function getInstallationsEndpoint({ projectId }) {
+	return `${INSTALLATIONS_API_URL}/projects/${projectId}/installations`;
+}
+function extractAuthTokenInfoFromResponse(response) {
+	return {
+		token: response.token,
+		requestStatus: 2,
+		expiresIn: getExpiresInFromResponseExpiresIn(response.expiresIn),
+		creationTime: Date.now()
+	};
+}
+async function getErrorFromResponse(requestName, response) {
+	const errorData = (await response.json()).error;
+	return ERROR_FACTORY$1.create("request-failed", {
+		requestName,
+		serverCode: errorData.code,
+		serverMessage: errorData.message,
+		serverStatus: errorData.status
+	});
+}
+function getHeaders$1({ apiKey }) {
+	return new Headers({
+		"Content-Type": "application/json",
+		Accept: "application/json",
+		"x-goog-api-key": apiKey
+	});
+}
+function getHeadersWithAuth(appConfig, { refreshToken }) {
+	const headers = getHeaders$1(appConfig);
+	headers.append("Authorization", getAuthorizationHeader(refreshToken));
+	return headers;
+}
+/**
+* Calls the passed in fetch wrapper and returns the response.
+* If the returned response has a status of 5xx, re-runs the function once and
+* returns the response.
+*/
+async function retryIfServerError(fn) {
+	const result = await fn();
+	if (result.status >= 500 && result.status < 600) return fn();
+	return result;
+}
+function getExpiresInFromResponseExpiresIn(responseExpiresIn) {
+	return Number(responseExpiresIn.replace("s", "000"));
+}
+function getAuthorizationHeader(refreshToken) {
+	return `${INTERNAL_AUTH_VERSION} ${refreshToken}`;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function createInstallationRequest({ appConfig, heartbeatServiceProvider }, { fid }) {
+	const endpoint = getInstallationsEndpoint(appConfig);
+	const headers = getHeaders$1(appConfig);
+	const heartbeatService = heartbeatServiceProvider.getImmediate({ optional: true });
+	if (heartbeatService) {
+		const heartbeatsHeader = await heartbeatService.getHeartbeatsHeader();
+		if (heartbeatsHeader) headers.append("x-firebase-client", heartbeatsHeader);
+	}
+	const body = {
+		fid,
+		authVersion: INTERNAL_AUTH_VERSION,
+		appId: appConfig.appId,
+		sdkVersion: PACKAGE_VERSION
+	};
+	const request = {
+		method: "POST",
+		headers,
+		body: JSON.stringify(body)
+	};
+	const response = await retryIfServerError(() => fetch(endpoint, request));
+	if (response.ok) {
+		const responseValue = await response.json();
+		return {
+			fid: responseValue.fid || fid,
+			registrationStatus: 2,
+			refreshToken: responseValue.refreshToken,
+			authToken: extractAuthTokenInfoFromResponse(responseValue.authToken)
+		};
+	} else throw await getErrorFromResponse("Create Installation", response);
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/** Returns a promise that resolves after given time passes. */
+function sleep(ms) {
+	return new Promise((resolve) => {
+		setTimeout(resolve, ms);
+	});
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function bufferToBase64UrlSafe(array) {
+	return btoa(String.fromCharCode(...array)).replace(/\+/g, "-").replace(/\//g, "_");
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var VALID_FID_PATTERN = /^[cdef][\w-]{21}$/;
+var INVALID_FID = "";
+/**
+* Generates a new FID using random values from Web Crypto API.
+* Returns an empty string if FID generation fails for any reason.
+*/
+function generateFid() {
+	try {
+		const fidByteArray = /* @__PURE__ */ new Uint8Array(17);
+		(self.crypto || self.msCrypto).getRandomValues(fidByteArray);
+		fidByteArray[0] = 112 + fidByteArray[0] % 16;
+		const fid = encode(fidByteArray);
+		return VALID_FID_PATTERN.test(fid) ? fid : INVALID_FID;
+	} catch {
+		return INVALID_FID;
+	}
+}
+/** Converts a FID Uint8Array to a base64 string representation. */
+function encode(fidByteArray) {
+	return bufferToBase64UrlSafe(fidByteArray).substr(0, 22);
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/** Returns a string key that can be used to identify the app. */
+function getKey(appConfig) {
+	return `${appConfig.appName}!${appConfig.appId}`;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var fidChangeCallbacks = /* @__PURE__ */ new Map();
+/**
+* Calls the onIdChange callbacks with the new FID value, and broadcasts the
+* change to other tabs.
+*/
+function fidChanged(appConfig, fid) {
+	const key = getKey(appConfig);
+	callFidChangeCallbacks(key, fid);
+	broadcastFidChange(key, fid);
+}
+function callFidChangeCallbacks(key, fid) {
+	const callbacks = fidChangeCallbacks.get(key);
+	if (!callbacks) return;
+	for (const callback of callbacks) callback(fid);
+}
+function broadcastFidChange(key, fid) {
+	const channel = getBroadcastChannel();
+	if (channel) channel.postMessage({
+		key,
+		fid
+	});
+	closeBroadcastChannel();
+}
+var broadcastChannel = null;
+/** Opens and returns a BroadcastChannel if it is supported by the browser. */
+function getBroadcastChannel() {
+	if (!broadcastChannel && "BroadcastChannel" in self) {
+		broadcastChannel = new BroadcastChannel("[Firebase] FID Change");
+		broadcastChannel.onmessage = (e) => {
+			callFidChangeCallbacks(e.data.key, e.data.fid);
+		};
+	}
+	return broadcastChannel;
+}
+function closeBroadcastChannel() {
+	if (fidChangeCallbacks.size === 0 && broadcastChannel) {
+		broadcastChannel.close();
+		broadcastChannel = null;
+	}
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var DATABASE_NAME = "firebase-installations-database";
+var DATABASE_VERSION = 1;
+var OBJECT_STORE_NAME = "firebase-installations-store";
+var dbPromise = null;
+function getDbPromise() {
+	if (!dbPromise) dbPromise = openDB(DATABASE_NAME, DATABASE_VERSION, { upgrade: (db, oldVersion) => {
+		switch (oldVersion) {
+			case 0: db.createObjectStore(OBJECT_STORE_NAME);
+		}
+	} });
+	return dbPromise;
+}
+/** Assigns or overwrites the record for the given key with the given value. */
+async function set$1(appConfig, value) {
+	const key = getKey(appConfig);
+	const tx = (await getDbPromise()).transaction(OBJECT_STORE_NAME, "readwrite");
+	const objectStore = tx.objectStore(OBJECT_STORE_NAME);
+	const oldValue = await objectStore.get(key);
+	await objectStore.put(value, key);
+	await tx.done;
+	if (!oldValue || oldValue.fid !== value.fid) fidChanged(appConfig, value.fid);
+	return value;
+}
+/** Removes record(s) from the objectStore that match the given key. */
+async function remove(appConfig) {
+	const key = getKey(appConfig);
+	const tx = (await getDbPromise()).transaction(OBJECT_STORE_NAME, "readwrite");
+	await tx.objectStore(OBJECT_STORE_NAME).delete(key);
+	await tx.done;
+}
+/**
+* Atomically updates a record with the result of updateFn, which gets
+* called with the current value. If newValue is undefined, the record is
+* deleted instead.
+* @return Updated value
+*/
+async function update(appConfig, updateFn) {
+	const key = getKey(appConfig);
+	const tx = (await getDbPromise()).transaction(OBJECT_STORE_NAME, "readwrite");
+	const store = tx.objectStore(OBJECT_STORE_NAME);
+	const oldValue = await store.get(key);
+	const newValue = updateFn(oldValue);
+	if (newValue === void 0) await store.delete(key);
+	else await store.put(newValue, key);
+	await tx.done;
+	if (newValue && (!oldValue || oldValue.fid !== newValue.fid)) fidChanged(appConfig, newValue.fid);
+	return newValue;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Updates and returns the InstallationEntry from the database.
+* Also triggers a registration request if it is necessary and possible.
+*/
+async function getInstallationEntry(installations) {
+	let registrationPromise;
+	const installationEntry = await update(installations.appConfig, (oldEntry) => {
+		const entryWithPromise = triggerRegistrationIfNecessary(installations, updateOrCreateInstallationEntry(oldEntry));
+		registrationPromise = entryWithPromise.registrationPromise;
+		return entryWithPromise.installationEntry;
+	});
+	if (installationEntry.fid === INVALID_FID) return { installationEntry: await registrationPromise };
+	return {
+		installationEntry,
+		registrationPromise
+	};
+}
+/**
+* Creates a new Installation Entry if one does not exist.
+* Also clears timed out pending requests.
+*/
+function updateOrCreateInstallationEntry(oldEntry) {
+	return clearTimedOutRequest(oldEntry || {
+		fid: generateFid(),
+		registrationStatus: 0
+	});
+}
+/**
+* If the Firebase Installation is not registered yet, this will trigger the
+* registration and return an InProgressInstallationEntry.
+*
+* If registrationPromise does not exist, the installationEntry is guaranteed
+* to be registered.
+*/
+function triggerRegistrationIfNecessary(installations, installationEntry) {
+	if (installationEntry.registrationStatus === 0) {
+		if (!navigator.onLine) return {
+			installationEntry,
+			registrationPromise: Promise.reject(ERROR_FACTORY$1.create("app-offline"))
+		};
+		const inProgressEntry = {
+			fid: installationEntry.fid,
+			registrationStatus: 1,
+			registrationTime: Date.now()
+		};
+		return {
+			installationEntry: inProgressEntry,
+			registrationPromise: registerInstallation(installations, inProgressEntry)
+		};
+	} else if (installationEntry.registrationStatus === 1) return {
+		installationEntry,
+		registrationPromise: waitUntilFidRegistration(installations)
+	};
+	else return { installationEntry };
+}
+/** This will be executed only once for each new Firebase Installation. */
+async function registerInstallation(installations, installationEntry) {
+	try {
+		const registeredInstallationEntry = await createInstallationRequest(installations, installationEntry);
+		return set$1(installations.appConfig, registeredInstallationEntry);
+	} catch (e) {
+		if (isServerError(e) && e.customData.serverCode === 409) await remove(installations.appConfig);
+		else await set$1(installations.appConfig, {
+			fid: installationEntry.fid,
+			registrationStatus: 0
+		});
+		throw e;
+	}
+}
+/** Call if FID registration is pending in another request. */
+async function waitUntilFidRegistration(installations) {
+	let entry = await updateInstallationRequest(installations.appConfig);
+	while (entry.registrationStatus === 1) {
+		await sleep(100);
+		entry = await updateInstallationRequest(installations.appConfig);
+	}
+	if (entry.registrationStatus === 0) {
+		const { installationEntry, registrationPromise } = await getInstallationEntry(installations);
+		if (registrationPromise) return registrationPromise;
+		else return installationEntry;
+	}
+	return entry;
+}
+/**
+* Called only if there is a CreateInstallation request in progress.
+*
+* Updates the InstallationEntry in the DB based on the status of the
+* CreateInstallation request.
+*
+* Returns the updated InstallationEntry.
+*/
+function updateInstallationRequest(appConfig) {
+	return update(appConfig, (oldEntry) => {
+		if (!oldEntry) throw ERROR_FACTORY$1.create("installation-not-found");
+		return clearTimedOutRequest(oldEntry);
+	});
+}
+function clearTimedOutRequest(entry) {
+	if (hasInstallationRequestTimedOut(entry)) return {
+		fid: entry.fid,
+		registrationStatus: 0
+	};
+	return entry;
+}
+function hasInstallationRequestTimedOut(installationEntry) {
+	return installationEntry.registrationStatus === 1 && installationEntry.registrationTime + PENDING_TIMEOUT_MS < Date.now();
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function generateAuthTokenRequest({ appConfig, heartbeatServiceProvider }, installationEntry) {
+	const endpoint = getGenerateAuthTokenEndpoint(appConfig, installationEntry);
+	const headers = getHeadersWithAuth(appConfig, installationEntry);
+	const heartbeatService = heartbeatServiceProvider.getImmediate({ optional: true });
+	if (heartbeatService) {
+		const heartbeatsHeader = await heartbeatService.getHeartbeatsHeader();
+		if (heartbeatsHeader) headers.append("x-firebase-client", heartbeatsHeader);
+	}
+	const body = { installation: {
+		sdkVersion: PACKAGE_VERSION,
+		appId: appConfig.appId
+	} };
+	const request = {
+		method: "POST",
+		headers,
+		body: JSON.stringify(body)
+	};
+	const response = await retryIfServerError(() => fetch(endpoint, request));
+	if (response.ok) return extractAuthTokenInfoFromResponse(await response.json());
+	else throw await getErrorFromResponse("Generate Auth Token", response);
+}
+function getGenerateAuthTokenEndpoint(appConfig, { fid }) {
+	return `${getInstallationsEndpoint(appConfig)}/${fid}/authTokens:generate`;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Returns a valid authentication token for the installation. Generates a new
+* token if one doesn't exist, is expired or about to expire.
+*
+* Should only be called if the Firebase Installation is registered.
+*/
+async function refreshAuthToken(installations, forceRefresh = false) {
+	let tokenPromise;
+	const entry = await update(installations.appConfig, (oldEntry) => {
+		if (!isEntryRegistered(oldEntry)) throw ERROR_FACTORY$1.create("not-registered");
+		const oldAuthToken = oldEntry.authToken;
+		if (!forceRefresh && isAuthTokenValid(oldAuthToken)) return oldEntry;
+		else if (oldAuthToken.requestStatus === 1) {
+			tokenPromise = waitUntilAuthTokenRequest(installations, forceRefresh);
+			return oldEntry;
+		} else {
+			if (!navigator.onLine) throw ERROR_FACTORY$1.create("app-offline");
+			const inProgressEntry = makeAuthTokenRequestInProgressEntry(oldEntry);
+			tokenPromise = fetchAuthTokenFromServer(installations, inProgressEntry);
+			return inProgressEntry;
+		}
+	});
+	return tokenPromise ? await tokenPromise : entry.authToken;
+}
+/**
+* Call only if FID is registered and Auth Token request is in progress.
+*
+* Waits until the current pending request finishes. If the request times out,
+* tries once in this thread as well.
+*/
+async function waitUntilAuthTokenRequest(installations, forceRefresh) {
+	let entry = await updateAuthTokenRequest(installations.appConfig);
+	while (entry.authToken.requestStatus === 1) {
+		await sleep(100);
+		entry = await updateAuthTokenRequest(installations.appConfig);
+	}
+	const authToken = entry.authToken;
+	if (authToken.requestStatus === 0) return refreshAuthToken(installations, forceRefresh);
+	else return authToken;
+}
+/**
+* Called only if there is a GenerateAuthToken request in progress.
+*
+* Updates the InstallationEntry in the DB based on the status of the
+* GenerateAuthToken request.
+*
+* Returns the updated InstallationEntry.
+*/
+function updateAuthTokenRequest(appConfig) {
+	return update(appConfig, (oldEntry) => {
+		if (!isEntryRegistered(oldEntry)) throw ERROR_FACTORY$1.create("not-registered");
+		if (hasAuthTokenRequestTimedOut(oldEntry.authToken)) return {
+			...oldEntry,
+			authToken: { requestStatus: 0 }
+		};
+		return oldEntry;
+	});
+}
+async function fetchAuthTokenFromServer(installations, installationEntry) {
+	try {
+		const authToken = await generateAuthTokenRequest(installations, installationEntry);
+		const updatedInstallationEntry = {
+			...installationEntry,
+			authToken
+		};
+		await set$1(installations.appConfig, updatedInstallationEntry);
+		return authToken;
+	} catch (e) {
+		if (isServerError(e) && (e.customData.serverCode === 401 || e.customData.serverCode === 404)) await remove(installations.appConfig);
+		else {
+			const updatedInstallationEntry = {
+				...installationEntry,
+				authToken: { requestStatus: 0 }
+			};
+			await set$1(installations.appConfig, updatedInstallationEntry);
+		}
+		throw e;
+	}
+}
+function isEntryRegistered(installationEntry) {
+	return installationEntry !== void 0 && installationEntry.registrationStatus === 2;
+}
+function isAuthTokenValid(authToken) {
+	return authToken.requestStatus === 2 && !isAuthTokenExpired(authToken);
+}
+function isAuthTokenExpired(authToken) {
+	const now = Date.now();
+	return now < authToken.creationTime || authToken.creationTime + authToken.expiresIn < now + TOKEN_EXPIRATION_BUFFER;
+}
+/** Returns an updated InstallationEntry with an InProgressAuthToken. */
+function makeAuthTokenRequestInProgressEntry(oldEntry) {
+	const inProgressAuthToken = {
+		requestStatus: 1,
+		requestTime: Date.now()
+	};
+	return {
+		...oldEntry,
+		authToken: inProgressAuthToken
+	};
+}
+function hasAuthTokenRequestTimedOut(authToken) {
+	return authToken.requestStatus === 1 && authToken.requestTime + PENDING_TIMEOUT_MS < Date.now();
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Creates a Firebase Installation if there isn't one for the app and
+* returns the Installation ID.
+* @param installations - The `Installations` instance.
+*
+* @public
+*/
+async function getId(installations) {
+	const installationsImpl = installations;
+	const { installationEntry, registrationPromise } = await getInstallationEntry(installationsImpl);
+	if (registrationPromise) registrationPromise.catch(console.error);
+	else refreshAuthToken(installationsImpl).catch(console.error);
+	return installationEntry.fid;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Returns a Firebase Installations auth token, identifying the current
+* Firebase Installation.
+* @param installations - The `Installations` instance.
+* @param forceRefresh - Force refresh regardless of token expiration.
+*
+* @public
+*/
+async function getToken(installations, forceRefresh = false) {
+	const installationsImpl = installations;
+	await completeInstallationRegistration(installationsImpl);
+	return (await refreshAuthToken(installationsImpl, forceRefresh)).token;
+}
+async function completeInstallationRegistration(installations) {
+	const { registrationPromise } = await getInstallationEntry(installations);
+	if (registrationPromise) await registrationPromise;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function extractAppConfig(app) {
+	if (!app || !app.options) throw getMissingValueError("App Configuration");
+	if (!app.name) throw getMissingValueError("App Name");
+	for (const keyName of [
+		"projectId",
+		"apiKey",
+		"appId"
+	]) if (!app.options[keyName]) throw getMissingValueError(keyName);
+	return {
+		appName: app.name,
+		projectId: app.options.projectId,
+		apiKey: app.options.apiKey,
+		appId: app.options.appId
+	};
+}
+function getMissingValueError(valueName) {
+	return ERROR_FACTORY$1.create("missing-app-config-values", { valueName });
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var INSTALLATIONS_NAME = "installations";
+var INSTALLATIONS_NAME_INTERNAL = "installations-internal";
+var publicFactory = (container) => {
+	const app = container.getProvider("app").getImmediate();
+	return {
+		app,
+		appConfig: extractAppConfig(app),
+		heartbeatServiceProvider: _getProvider(app, "heartbeat"),
+		_delete: () => Promise.resolve()
+	};
+};
+var internalFactory = (container) => {
+	const installations = _getProvider(container.getProvider("app").getImmediate(), INSTALLATIONS_NAME).getImmediate();
+	return {
+		getId: () => getId(installations),
+		getToken: (forceRefresh) => getToken(installations, forceRefresh)
+	};
+};
+function registerInstallations() {
+	_registerComponent(new Component(INSTALLATIONS_NAME, publicFactory, "PUBLIC"));
+	_registerComponent(new Component(INSTALLATIONS_NAME_INTERNAL, internalFactory, "PRIVATE"));
+}
+/**
+* The Firebase Installations Web SDK.
+* This SDK does not work in a Node.js environment.
+*
+* @packageDocumentation
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+registerInstallations();
+registerVersion(name$2, version$3);
+registerVersion(name$2, version$3, "esm2020");
+// node_modules/@firebase/analytics/dist/esm/index.esm.js
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Type constant for Firebase Analytics.
+*/
+var ANALYTICS_TYPE = "analytics";
+var GA_FID_KEY = "firebase_id";
+var ORIGIN_KEY = "origin";
+var FETCH_TIMEOUT_MILLIS = 6e4;
+var DYNAMIC_CONFIG_URL = "https://firebase.googleapis.com/v1alpha/projects/-/apps/{app-id}/webConfig";
+var GTAG_URL = "https://www.googletagmanager.com/gtag/js";
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var logger = new Logger("@firebase/analytics");
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Makeshift polyfill for Promise.allSettled(). Resolves when all promises
+* have either resolved or rejected.
+*
+* @param promises Array of promises to wait for.
+*/
+function promiseAllSettled(promises) {
+	return Promise.all(promises.map((promise) => promise.catch((e) => e)));
+}
+/**
+* Inserts gtag script tag into the page to asynchronously download gtag.
+* @param dataLayerName Name of datalayer (most often the default, "_dataLayer").
+*/
+function insertScriptTag(dataLayerName, measurementId) {
+	const script = document.createElement("script");
+	_setTrustedScriptSrc(script, `${GTAG_URL}?l=${dataLayerName}&id=${measurementId}`);
+	script.async = true;
+	document.head.appendChild(script);
+}
+/**
+* Get reference to, or create, global datalayer.
+* @param dataLayerName Name of datalayer (most often the default, "_dataLayer").
+*/
+function getOrCreateDataLayer(dataLayerName) {
+	let dataLayer = [];
+	if (Array.isArray(window[dataLayerName])) dataLayer = window[dataLayerName];
+	else window[dataLayerName] = dataLayer;
+	return dataLayer;
+}
+/**
+* Wrapped gtag logic when gtag is called with 'config' command.
+*
+* @param gtagCore Basic gtag function that just appends to dataLayer.
+* @param initializationPromisesMap Map of appIds to their initialization promises.
+* @param dynamicConfigPromisesList Array of dynamic config fetch promises.
+* @param measurementIdToAppId Map of GA measurementIDs to corresponding Firebase appId.
+* @param measurementId GA Measurement ID to set config for.
+* @param gtagParams Gtag config params to set.
+*/
+async function gtagOnConfig(gtagCore, initializationPromisesMap, dynamicConfigPromisesList, measurementIdToAppId, measurementId, gtagParams) {
+	const correspondingAppId = measurementIdToAppId[measurementId];
+	try {
+		if (correspondingAppId) await initializationPromisesMap[correspondingAppId];
+		else {
+			const foundConfig = (await promiseAllSettled(dynamicConfigPromisesList)).find((config) => config.measurementId === measurementId);
+			if (foundConfig) await initializationPromisesMap[foundConfig.appId];
+		}
+	} catch (e) {
+		logger.error(e);
+	}
+	gtagCore("config", measurementId, gtagParams);
+}
+/**
+* Wrapped gtag logic when gtag is called with 'event' command.
+*
+* @param gtagCore Basic gtag function that just appends to dataLayer.
+* @param initializationPromisesMap Map of appIds to their initialization promises.
+* @param dynamicConfigPromisesList Array of dynamic config fetch promises.
+* @param measurementId GA Measurement ID to log event to.
+* @param gtagParams Params to log with this event.
+*/
+async function gtagOnEvent(gtagCore, initializationPromisesMap, dynamicConfigPromisesList, measurementId, gtagParams) {
+	try {
+		let initializationPromisesToWaitFor = [];
+		if (gtagParams && gtagParams["send_to"]) {
+			let gaSendToList = gtagParams["send_to"];
+			if (!Array.isArray(gaSendToList)) gaSendToList = [gaSendToList];
+			const dynamicConfigResults = await promiseAllSettled(dynamicConfigPromisesList);
+			for (const sendToId of gaSendToList) {
+				const foundConfig = dynamicConfigResults.find((config) => config.measurementId === sendToId);
+				const initializationPromise = foundConfig && initializationPromisesMap[foundConfig.appId];
+				if (initializationPromise) initializationPromisesToWaitFor.push(initializationPromise);
+				else {
+					initializationPromisesToWaitFor = [];
+					break;
+				}
+			}
+		}
+		if (initializationPromisesToWaitFor.length === 0) initializationPromisesToWaitFor = Object.values(initializationPromisesMap);
+		await Promise.all(initializationPromisesToWaitFor);
+		gtagCore("event", measurementId, gtagParams || {});
+	} catch (e) {
+		logger.error(e);
+	}
+}
+/**
+* Wraps a standard gtag function with extra code to wait for completion of
+* relevant initialization promises before sending requests.
+*
+* @param gtagCore Basic gtag function that just appends to dataLayer.
+* @param initializationPromisesMap Map of appIds to their initialization promises.
+* @param dynamicConfigPromisesList Array of dynamic config fetch promises.
+* @param measurementIdToAppId Map of GA measurementIDs to corresponding Firebase appId.
+*/
+function wrapGtag(gtagCore, initializationPromisesMap, dynamicConfigPromisesList, measurementIdToAppId) {
+	/**
+	* Wrapper around gtag that ensures FID is sent with gtag calls.
+	* @param command Gtag command type.
+	* @param idOrNameOrParams Measurement ID if command is EVENT/CONFIG, params if command is SET.
+	* @param gtagParams Params if event is EVENT/CONFIG.
+	*/
+	async function gtagWrapper(command, ...args) {
+		try {
+			if (command === "event") {
+				const [measurementId, gtagParams] = args;
+				await gtagOnEvent(gtagCore, initializationPromisesMap, dynamicConfigPromisesList, measurementId, gtagParams);
+			} else if (command === "config") {
+				const [measurementId, gtagParams] = args;
+				await gtagOnConfig(gtagCore, initializationPromisesMap, dynamicConfigPromisesList, measurementIdToAppId, measurementId, gtagParams);
+			} else if (command === "consent") {
+				const [consentAction, gtagParams] = args;
+				gtagCore("consent", consentAction, gtagParams);
+			} else if (command === "get") {
+				const [measurementId, fieldName, callback] = args;
+				gtagCore("get", measurementId, fieldName, callback);
+			} else if (command === "set") {
+				const [customParams] = args;
+				gtagCore("set", customParams);
+			} else gtagCore(command, ...args);
+		} catch (e) {
+			logger.error(e);
+		}
+	}
+	return gtagWrapper;
+}
+/**
+* Creates global gtag function or wraps existing one if found.
+* This wrapped function attaches Firebase instance ID (FID) to gtag 'config' and
+* 'event' calls that belong to the GAID associated with this Firebase instance.
+*
+* @param initializationPromisesMap Map of appIds to their initialization promises.
+* @param dynamicConfigPromisesList Array of dynamic config fetch promises.
+* @param measurementIdToAppId Map of GA measurementIDs to corresponding Firebase appId.
+* @param dataLayerName Name of global GA datalayer array.
+* @param gtagFunctionName Name of global gtag function ("gtag" if not user-specified).
+*/
+function wrapOrCreateGtag(initializationPromisesMap, dynamicConfigPromisesList, measurementIdToAppId, dataLayerName, gtagFunctionName) {
+	let gtagCore = function(..._args) {
+		window[dataLayerName].push(arguments);
+	};
+	if (window[gtagFunctionName] && typeof window[gtagFunctionName] === "function") gtagCore = window[gtagFunctionName];
+	window[gtagFunctionName] = wrapGtag(gtagCore, initializationPromisesMap, dynamicConfigPromisesList, measurementIdToAppId);
+	return {
+		gtagCore,
+		wrappedGtag: window[gtagFunctionName]
+	};
+}
+/**
+* Returns the script tag in the DOM matching both the gtag url pattern
+* and the provided data layer name.
+*/
+function findGtagScriptOnPage(dataLayerName) {
+	const scriptTags = window.document.getElementsByTagName("script");
+	for (const tag of Object.values(scriptTags)) if (tag.src && tag.src.includes(GTAG_URL) && tag.src.includes(dataLayerName)) return tag;
+	return null;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var ERROR_FACTORY = new ErrorFactory("analytics", "Analytics", {
+	["already-exists"]: "A Firebase Analytics instance with the appId {$id}  already exists. Only one Firebase Analytics instance can be created for each appId.",
+	["already-initialized"]: "initializeAnalytics() cannot be called again with different options than those it was initially called with. It can be called again with the same options to return the existing instance, or getAnalytics() can be used to get a reference to the already-initialized instance.",
+	["already-initialized-settings"]: "Firebase Analytics has already been initialized.settings() must be called before initializing any Analytics instanceor it will have no effect.",
+	["interop-component-reg-failed"]: "Firebase Analytics Interop Component failed to instantiate: {$reason}",
+	["invalid-analytics-context"]: "Firebase Analytics is not supported in this environment. Wrap initialization of analytics in analytics.isSupported() to prevent initialization in unsupported environments. Details: {$errorInfo}",
+	["indexeddb-unavailable"]: "IndexedDB unavailable or restricted in this environment. Wrap initialization of analytics in analytics.isSupported() to prevent initialization in unsupported environments. Details: {$errorInfo}",
+	["fetch-throttle"]: "The config fetch request timed out while in an exponential backoff state. Unix timestamp in milliseconds when fetch request throttling ends: {$throttleEndTimeMillis}.",
+	["config-fetch-failed"]: "Dynamic config fetch failed: [{$httpStatus}] {$responseMessage}",
+	["no-api-key"]: "The \"apiKey\" field is empty in the local Firebase config. Firebase Analytics requires this field tocontain a valid API key.",
+	["no-app-id"]: "The \"appId\" field is empty in the local Firebase config. Firebase Analytics requires this field tocontain a valid app ID.",
+	["no-client-id"]: "The \"client_id\" field is empty."
+});
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Backoff factor for 503 errors, which we want to be conservative about
+* to avoid overloading servers. Each retry interval will be
+* BASE_INTERVAL_MILLIS * LONG_RETRY_FACTOR ^ retryCount, so the second one
+* will be ~30 seconds (with fuzzing).
+*/
+var LONG_RETRY_FACTOR = 30;
+/**
+* Base wait interval to multiplied by backoffFactor^backoffCount.
+*/
+var BASE_INTERVAL_MILLIS = 1e3;
+/**
+* Stubbable retry data storage class.
+*/
+var RetryData = class {
+	constructor(throttleMetadata = {}, intervalMillis = BASE_INTERVAL_MILLIS) {
+		this.throttleMetadata = throttleMetadata;
+		this.intervalMillis = intervalMillis;
+	}
+	getThrottleMetadata(appId) {
+		return this.throttleMetadata[appId];
+	}
+	setThrottleMetadata(appId, metadata) {
+		this.throttleMetadata[appId] = metadata;
+	}
+	deleteThrottleMetadata(appId) {
+		delete this.throttleMetadata[appId];
+	}
+};
+var defaultRetryData = new RetryData();
+/**
+* Set GET request headers.
+* @param apiKey App API key.
+*/
+function getHeaders(apiKey) {
+	return new Headers({
+		Accept: "application/json",
+		"x-goog-api-key": apiKey
+	});
+}
+/**
+* Fetches dynamic config from backend.
+* @param app Firebase app to fetch config for.
+*/
+async function fetchDynamicConfig(appFields) {
+	const { appId, apiKey } = appFields;
+	const request = {
+		method: "GET",
+		headers: getHeaders(apiKey)
+	};
+	const appUrl = DYNAMIC_CONFIG_URL.replace("{app-id}", appId);
+	const response = await fetch(appUrl, request);
+	if (response.status !== 200 && response.status !== 304) {
+		let errorMessage = "";
+		try {
+			const jsonResponse = await response.json();
+			if (jsonResponse.error?.message) errorMessage = jsonResponse.error.message;
+		} catch (_ignored) {}
+		throw ERROR_FACTORY.create("config-fetch-failed", {
+			httpStatus: response.status,
+			responseMessage: errorMessage
+		});
+	}
+	return response.json();
+}
+/**
+* Fetches dynamic config from backend, retrying if failed.
+* @param app Firebase app to fetch config for.
+*/
+async function fetchDynamicConfigWithRetry(app, retryData = defaultRetryData, timeoutMillis) {
+	const { appId, apiKey, measurementId } = app.options;
+	if (!appId) throw ERROR_FACTORY.create("no-app-id");
+	if (!apiKey) {
+		if (measurementId) return {
+			measurementId,
+			appId
+		};
+		throw ERROR_FACTORY.create("no-api-key");
+	}
+	const throttleMetadata = retryData.getThrottleMetadata(appId) || {
+		backoffCount: 0,
+		throttleEndTimeMillis: Date.now()
+	};
+	const signal = new AnalyticsAbortSignal();
+	setTimeout(async () => {
+		signal.abort();
+	}, FETCH_TIMEOUT_MILLIS);
+	return attemptFetchDynamicConfigWithRetry({
+		appId,
+		apiKey,
+		measurementId
+	}, throttleMetadata, signal, retryData);
+}
+/**
+* Runs one retry attempt.
+* @param appFields Necessary app config fields.
+* @param throttleMetadata Ongoing metadata to determine throttling times.
+* @param signal Abort signal.
+*/
+async function attemptFetchDynamicConfigWithRetry(appFields, { throttleEndTimeMillis, backoffCount }, signal, retryData = defaultRetryData) {
+	const { appId, measurementId } = appFields;
+	try {
+		await setAbortableTimeout(signal, throttleEndTimeMillis);
+	} catch (e) {
+		if (measurementId) {
+			logger.warn(`Timed out fetching this Firebase app's measurement ID from the server. Falling back to the measurement ID ${measurementId} provided in the "measurementId" field in the local Firebase config. [${e?.message}]`);
+			return {
+				appId,
+				measurementId
+			};
+		}
+		throw e;
+	}
+	try {
+		const response = await fetchDynamicConfig(appFields);
+		retryData.deleteThrottleMetadata(appId);
+		return response;
+	} catch (e) {
+		const error = e;
+		if (!isRetriableError(error)) {
+			retryData.deleteThrottleMetadata(appId);
+			if (measurementId) {
+				logger.warn(`Failed to fetch this Firebase app's measurement ID from the server. Falling back to the measurement ID ${measurementId} provided in the "measurementId" field in the local Firebase config. [${error?.message}]`);
+				return {
+					appId,
+					measurementId
+				};
+			} else throw e;
+		}
+		const backoffMillis = Number(error?.customData?.httpStatus) === 503 ? calculateBackoffMillis(backoffCount, retryData.intervalMillis, LONG_RETRY_FACTOR) : calculateBackoffMillis(backoffCount, retryData.intervalMillis);
+		const throttleMetadata = {
+			throttleEndTimeMillis: Date.now() + backoffMillis,
+			backoffCount: backoffCount + 1
+		};
+		retryData.setThrottleMetadata(appId, throttleMetadata);
+		logger.debug(`Calling attemptFetch again in ${backoffMillis} millis`);
+		return attemptFetchDynamicConfigWithRetry(appFields, throttleMetadata, signal, retryData);
+	}
+}
+/**
+* Supports waiting on a backoff by:
+*
+* <ul>
+*   <li>Promisifying setTimeout, so we can set a timeout in our Promise chain</li>
+*   <li>Listening on a signal bus for abort events, just like the Fetch API</li>
+*   <li>Failing in the same way the Fetch API fails, so timing out a live request and a throttled
+*       request appear the same.</li>
+* </ul>
+*
+* <p>Visible for testing.
+*/
+function setAbortableTimeout(signal, throttleEndTimeMillis) {
+	return new Promise((resolve, reject) => {
+		const backoffMillis = Math.max(throttleEndTimeMillis - Date.now(), 0);
+		const timeout = setTimeout(resolve, backoffMillis);
+		signal.addEventListener(() => {
+			clearTimeout(timeout);
+			reject(ERROR_FACTORY.create("fetch-throttle", { throttleEndTimeMillis }));
+		});
+	});
+}
+/**
+* Returns true if the {@link Error} indicates a fetch request may succeed later.
+*/
+function isRetriableError(e) {
+	if (!(e instanceof FirebaseError) || !e.customData) return false;
+	const httpStatus = Number(e.customData["httpStatus"]);
+	return httpStatus === 429 || httpStatus === 500 || httpStatus === 503 || httpStatus === 504;
+}
+/**
+* Shims a minimal AbortSignal (copied from Remote Config).
+*
+* <p>AbortController's AbortSignal conveniently decouples fetch timeout logic from other aspects
+* of networking, such as retries. Firebase doesn't use AbortController enough to justify a
+* polyfill recommendation, like we do with the Fetch API, but this minimal shim can easily be
+* swapped out if/when we do.
+*/
+var AnalyticsAbortSignal = class {
+	constructor() {
+		this.listeners = [];
+	}
+	addEventListener(listener) {
+		this.listeners.push(listener);
+	}
+	abort() {
+		this.listeners.forEach((listener) => listener());
+	}
+};
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Event parameters to set on 'gtag' during initialization.
+*/
+var defaultEventParametersForInit;
+/**
+* Logs an analytics event through the Firebase SDK.
+*
+* @param gtagFunction Wrapped gtag function that waits for fid to be set before sending an event
+* @param eventName Google Analytics event name, choose from standard list or use a custom string.
+* @param eventParams Analytics event parameters.
+*/
+async function logEvent$1(gtagFunction, initializationPromise, eventName, eventParams, options) {
+	if (options && options.global) {
+		gtagFunction("event", eventName, eventParams);
+		return;
+	} else {
+		const measurementId = await initializationPromise;
+		gtagFunction("event", eventName, {
+			...eventParams,
+			"send_to": measurementId
+		});
+	}
+}
+/**
+* Set all other user properties other than user_id and screen_name.
+*
+* @param gtagFunction Wrapped gtag function that waits for fid to be set before sending an event
+* @param properties Map of user properties to set
+*/
+async function setUserProperties$1(gtagFunction, initializationPromise, properties, options) {
+	if (options && options.global) {
+		const flatProperties = {};
+		for (const key of Object.keys(properties)) flatProperties[`user_properties.${key}`] = properties[key];
+		gtagFunction("set", flatProperties);
+		return Promise.resolve();
+	} else gtagFunction("config", await initializationPromise, {
+		update: true,
+		"user_properties": properties
+	});
+}
+/**
+* Consent parameters to default to during 'gtag' initialization.
+*/
+var defaultConsentSettingsForInit;
+/**
+* Sets the variable {@link defaultConsentSettingsForInit} for use in the initialization of
+* analytics.
+*
+* @param consentSettings Maps the applicable end user consent state for gtag.js.
+*/
+function _setConsentDefaultForInit(consentSettings) {
+	defaultConsentSettingsForInit = consentSettings;
+}
+/**
+* Sets the variable `defaultEventParametersForInit` for use in the initialization of
+* analytics.
+*
+* @param customParams Any custom params the user may pass to gtag.js.
+*/
+function _setDefaultEventParametersForInit(customParams) {
+	defaultEventParametersForInit = customParams;
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function validateIndexedDB() {
+	if (!isIndexedDBAvailable()) {
+		logger.warn(ERROR_FACTORY.create("indexeddb-unavailable", { errorInfo: "IndexedDB is not available in this environment." }).message);
+		return false;
+	} else try {
+		await validateIndexedDBOpenable();
+	} catch (e) {
+		logger.warn(ERROR_FACTORY.create("indexeddb-unavailable", { errorInfo: e?.toString() }).message);
+		return false;
+	}
+	return true;
+}
+/**
+* Initialize the analytics instance in gtag.js by calling config command with fid.
+*
+* NOTE: We combine analytics initialization and setting fid together because we want fid to be
+* part of the `page_view` event that's sent during the initialization
+* @param app Firebase app
+* @param gtagCore The gtag function that's not wrapped.
+* @param dynamicConfigPromisesList Array of all dynamic config promises.
+* @param measurementIdToAppId Maps measurementID to appID.
+* @param installations _FirebaseInstallationsInternal instance.
+*
+* @returns Measurement ID.
+*/
+async function _initializeAnalytics(app, dynamicConfigPromisesList, measurementIdToAppId, installations, gtagCore, dataLayerName, options) {
+	const dynamicConfigPromise = fetchDynamicConfigWithRetry(app);
+	dynamicConfigPromise.then((config) => {
+		measurementIdToAppId[config.measurementId] = config.appId;
+		if (app.options.measurementId && config.measurementId !== app.options.measurementId) logger.warn(`The measurement ID in the local Firebase config (${app.options.measurementId}) does not match the measurement ID fetched from the server (${config.measurementId}). To ensure analytics events are always sent to the correct Analytics property, update the measurement ID field in the local config or remove it from the local config.`);
+	}).catch((e) => logger.error(e));
+	dynamicConfigPromisesList.push(dynamicConfigPromise);
+	const fidPromise = validateIndexedDB().then((envIsValid) => {
+		if (envIsValid) return installations.getId();
+		else return;
+	});
+	const [dynamicConfig, fid] = await Promise.all([dynamicConfigPromise, fidPromise]);
+	if (!findGtagScriptOnPage(dataLayerName)) insertScriptTag(dataLayerName, dynamicConfig.measurementId);
+	if (defaultConsentSettingsForInit) {
+		gtagCore("consent", "default", defaultConsentSettingsForInit);
+		_setConsentDefaultForInit(void 0);
+	}
+	gtagCore("js", /* @__PURE__ */ new Date());
+	const configProperties = options?.config ?? {};
+	configProperties[ORIGIN_KEY] = "firebase";
+	configProperties.update = true;
+	if (fid != null) configProperties[GA_FID_KEY] = fid;
+	gtagCore("config", dynamicConfig.measurementId, configProperties);
+	if (defaultEventParametersForInit) {
+		gtagCore("set", defaultEventParametersForInit);
+		_setDefaultEventParametersForInit(void 0);
+	}
+	return dynamicConfig.measurementId;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Analytics Service class.
+*/
+var AnalyticsService = class {
+	constructor(app) {
+		this.app = app;
+	}
+	_delete() {
+		delete initializationPromisesMap[this.app.options.appId];
+		return Promise.resolve();
+	}
+};
+/**
+* Maps appId to full initialization promise. Wrapped gtag calls must wait on
+* all or some of these, depending on the call's `send_to` param and the status
+* of the dynamic config fetches (see below).
+*/
+var initializationPromisesMap = {};
+/**
+* List of dynamic config fetch promises. In certain cases, wrapped gtag calls
+* wait on all these to be complete in order to determine if it can selectively
+* wait for only certain initialization (FID) promises or if it must wait for all.
+*/
+var dynamicConfigPromisesList = [];
+/**
+* Maps fetched measurementIds to appId. Populated when the app's dynamic config
+* fetch completes. If already populated, gtag config calls can use this to
+* selectively wait for only this app's initialization promise (FID) instead of all
+* initialization promises.
+*/
+var measurementIdToAppId = {};
+/**
+* Name for window global data layer array used by GA: defaults to 'dataLayer'.
+*/
+var dataLayerName = "dataLayer";
+/**
+* Name for window global gtag function used by GA: defaults to 'gtag'.
+*/
+var gtagName = "gtag";
+/**
+* Reproduction of standard gtag function or reference to existing
+* gtag function on window object.
+*/
+var gtagCoreFunction;
+/**
+* Wrapper around gtag function that ensures FID is sent with all
+* relevant event and config calls.
+*/
+var wrappedGtagFunction;
+/**
+* Flag to ensure page initialization steps (creation or wrapping of
+* dataLayer and gtag script) are only run once per page load.
+*/
+var globalInitDone = false;
+/**
+* Returns true if no environment mismatch is found.
+* If environment mismatches are found, throws an INVALID_ANALYTICS_CONTEXT
+* error that also lists details for each mismatch found.
+*/
+function warnOnBrowserContextMismatch() {
+	const mismatchedEnvMessages = [];
+	if (isBrowserExtension()) mismatchedEnvMessages.push("This is a browser extension environment.");
+	if (!areCookiesEnabled()) mismatchedEnvMessages.push("Cookies are not available.");
+	if (mismatchedEnvMessages.length > 0) {
+		const details = mismatchedEnvMessages.map((message, index) => `(${index + 1}) ${message}`).join(" ");
+		const err = ERROR_FACTORY.create("invalid-analytics-context", { errorInfo: details });
+		logger.warn(err.message);
+	}
+}
+/**
+* Analytics instance factory.
+* @internal
+*/
+function factory(app, installations, options) {
+	warnOnBrowserContextMismatch();
+	const appId = app.options.appId;
+	if (!appId) throw ERROR_FACTORY.create("no-app-id");
+	if (!app.options.apiKey) {
+		if (app.options.measurementId) logger.warn(`The "apiKey" field is empty in the local Firebase config. This is needed to fetch the latest measurement ID for this Firebase app. Falling back to the measurement ID ${app.options.measurementId} provided in the "measurementId" field in the local Firebase config.`);
+		else throw ERROR_FACTORY.create("no-api-key");
+	}
+	if (initializationPromisesMap[appId] != null) throw ERROR_FACTORY.create("already-exists", { id: appId });
+	if (!globalInitDone) {
+		getOrCreateDataLayer(dataLayerName);
+		const { wrappedGtag, gtagCore } = wrapOrCreateGtag(initializationPromisesMap, dynamicConfigPromisesList, measurementIdToAppId, dataLayerName, gtagName);
+		wrappedGtagFunction = wrappedGtag;
+		gtagCoreFunction = gtagCore;
+		globalInitDone = true;
+	}
+	initializationPromisesMap[appId] = _initializeAnalytics(app, dynamicConfigPromisesList, measurementIdToAppId, installations, gtagCoreFunction, dataLayerName, options);
+	return new AnalyticsService(app);
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Returns an {@link Analytics} instance for the given app.
+*
+* @public
+*
+* @param app - The {@link @firebase/app#FirebaseApp} to use.
+*/
+function getAnalytics(app = getApp()) {
+	app = getModularInstance(app);
+	const analyticsProvider = _getProvider(app, ANALYTICS_TYPE);
+	if (analyticsProvider.isInitialized()) return analyticsProvider.getImmediate();
+	return initializeAnalytics(app);
+}
+/**
+* Returns an {@link Analytics} instance for the given app.
+*
+* @public
+*
+* @param app - The {@link @firebase/app#FirebaseApp} to use.
+*/
+function initializeAnalytics(app, options = {}) {
+	const analyticsProvider = _getProvider(app, ANALYTICS_TYPE);
+	if (analyticsProvider.isInitialized()) {
+		const existingInstance = analyticsProvider.getImmediate();
+		if (deepEqual(options, analyticsProvider.getOptions())) return existingInstance;
+		else throw ERROR_FACTORY.create("already-initialized");
+	}
+	return analyticsProvider.initialize({ options });
+}
+/**
+* This is a public static method provided to users that wraps four different checks:
+*
+* 1. Check if it's not a browser extension environment.
+* 2. Check if cookies are enabled in current browser.
+* 3. Check if IndexedDB is supported by the browser environment.
+* 4. Check if the current browser context is valid for using `IndexedDB.open()`.
+*
+* @public
+*
+*/
+async function isSupported() {
+	if (isBrowserExtension()) return false;
+	if (!areCookiesEnabled()) return false;
+	if (!isIndexedDBAvailable()) return false;
+	try {
+		return await validateIndexedDBOpenable();
+	} catch (error) {
+		return false;
+	}
+}
+/**
+* Use gtag `config` command to set all params specified.
+*
+* @public
+*/
+function setUserProperties(analyticsInstance, properties, options) {
+	analyticsInstance = getModularInstance(analyticsInstance);
+	setUserProperties$1(wrappedGtagFunction, initializationPromisesMap[analyticsInstance.app.options.appId], properties, options).catch((e) => logger.error(e));
+}
+/**
+* Sends a Google Analytics event with given `eventParams`. This method
+* automatically associates this logged event with this Firebase web
+* app instance on this device.
+* List of official event parameters can be found in the gtag.js
+* reference documentation:
+* {@link https://developers.google.com/gtagjs/reference/ga4-events
+* | the GA4 reference documentation}.
+*
+* @public
+*/
+function logEvent(analyticsInstance, eventName, eventParams, options) {
+	analyticsInstance = getModularInstance(analyticsInstance);
+	logEvent$1(wrappedGtagFunction, initializationPromisesMap[analyticsInstance.app.options.appId], eventName, eventParams, options).catch((e) => logger.error(e));
+}
+var name$1 = "@firebase/analytics";
+var version$2 = "0.10.26";
+/**
+* The Firebase Analytics Web SDK.
+* This SDK does not work in a Node.js environment.
+*
+* @packageDocumentation
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function registerAnalytics() {
+	_registerComponent(new Component(ANALYTICS_TYPE, (container, { options: analyticsOptions }) => {
+		return factory(container.getProvider("app").getImmediate(), container.getProvider("installations-internal").getImmediate(), analyticsOptions);
+	}, "PUBLIC"));
+	_registerComponent(new Component("analytics-internal", internalFactory, "PRIVATE"));
+	registerVersion(name$1, version$2);
+	registerVersion(name$1, version$2, "esm2020");
+	function internalFactory(container) {
+		try {
+			const analytics = container.getProvider(ANALYTICS_TYPE).getImmediate();
+			return {
+				logEvent: (eventName, eventParams, options) => logEvent(analytics, eventName, eventParams, options),
+				setUserProperties: (properties, options) => setUserProperties(analytics, properties, options)
+			};
+		} catch (e) {
+			throw ERROR_FACTORY.create("interop-component-reg-failed", { reason: e });
+		}
+	}
+}
+registerAnalytics();
 // node_modules/@firebase/auth/dist/esm/index-CI-XZ6Oy.js
 /**
 * @license
@@ -49706,24 +51619,6 @@ _setExternalJSProvider({
 	recaptchaEnterpriseScript: "https://www.google.com/recaptcha/enterprise.js?render="
 });
 registerAuth("Browser");
-// node_modules/firebase/app/dist/esm/index.esm.js
-/**
-* @license
-* Copyright 2020 Google LLC
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*   http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-registerVersion("firebase", "13.4.0", "app");
 // node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js
 var commonjsGlobal$1 = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 var bloom_blob_es2018 = {};
@@ -77122,7 +79017,8 @@ var Be = "4.20.0";
 		}, s._setSettings(n), s;
 	}), "PUBLIC").setMultipleInstances(true)), registerVersion(qe, Be, s), registerVersion(qe, Be, "esm2020");
 })();
-var firebase_applet_config_default = {
+// src/firebase.ts
+var firebaseConfig = {
 	projectId: "gen-lang-client-0773383871",
 	appId: "1:1032160761410:web:5ad76108764e4638aa7fdb",
 	apiKey: "AIzaSyBh49Xq3m_Om0LnD4nHIaripXsLMnmIsbE",
@@ -77132,18 +79028,48 @@ var firebase_applet_config_default = {
 	messagingSenderId: "1032160761410",
 	measurementId: "",
 	oAuthClientId: "1032160761410-23tj9i4q79t0b2ceh04os3uvf4affahb.apps.googleusercontent.com",
-	recaptchaSiteKey: ""
+	recaptchaSiteKey: "",
+	measurementId: "PEGA_AQUI_EL_G_DE_ESTA_APP"
 };
-// src/firebase.ts
-var firebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebase_applet_config_default);
+var firebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+var analyticsInstance = null;
+function isConfiguredMeasurementId(id) {
+	const value = (id ?? "").trim();
+	return value.length > 0 && value !== "PEGA_AQUI_EL_G_DE_ESTA_APP";
+}
+var analyticsReady = (async () => {
+	if (typeof window === "undefined") return null;
+	try {
+		if (!await isSupported() || !isConfiguredMeasurementId(firebaseConfig.measurementId)) return null;
+		analyticsInstance = getAnalytics(firebaseApp);
+		logEvent(analyticsInstance, "app_abierta", { origen: "EnCeros" });
+		return analyticsInstance;
+	} catch {
+		return null;
+	}
+})();
+function trackEvent(eventName, params) {
+	if (typeof window === "undefined") return;
+	const emit = (instance) => {
+		if (!instance) return;
+		try {
+			logEvent(instance, eventName, params);
+		} catch {}
+	};
+	if (analyticsInstance) {
+		emit(analyticsInstance);
+		return;
+	}
+	analyticsReady.then(emit);
+}
 function createFirestoreInstance() {
 	try {
 		return initializeFirestore(firebaseApp, {
 			experimentalForceLongPolling: true,
 			ignoreUndefinedProperties: true
-		}, firebase_applet_config_default.firestoreDatabaseId);
+		}, firebaseConfig.firestoreDatabaseId);
 	} catch {
-		return getFirestore(firebaseApp, firebase_applet_config_default.firestoreDatabaseId);
+		return getFirestore(firebaseApp, firebaseConfig.firestoreDatabaseId);
 	}
 }
 function createAuthInstance() {
@@ -78832,12 +80758,24 @@ var FirebaseProvider = ({ children }) => {
 			const created = await createProfileInDb(userUid, input);
 			setProfiles((prev) => [...prev.filter((p) => p.id !== created.id), created].sort((a, b) => a.name.localeCompare(b.name, "es")));
 			setLocalActiveProfileId(created.id);
+			trackEvent("elemento_creado", {
+				modulo: "perfiles",
+				tipo: input.profileType,
+				moneda: input.currencyCode,
+				modo: "cloud"
+			});
 			return created;
 		}
 		if (storageMode === "local") {
 			const { created, profiles: nextProfiles } = createLocalProfile(input);
 			setProfiles(nextProfiles);
 			setLocalActiveProfileId(created.id);
+			trackEvent("elemento_creado", {
+				modulo: "perfiles",
+				tipo: input.profileType,
+				moneda: input.currencyCode,
+				modo: "local"
+			});
 			return created;
 		}
 		throw new Error("Sesión no iniciada");
@@ -78845,11 +80783,23 @@ var FirebaseProvider = ({ children }) => {
 	const updateProfile = (0, import_react.useCallback)(async (profileId, input) => {
 		if (storageMode === "cloud" && userUid) {
 			await updateProfileInDb(userUid, profileId, input);
+			trackEvent("elemento_modificado", {
+				modulo: "perfiles",
+				tipo: input.profileType,
+				moneda: input.currencyCode,
+				modo: "cloud"
+			});
 			return;
 		}
 		if (storageMode === "local") {
 			const nextProfiles = updateLocalProfile(profileId, input);
 			setProfiles(nextProfiles);
+			trackEvent("elemento_modificado", {
+				modulo: "perfiles",
+				tipo: input.profileType,
+				moneda: input.currencyCode,
+				modo: "local"
+			});
 			return;
 		}
 		throw new Error("Sesión no iniciada");
@@ -78857,11 +80807,19 @@ var FirebaseProvider = ({ children }) => {
 	const updateProfileBananaNotes = (0, import_react.useCallback)(async (profileId, notes) => {
 		if (storageMode === "cloud" && userUid) {
 			await updateProfileBananaNotesInDb(userUid, profileId, notes);
+			trackEvent("elemento_modificado", {
+				modulo: "notas",
+				modo: "cloud"
+			});
 			return;
 		}
 		if (storageMode === "local") {
 			const nextProfiles = updateLocalBananaNotes(profileId, notes);
 			setProfiles(nextProfiles);
+			trackEvent("elemento_modificado", {
+				modulo: "notas",
+				modo: "local"
+			});
 		}
 	}, [storageMode, userUid]);
 	const deleteProfile = (0, import_react.useCallback)(async (profileId) => {
@@ -79672,6 +81630,12 @@ var NAV_ITEMS = [
 		label: "Motor Autorellenado",
 		shortLabel: "Plantillas",
 		icon: Sparkles
+	},
+	{
+		id: "notificaciones",
+		label: "Notificaciones",
+		shortLabel: "Alertas",
+		icon: Bell
 	}
 ];
 var PROFILE_ICON = {
@@ -79686,7 +81650,7 @@ function getInitials(name) {
 	if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 	return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
 }
-var Sidebar = ({ activeTab, onSelectTab, storageMode, signingIn, userAccount, profiles, activeProfile, onSwitchProfile, onOpenProfileManager, onLinkGoogle, onSignOut, onOpenExcel, onRequestReset, drawerOpen, onCloseDrawer }) => {
+var Sidebar = ({ activeTab, onSelectTab, storageMode, signingIn, userAccount, profiles, activeProfile, onSwitchProfile, onOpenProfileManager, onLinkGoogle, onSignOut, onOpenExcel, onRequestReset, notificationAlertCount = 0, drawerOpen, onCloseDrawer }) => {
 	const [switcherOpen, setSwitcherOpen] = (0, import_react.useState)(false);
 	const [imgError, setImgError] = (0, import_react.useState)(false);
 	const ActiveProfileIcon = activeProfile ? PROFILE_ICON[activeProfile.profileType] || User$1 : User$1;
@@ -79805,10 +81769,17 @@ var Sidebar = ({ activeTab, onSelectTab, storageMode, signingIn, userAccount, pr
 						onClick: () => onSelectTab(item.id),
 						"aria-current": isActive ? "page" : void 0,
 						className: `w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left text-sm font-medium transition-colors whitespace-nowrap ${isActive ? "bg-[#2e453a]/60 text-[#bfdd31] border border-[#bfdd31]/25" : "text-[#e3ece8]/75 hover:bg-[#2e453a]/25 hover:text-white border border-transparent"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `w-4 h-4 shrink-0 ${isActive ? "text-[#bfdd31]" : "text-[#98aba2]"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "truncate",
-							children: item.label
-						})]
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `w-4 h-4 shrink-0 ${isActive ? "text-[#bfdd31]" : "text-[#98aba2]"}` }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "truncate flex-1",
+								children: item.label
+							}),
+							item.id === "notificaciones" && notificationAlertCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] font-mono tabular-nums font-bold text-[#bfdd31] shrink-0",
+								children: notificationAlertCount
+							})
+						]
 					}, item.id);
 				})
 			})
@@ -97119,6 +99090,1539 @@ var AutorellenadoView = ({ templates, activeTemplateId, onSelectTemplate, onSave
 		})]
 	});
 };
+// src/utils/notifications.ts
+function createDefaultNotificationSettings() {
+	return {
+		enabled: true,
+		budgetAlerts: {
+			enabled: true,
+			thresholdPct: 80
+		},
+		liabilityAlerts: {
+			enabled: true,
+			daysBefore: 3
+		},
+		goalAlerts: {
+			enabled: true,
+			daysBefore: 15
+		},
+		tradingAlerts: {
+			enabled: true,
+			daysBefore: 3
+		},
+		pendingIncomeAlerts: { enabled: true },
+		dailyDigest: {
+			enabled: false,
+			time: "09:00"
+		},
+		quietHours: {
+			enabled: false,
+			start: "22:00",
+			end: "07:00"
+		},
+		notifyOnChanges: true,
+		vibrate: true,
+		soundEnabled: true,
+		customReminders: []
+	};
+}
+function parseTimeToMinutes(timeStr) {
+	const match = /^(\d{1,2}):(\d{2})$/.exec((timeStr || "").trim());
+	if (!match) return null;
+	const h = Number(match[1]);
+	const m = Number(match[2]);
+	if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
+	return h * 60 + m;
+}
+function isWithinQuietHours(settings, now) {
+	if (!settings.quietHours.enabled) return false;
+	const startMin = parseTimeToMinutes(settings.quietHours.start);
+	const endMin = parseTimeToMinutes(settings.quietHours.end);
+	if (startMin === null || endMin === null || startMin === endMin) return false;
+	const currentMin = now.getHours() * 60 + now.getMinutes();
+	if (startMin < endMin) return currentMin >= startMin && currentMin < endMin;
+	return currentMin >= startMin || currentMin < endMin;
+}
+function formatLocalDateISO(date) {
+	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+function formatAmount(amount, sym) {
+	return `${sym}${(Number.isFinite(amount) ? amount : 0).toLocaleString("es-ES", {
+		minimumFractionDigits: 2,
+		maximumFractionDigits: 2
+	})}`;
+}
+function evaluateFinancialAlerts(data, settings, sym, now = /* @__PURE__ */ new Date()) {
+	const alerts = [];
+	const todayStr = formatLocalDateISO(now);
+	if (settings.budgetAlerts.enabled) {
+		const threshold = Math.max(50, Math.min(100, Number(settings.budgetAlerts.thresholdPct) || 80));
+		for (const budget of data.presupuestos) {
+			if (budget.montoAsignado <= 0) continue;
+			const { usagePct } = evaluateBudgetStatus(budget.montoAsignado, budget.montoGastado);
+			if (usagePct >= 100) {
+				const excess = Math.max(0, budget.montoGastado - budget.montoAsignado);
+				alerts.push({
+					id: `budget-over-${budget.id}`,
+					dedupeKey: `budget-over:${budget.id}:${todayStr}`,
+					category: "presupuestos",
+					severity: "critical",
+					title: `Presupuesto excedido: ${budget.categoria}`,
+					body: `Llevas ${formatAmount(budget.montoGastado, sym)} de ${formatAmount(budget.montoAsignado, sym)} (${Math.round(usagePct)}%, exceso de ${formatAmount(excess, sym)}).`,
+					targetTab: "presupuestos",
+					tag: `zai-budget-${budget.id}`
+				});
+			} else if (usagePct >= threshold) alerts.push({
+				id: `budget-warn-${budget.id}`,
+				dedupeKey: `budget-warn:${budget.id}:${threshold}:${todayStr}`,
+				category: "presupuestos",
+				severity: "warning",
+				title: `Alerta de presupuesto: ${budget.categoria}`,
+				body: `Alcanzaste el ${Math.round(usagePct)}% (${formatAmount(budget.montoGastado, sym)} de ${formatAmount(budget.montoAsignado, sym)}).`,
+				targetTab: "presupuestos",
+				tag: `zai-budget-${budget.id}`
+			});
+		}
+	}
+	if (settings.liabilityAlerts.enabled) {
+		const daysWindow = Math.max(0, Math.min(60, Number(settings.liabilityAlerts.daysBefore) || 3));
+		for (const pasivo of data.pasivos) {
+			if (pasivo.estado === "Pagado" || !pasivo.fechaLimite) continue;
+			const daysLeft = calculateDaysRemaining(pasivo.fechaLimite, now);
+			if (daysLeft < 0) alerts.push({
+				id: `pasivo-overdue-${pasivo.id}`,
+				dedupeKey: `pasivo-overdue:${pasivo.id}:${todayStr}`,
+				category: "pasivos",
+				severity: "critical",
+				title: `Deuda vencida: ${pasivo.acreedor}`,
+				body: `Venció hace ${Math.abs(daysLeft)} día(s). Saldo pendiente: ${formatAmount(pasivo.montoRestante, sym)}.`,
+				targetTab: "pasivos",
+				tag: `zai-pasivo-${pasivo.id}`
+			});
+			else if (daysLeft <= daysWindow) {
+				const whenText = daysLeft === 0 ? "vence hoy" : daysLeft === 1 ? "vence mañana" : `vence en ${daysLeft} días`;
+				alerts.push({
+					id: `pasivo-due-${pasivo.id}`,
+					dedupeKey: `pasivo-due:${pasivo.id}:${todayStr}`,
+					category: "pasivos",
+					severity: daysLeft <= 1 ? "critical" : "warning",
+					title: `Pago próximo: ${pasivo.acreedor}`,
+					body: `Tu compromiso ${whenText} (${pasivo.fechaLimite}). Saldo: ${formatAmount(pasivo.montoRestante, sym)}.`,
+					targetTab: "pasivos",
+					tag: `zai-pasivo-${pasivo.id}`
+				});
+			}
+		}
+	}
+	if (settings.goalAlerts.enabled) {
+		const daysWindow = Math.max(1, Math.min(90, Number(settings.goalAlerts.daysBefore) || 15));
+		for (const goal of data.objetivos) {
+			if (goal.estado === "Pausado") continue;
+			const pct = goal.montoMeta > 0 ? goal.montoActual / goal.montoMeta * 100 : 0;
+			if (goal.estado === "Completado" || pct >= 100) alerts.push({
+				id: `goal-done-${goal.id}`,
+				dedupeKey: `goal-done:${goal.id}`,
+				category: "objetivos",
+				severity: "success",
+				title: `Meta alcanzada: ${goal.nombreObjetivo}`,
+				body: `Completaste ${formatAmount(goal.montoActual, sym)} de ${formatAmount(goal.montoMeta, sym)}.`,
+				targetTab: "objetivos",
+				tag: `zai-goal-${goal.id}`
+			});
+			else if (goal.fechaLimite) {
+				const daysLeft = calculateDaysRemaining(goal.fechaLimite, now);
+				if (daysLeft >= 0 && daysLeft <= daysWindow) {
+					const remainingAmount = Math.max(0, goal.montoMeta - goal.montoActual);
+					alerts.push({
+						id: `goal-due-${goal.id}`,
+						dedupeKey: `goal-due:${goal.id}:${todayStr}`,
+						category: "objetivos",
+						severity: "info",
+						title: `Meta próxima: ${goal.nombreObjetivo}`,
+						body: `Faltan ${daysLeft} día(s) (${Math.round(pct)}% completado, restan ${formatAmount(remainingAmount, sym)}).`,
+						targetTab: "objetivos",
+						tag: `zai-goal-${goal.id}`
+					});
+				}
+			}
+		}
+	}
+	if (settings.tradingAlerts.enabled) {
+		const daysWindow = Math.max(0, Math.min(30, Number(settings.tradingAlerts.daysBefore) || 3));
+		for (const pos of data.trading) {
+			if (!pos.fechaMovimiento) continue;
+			const daysLeft = calculateDaysRemaining(pos.fechaMovimiento, now);
+			if (daysLeft >= 0 && daysLeft <= daysWindow) {
+				const whenText = daysLeft === 0 ? "hoy" : daysLeft === 1 ? "mañana" : `en ${daysLeft} días`;
+				alerts.push({
+					id: `trading-move-${pos.id}`,
+					dedupeKey: `trading-move:${pos.id}:${todayStr}`,
+					category: "trading",
+					severity: "info",
+					title: `Movimiento planificado: ${pos.activo}`,
+					body: `${pos.proximoMovimientoPlanificado || "Revisión de posición"} programado para ${whenText} (${pos.fechaMovimiento}).`,
+					targetTab: "trading",
+					tag: `zai-trading-${pos.id}`
+				});
+			}
+		}
+	}
+	if (settings.pendingIncomeAlerts.enabled) {
+		const pendingActivos = data.activos.filter((a) => a.estado === "Pendiente");
+		if (pendingActivos.length > 0) {
+			const totalPending = pendingActivos.reduce((acc, a) => acc + (a.monto || 0), 0);
+			alerts.push({
+				id: "pending-income-summary",
+				dedupeKey: `pending-income:${pendingActivos.length}:${Math.round(totalPending)}:${todayStr}`,
+				category: "activos",
+				severity: "info",
+				title: `Ingresos pendientes por cobrar (${pendingActivos.length})`,
+				body: `Tienes ${formatAmount(totalPending, sym)} pendientes de cobro en Activos.`,
+				targetTab: "activos",
+				tag: "zai-pending-income"
+			});
+		}
+	}
+	return alerts;
+}
+function evaluateDueCustomReminders(reminders, now = /* @__PURE__ */ new Date()) {
+	const due = [];
+	const todayStr = formatLocalDateISO(now);
+	const currentMin = now.getHours() * 60 + now.getMinutes();
+	const currentDow = now.getDay();
+	for (const rem of reminders) {
+		if (!rem.enabled) continue;
+		const targetMin = parseTimeToMinutes(rem.time);
+		if (targetMin === null) continue;
+		if (currentMin < targetMin) continue;
+		if (rem.frequency === "Una vez") {
+			const targetDate = rem.date || todayStr;
+			if (targetDate !== todayStr) continue;
+			const key = `once:${rem.id}:${targetDate}`;
+			if (rem.lastTriggeredKey === key) continue;
+			due.push({
+				id: `rem-${rem.id}`,
+				dedupeKey: key,
+				category: "recordatorio",
+				severity: "info",
+				title: rem.title || "Recordatorio financiero",
+				body: rem.message || "Tienes un recordatorio programado en Zai Analytics.",
+				targetTab: rem.targetTab || "dashboard",
+				tag: `zai-rem-${rem.id}`
+			});
+		} else if (rem.frequency === "Semanal") {
+			if (currentDow !== (typeof rem.dayOfWeek === "number" ? rem.dayOfWeek : 1)) continue;
+			const key = `weekly:${rem.id}:${todayStr}`;
+			if (rem.lastTriggeredKey === key) continue;
+			due.push({
+				id: `rem-${rem.id}`,
+				dedupeKey: key,
+				category: "recordatorio",
+				severity: "info",
+				title: rem.title || "Recordatorio semanal",
+				body: rem.message || "Revisión financiera semanal programada.",
+				targetTab: rem.targetTab || "dashboard",
+				tag: `zai-rem-${rem.id}`
+			});
+		} else {
+			const key = `daily:${rem.id}:${todayStr}`;
+			if (rem.lastTriggeredKey === key) continue;
+			due.push({
+				id: `rem-${rem.id}`,
+				dedupeKey: key,
+				category: "recordatorio",
+				severity: "info",
+				title: rem.title || "Recordatorio diario",
+				body: rem.message || "Momento de revisar tus finanzas en Zai Analytics.",
+				targetTab: rem.targetTab || "dashboard",
+				tag: `zai-rem-${rem.id}`
+			});
+		}
+	}
+	return due;
+}
+function evaluateDailyDigest(data, settings, sym, profileName, now = /* @__PURE__ */ new Date()) {
+	if (!settings.dailyDigest.enabled) return null;
+	const targetMin = parseTimeToMinutes(settings.dailyDigest.time);
+	if (targetMin === null) return null;
+	if (now.getHours() * 60 + now.getMinutes() < targetMin) return null;
+	const todayStr = formatLocalDateISO(now);
+	const summary = calculateDashboardSummary(data);
+	return {
+		id: `digest-${todayStr}`,
+		dedupeKey: `daily-digest:${todayStr}`,
+		category: "resumen",
+		severity: "info",
+		title: `Resumen financiero · ${profileName}`,
+		body: `Patrimonio neto: ${formatAmount(summary.netWorth, sym)} · Deudas activas: ${formatAmount(summary.totalDeudas, sym)} · Presupuesto usado: ${Math.round(summary.presupuestoUsoPct)}%.`,
+		targetTab: "dashboard",
+		tag: "zai-daily-digest"
+	};
+}
+function sanitizeNotificationSettings(raw) {
+	const defaults = createDefaultNotificationSettings();
+	if (!raw || typeof raw !== "object") return defaults;
+	const obj = raw;
+	const validReminders = Array.isArray(obj.customReminders) ? obj.customReminders.filter((r) => Boolean(r && typeof r === "object" && typeof r.id === "string")).slice(0, 25).map((r) => ({
+		id: String(r.id).slice(0, 60),
+		title: String(r.title || "Recordatorio").slice(0, 80),
+		message: String(r.message || "").slice(0, 200),
+		time: /^\d{1,2}:\d{2}$/.test(String(r.time || "")) ? String(r.time) : "09:00",
+		frequency: r.frequency === "Diario" || r.frequency === "Semanal" || r.frequency === "Una vez" ? r.frequency : "Diario",
+		dayOfWeek: typeof r.dayOfWeek === "number" && r.dayOfWeek >= 0 && r.dayOfWeek <= 6 ? r.dayOfWeek : 1,
+		date: typeof r.date === "string" ? r.date.slice(0, 10) : void 0,
+		targetTab: r.targetTab || "dashboard",
+		enabled: r.enabled !== false,
+		lastTriggeredKey: typeof r.lastTriggeredKey === "string" ? r.lastTriggeredKey : void 0
+	})) : [];
+	return {
+		enabled: obj.enabled !== false,
+		budgetAlerts: {
+			enabled: obj.budgetAlerts?.enabled !== false,
+			thresholdPct: Math.max(50, Math.min(100, Number(obj.budgetAlerts?.thresholdPct ?? defaults.budgetAlerts.thresholdPct) || 80))
+		},
+		liabilityAlerts: {
+			enabled: obj.liabilityAlerts?.enabled !== false,
+			daysBefore: Math.max(0, Math.min(60, Number(obj.liabilityAlerts?.daysBefore ?? defaults.liabilityAlerts.daysBefore) || 3))
+		},
+		goalAlerts: {
+			enabled: obj.goalAlerts?.enabled !== false,
+			daysBefore: Math.max(1, Math.min(90, Number(obj.goalAlerts?.daysBefore ?? defaults.goalAlerts.daysBefore) || 15))
+		},
+		tradingAlerts: {
+			enabled: obj.tradingAlerts?.enabled !== false,
+			daysBefore: Math.max(0, Math.min(30, Number(obj.tradingAlerts?.daysBefore ?? defaults.tradingAlerts.daysBefore) || 3))
+		},
+		pendingIncomeAlerts: { enabled: obj.pendingIncomeAlerts?.enabled !== false },
+		dailyDigest: {
+			enabled: Boolean(obj.dailyDigest?.enabled),
+			time: /^\d{1,2}:\d{2}$/.test(String(obj.dailyDigest?.time || "")) ? String(obj.dailyDigest?.time) : defaults.dailyDigest.time
+		},
+		quietHours: {
+			enabled: Boolean(obj.quietHours?.enabled),
+			start: /^\d{1,2}:\d{2}$/.test(String(obj.quietHours?.start || "")) ? String(obj.quietHours?.start) : defaults.quietHours.start,
+			end: /^\d{1,2}:\d{2}$/.test(String(obj.quietHours?.end || "")) ? String(obj.quietHours?.end) : defaults.quietHours.end
+		},
+		notifyOnChanges: obj.notifyOnChanges !== false,
+		vibrate: obj.vibrate !== false,
+		soundEnabled: obj.soundEnabled !== false,
+		customReminders: validReminders
+	};
+}
+// src/components/NotificationsView.tsx
+var WEEKDAYS = [
+	{
+		value: 1,
+		label: "Lunes"
+	},
+	{
+		value: 2,
+		label: "Martes"
+	},
+	{
+		value: 3,
+		label: "Miércoles"
+	},
+	{
+		value: 4,
+		label: "Jueves"
+	},
+	{
+		value: 5,
+		label: "Viernes"
+	},
+	{
+		value: 6,
+		label: "Sábado"
+	},
+	{
+		value: 0,
+		label: "Domingo"
+	}
+];
+var MODULE_OPTIONS = [
+	{
+		value: "dashboard",
+		label: "Dashboard"
+	},
+	{
+		value: "presupuestos",
+		label: "Presupuestos"
+	},
+	{
+		value: "activos",
+		label: "Activos (Ingresos)"
+	},
+	{
+		value: "pasivos",
+		label: "Pasivos (Deudas)"
+	},
+	{
+		value: "patrimonios",
+		label: "Patrimonios"
+	},
+	{
+		value: "trading",
+		label: "Trading & Inversión"
+	},
+	{
+		value: "objetivos",
+		label: "Objetivos"
+	},
+	{
+		value: "asistente",
+		label: "Asistente IA"
+	}
+];
+var ToggleSwitch = ({ checked, onChange, label, testId, disabled = false }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+	type: "button",
+	role: "switch",
+	"data-testid": testId,
+	"aria-checked": checked,
+	"aria-label": label,
+	disabled,
+	onClick: () => onChange(!checked),
+	className: `relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfdd31] disabled:opacity-45 cursor-pointer ${checked ? "bg-[#bfdd31] border-[#bfdd31]" : "bg-[#0f1412] border-[#2e453a]"}`,
+	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `inline-block h-4 w-4 rounded-full transition-transform ${checked ? "translate-x-5.5 bg-[#0f1412]" : "translate-x-1 bg-[#98aba2]"}` })
+});
+function formatHistoryTimestamp(iso) {
+	try {
+		return new Date(iso).toLocaleString("es-ES", {
+			day: "2-digit",
+			month: "short",
+			hour: "2-digit",
+			minute: "2-digit"
+		});
+	} catch {
+		return iso;
+	}
+}
+var NotificationsView = ({ activeProfile, data, settings, capabilities, history, onUpdateSettings, onRequestPermission, onSendTestNotification, onSendSingleAlert, onEvaluateAndSendAll, onMarkAllRead, onClearHistory, onNavigate }) => {
+	const [requesting, setRequesting] = (0, import_react.useState)(false);
+	const [sendingTest, setSendingTest] = (0, import_react.useState)(false);
+	const [sendingAll, setSendingAll] = (0, import_react.useState)(false);
+	const [remTitle, setRemTitle] = (0, import_react.useState)("");
+	const [remMessage, setRemMessage] = (0, import_react.useState)("");
+	const [remTime, setRemTime] = (0, import_react.useState)("09:00");
+	const [remFrequency, setRemFrequency] = (0, import_react.useState)("Diario");
+	const [remWeekday, setRemWeekday] = (0, import_react.useState)(5);
+	const [remDate, setRemDate] = (0, import_react.useState)(todayISO());
+	const [remTargetTab, setRemTargetTab] = (0, import_react.useState)("presupuestos");
+	const [remError, setRemError] = (0, import_react.useState)(null);
+	const sym = activeProfile.currencySymbol || "$";
+	const liveAlerts = (0, import_react.useMemo)(() => evaluateFinancialAlerts(data, settings, sym), [
+		data,
+		settings,
+		sym
+	]);
+	const quietNow = (0, import_react.useMemo)(() => isWithinQuietHours(settings, /* @__PURE__ */ new Date()), [settings]);
+	const unreadCount = (0, import_react.useMemo)(() => history.filter((item) => !item.read).length, [history]);
+	const platformLabel = capabilities.platform === "android" ? "Android (Celular)" : capabilities.platform === "ios" ? "iPhone / iPad" : "PC / Escritorio";
+	const permissionLabel = capabilities.requiresIosHomeScreen ? "Instala la app en iPhone para activar" : capabilities.permission === "granted" ? "Permiso concedido en este dispositivo" : capabilities.permission === "denied" ? "Bloqueadas en la configuración del navegador" : capabilities.permission === "default" ? "Pendiente de autorización del navegador" : "Notificaciones del sistema no disponibles";
+	const handleRequestPermissionClick = async () => {
+		setRequesting(true);
+		try {
+			await onRequestPermission();
+		} finally {
+			setRequesting(false);
+		}
+	};
+	const handleTestClick = async () => {
+		setSendingTest(true);
+		try {
+			await onSendTestNotification();
+		} finally {
+			setSendingTest(false);
+		}
+	};
+	const handleSendAllClick = async () => {
+		setSendingAll(true);
+		try {
+			await onEvaluateAndSendAll();
+		} finally {
+			setSendingAll(false);
+		}
+	};
+	const handleAddReminder = (e) => {
+		e.preventDefault();
+		const cleanTitle = remTitle.trim();
+		if (cleanTitle.length < 2) {
+			setRemError("Escribe un título breve para tu recordatorio.");
+			return;
+		}
+		setRemError(null);
+		const nextReminder = {
+			id: createUid("rem"),
+			title: cleanTitle.slice(0, 80),
+			message: remMessage.trim().slice(0, 200),
+			time: remTime || "09:00",
+			frequency: remFrequency,
+			dayOfWeek: remFrequency === "Semanal" ? remWeekday : void 0,
+			date: remFrequency === "Una vez" ? remDate || todayISO() : void 0,
+			targetTab: remTargetTab,
+			enabled: true
+		};
+		onUpdateSettings({
+			...settings,
+			customReminders: [nextReminder, ...settings.customReminders]
+		});
+		setRemTitle("");
+		setRemMessage("");
+	};
+	const handleToggleReminder = (id, enabled) => {
+		onUpdateSettings({
+			...settings,
+			customReminders: settings.customReminders.map((r) => r.id === id ? {
+				...r,
+				enabled
+			} : r)
+		});
+	};
+	const handleDeleteReminder = (id) => {
+		onUpdateSettings({
+			...settings,
+			customReminders: settings.customReminders.filter((r) => r.id !== id)
+		});
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-6",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+			"aria-label": "Estado de notificaciones del dispositivo",
+			className: "bg-[#17201c] border border-[#2e453a] rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-2 min-w-0",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5 text-white",
+						children: [capabilities.platform === "desktop" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-5 h-5 text-[#bfdd31] shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-5 h-5 text-[#bfdd31] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-base font-extrabold tracking-tight",
+							children: "Notificaciones en PC y Celular"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#98aba2]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Dispositivo: ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+								className: "text-[#e3ece8]",
+								children: platformLabel
+							})] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"Estado:",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: capabilities.permission === "granted" ? "text-[#bfdd31] font-semibold" : capabilities.permission === "denied" ? "text-red-300 font-semibold" : "text-[#d9a324] font-semibold",
+									children: permissionLabel
+								})
+							] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Perfil: ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+								className: "text-[#e3ece8]",
+								children: activeProfile.name
+							})] })
+						]
+					}),
+					capabilities.requiresIosHomeScreen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-xs text-[#d9a324] leading-relaxed max-w-2xl",
+						children: [
+							"En iPhone y iPad, Apple exige instalar Zai Analytics en la pantalla de inicio para recibir alertas nativas: toca ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Compartir" }),
+							" en Safari y elige",
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Añadir a pantalla de inicio" }),
+							"."
+						]
+					}),
+					capabilities.permission === "denied" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-xs text-red-200 leading-relaxed max-w-2xl",
+						children: [
+							"El navegador bloqueó el permiso de notificaciones. Haz clic en el candado junto a la dirección web, cambia ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Notificaciones" }),
+							" a ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Permitir" }),
+							" y recarga la página. Mientras tanto, las alertas seguirán llegando dentro de la app."
+						]
+					}),
+					capabilities.isEmbeddedIframe && capabilities.permission !== "granted" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-[#98aba2] leading-relaxed max-w-2xl",
+						children: "Nota: si abres la app dentro de una vista embebida, el navegador puede restringir el cuadro de permiso del sistema. Ábrela en una pestaña directa o instálala como app en tu PC o celular para recibir avisos en la barra de notificaciones."
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center gap-3 shrink-0",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#0f1412] border border-[#2e453a]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-xs font-semibold text-[#e3ece8] whitespace-nowrap",
+							children: "Sistema activo"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+							checked: settings.enabled,
+							onChange: (enabled) => onUpdateSettings({
+								...settings,
+								enabled
+							}),
+							label: "Activar o pausar todas las notificaciones",
+							testId: "notif-master-switch"
+						})]
+					}),
+					capabilities.supported && capabilities.permission !== "granted" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						"data-testid": "notif-enable-os-btn",
+						disabled: requesting || capabilities.permission === "denied",
+						onClick: () => void handleRequestPermissionClick(),
+						className: "min-h-[42px] px-4 py-2 bg-[#bfdd31] hover:bg-[#cde847] disabled:opacity-50 text-[#0f1412] rounded-lg text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4 shrink-0" }), requesting ? "Solicitando permiso..." : "Activar en este dispositivo"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						"data-testid": "notif-send-test-btn",
+						disabled: sendingTest,
+						onClick: () => void handleTestClick(),
+						className: "min-h-[42px] px-4 py-2 bg-[#2e453a] hover:bg-[#3a5749] disabled:opacity-50 text-white border border-[#bfdd31]/30 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "w-4 h-4 text-[#bfdd31] shrink-0" }), sendingTest ? "Enviando..." : "Probar notificación"]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {})
+				]
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "lg:col-span-7 space-y-6",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "bg-[#17201c] border border-[#2e453a] rounded-xl overflow-hidden",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "px-5 py-4 border-b border-[#2e453a]/60",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-extrabold text-white",
+								children: "Qué notificaciones quieres recibir"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-[#98aba2] mt-0.5",
+								children: "Activa o desactiva cada categoría y ajusta los umbrales a tu medida."
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "divide-y divide-[#2e453a]/50",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "flex items-center gap-2",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-sm font-bold text-[#e3ece8]",
+												children: "Presupuestos al límite o excedidos"
+											})
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-[#98aba2]",
+											children: "Avisa cuando una categoría supera el porcentaje configurado o rebasa su tope."
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3 shrink-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												htmlFor: "budget-threshold-select",
+												className: "sr-only",
+												children: "Umbral de alerta de presupuesto"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+												id: "budget-threshold-select",
+												"data-testid": "notif-budget-threshold",
+												disabled: !settings.enabled || !settings.budgetAlerts.enabled,
+												value: settings.budgetAlerts.thresholdPct,
+												onChange: (e) => onUpdateSettings({
+													...settings,
+													budgetAlerts: {
+														...settings.budgetAlerts,
+														thresholdPct: Number(e.target.value)
+													}
+												}),
+												className: "bg-[#0f1412] border border-[#2e453a] rounded-lg px-2.5 py-1.5 text-xs font-mono tabular-nums text-white focus:border-[#bfdd31] focus:outline-none disabled:opacity-45",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 60,
+														children: "Desde 60%"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 70,
+														children: "Desde 70%"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 75,
+														children: "Desde 75%"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 80,
+														children: "Desde 80%"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 90,
+														children: "Desde 90%"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 100,
+														children: "Solo excedidos (100%)"
+													})
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+												checked: settings.budgetAlerts.enabled,
+												disabled: !settings.enabled,
+												onChange: (enabled) => onUpdateSettings({
+													...settings,
+													budgetAlerts: {
+														...settings.budgetAlerts,
+														enabled
+													}
+												}),
+												label: "Activar alertas de presupuestos",
+												testId: "notif-switch-budgets"
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "block text-sm font-bold text-[#e3ece8]",
+											children: "Vencimientos de pasivos y deudas"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-[#98aba2]",
+											children: "Recordatorio antes de la fecha límite de pago y aviso inmediato si una deuda vence."
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3 shrink-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												htmlFor: "liability-days-select",
+												className: "sr-only",
+												children: "Anticipación de alertas de pasivos"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+												id: "liability-days-select",
+												"data-testid": "notif-liability-days",
+												disabled: !settings.enabled || !settings.liabilityAlerts.enabled,
+												value: settings.liabilityAlerts.daysBefore,
+												onChange: (e) => onUpdateSettings({
+													...settings,
+													liabilityAlerts: {
+														...settings.liabilityAlerts,
+														daysBefore: Number(e.target.value)
+													}
+												}),
+												className: "bg-[#0f1412] border border-[#2e453a] rounded-lg px-2.5 py-1.5 text-xs font-mono tabular-nums text-white focus:border-[#bfdd31] focus:outline-none disabled:opacity-45",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 0,
+														children: "El mismo día"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 1,
+														children: "1 día antes"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 3,
+														children: "3 días antes"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 5,
+														children: "5 días antes"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 7,
+														children: "7 días antes"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 15,
+														children: "15 días antes"
+													})
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+												checked: settings.liabilityAlerts.enabled,
+												disabled: !settings.enabled,
+												onChange: (enabled) => onUpdateSettings({
+													...settings,
+													liabilityAlerts: {
+														...settings.liabilityAlerts,
+														enabled
+													}
+												}),
+												label: "Activar alertas de pasivos y deudas",
+												testId: "notif-switch-liabilities"
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "block text-sm font-bold text-[#e3ece8]",
+											children: "Objetivos y metas financieras"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-[#98aba2]",
+											children: "Notifica cuando completas una meta o cuando se acerca su fecha objetivo."
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3 shrink-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												htmlFor: "goal-days-select",
+												className: "sr-only",
+												children: "Anticipación de alertas de objetivos"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+												id: "goal-days-select",
+												disabled: !settings.enabled || !settings.goalAlerts.enabled,
+												value: settings.goalAlerts.daysBefore,
+												onChange: (e) => onUpdateSettings({
+													...settings,
+													goalAlerts: {
+														...settings.goalAlerts,
+														daysBefore: Number(e.target.value)
+													}
+												}),
+												className: "bg-[#0f1412] border border-[#2e453a] rounded-lg px-2.5 py-1.5 text-xs font-mono tabular-nums text-white focus:border-[#bfdd31] focus:outline-none disabled:opacity-45",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 7,
+														children: "7 días antes"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 15,
+														children: "15 días antes"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 30,
+														children: "30 días antes"
+													})
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+												checked: settings.goalAlerts.enabled,
+												disabled: !settings.enabled,
+												onChange: (enabled) => onUpdateSettings({
+													...settings,
+													goalAlerts: {
+														...settings.goalAlerts,
+														enabled
+													}
+												}),
+												label: "Activar alertas de objetivos financieros",
+												testId: "notif-switch-goals"
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "block text-sm font-bold text-[#e3ece8]",
+											children: "Movimientos de Trading e Inversión"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-[#98aba2]",
+											children: "Avisa antes de tus aportes DCA, rebalanceos o fechas de movimiento planificadas."
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3 shrink-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												htmlFor: "trading-days-select",
+												className: "sr-only",
+												children: "Anticipación de alertas de trading"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+												id: "trading-days-select",
+												disabled: !settings.enabled || !settings.tradingAlerts.enabled,
+												value: settings.tradingAlerts.daysBefore,
+												onChange: (e) => onUpdateSettings({
+													...settings,
+													tradingAlerts: {
+														...settings.tradingAlerts,
+														daysBefore: Number(e.target.value)
+													}
+												}),
+												className: "bg-[#0f1412] border border-[#2e453a] rounded-lg px-2.5 py-1.5 text-xs font-mono tabular-nums text-white focus:border-[#bfdd31] focus:outline-none disabled:opacity-45",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 0,
+														children: "El mismo día"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 1,
+														children: "1 día antes"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 3,
+														children: "3 días antes"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: 7,
+														children: "7 días antes"
+													})
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+												checked: settings.tradingAlerts.enabled,
+												disabled: !settings.enabled,
+												onChange: (enabled) => onUpdateSettings({
+													...settings,
+													tradingAlerts: {
+														...settings.tradingAlerts,
+														enabled
+													}
+												}),
+												label: "Activar alertas de movimientos de trading e inversión",
+												testId: "notif-switch-trading"
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-5 flex items-center justify-between gap-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "block text-sm font-bold text-[#e3ece8]",
+											children: "Ingresos pendientes por cobrar"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-[#98aba2]",
+											children: "Resumen de cobros marcados como Pendiente en el módulo de Activos."
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+										checked: settings.pendingIncomeAlerts.enabled,
+										disabled: !settings.enabled,
+										onChange: (enabled) => onUpdateSettings({
+											...settings,
+											pendingIncomeAlerts: { enabled }
+										}),
+										label: "Activar alertas de ingresos pendientes",
+										testId: "notif-switch-income"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "block text-sm font-bold text-[#e3ece8]",
+											children: "Resumen financiero diario"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-[#98aba2]",
+											children: "Envía un pulso rápido con tu patrimonio neto, deudas activas y uso de presupuesto."
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3 shrink-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												htmlFor: "daily-digest-time",
+												className: "sr-only",
+												children: "Hora del resumen diario"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												id: "daily-digest-time",
+												type: "time",
+												disabled: !settings.enabled || !settings.dailyDigest.enabled,
+												value: settings.dailyDigest.time,
+												onChange: (e) => onUpdateSettings({
+													...settings,
+													dailyDigest: {
+														...settings.dailyDigest,
+														time: e.target.value || "09:00"
+													}
+												}),
+												className: "bg-[#0f1412] border border-[#2e453a] rounded-lg px-2.5 py-1.5 text-xs font-mono tabular-nums text-white focus:border-[#bfdd31] focus:outline-none disabled:opacity-45"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+												checked: settings.dailyDigest.enabled,
+												disabled: !settings.enabled,
+												onChange: (enabled) => onUpdateSettings({
+													...settings,
+													dailyDigest: {
+														...settings.dailyDigest,
+														enabled
+													}
+												}),
+												label: "Activar resumen financiero diario",
+												testId: "notif-switch-digest"
+											})
+										]
+									})]
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "bg-[#17201c] border border-[#2e453a] rounded-xl overflow-hidden",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "px-5 py-4 border-b border-[#2e453a]/60",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-extrabold text-white",
+								children: "Horario silencioso y comportamiento en dispositivo"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-[#98aba2] mt-0.5",
+								children: "Controla cuándo y cómo suenan o vibran los avisos en tu PC y celular."
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "divide-y divide-[#2e453a]/50",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-1 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-4 h-4 text-[#d9a324] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-sm font-bold text-[#e3ece8]",
+											children: "Horario silencioso (No molestar)"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-xs text-[#98aba2]",
+										children: ["Pausa las notificaciones automáticas durante el rango horario seleccionado.", quietNow && settings.quietHours.enabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "ml-1.5 text-[#d9a324] font-semibold",
+											children: "Activo ahora mismo."
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-wrap items-center gap-2 shrink-0",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: "quiet-start-input",
+											className: "sr-only",
+											children: "Inicio de horario silencioso"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "quiet-start-input",
+											type: "time",
+											disabled: !settings.enabled || !settings.quietHours.enabled,
+											value: settings.quietHours.start,
+											onChange: (e) => onUpdateSettings({
+												...settings,
+												quietHours: {
+													...settings.quietHours,
+													start: e.target.value || "22:00"
+												}
+											}),
+											className: "bg-[#0f1412] border border-[#2e453a] rounded-lg px-2 py-1.5 text-xs font-mono tabular-nums text-white focus:border-[#bfdd31] focus:outline-none disabled:opacity-45"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-xs text-[#98aba2]",
+											children: "a"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: "quiet-end-input",
+											className: "sr-only",
+											children: "Fin de horario silencioso"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "quiet-end-input",
+											type: "time",
+											disabled: !settings.enabled || !settings.quietHours.enabled,
+											value: settings.quietHours.end,
+											onChange: (e) => onUpdateSettings({
+												...settings,
+												quietHours: {
+													...settings.quietHours,
+													end: e.target.value || "07:00"
+												}
+											}),
+											className: "bg-[#0f1412] border border-[#2e453a] rounded-lg px-2 py-1.5 text-xs font-mono tabular-nums text-white focus:border-[#bfdd31] focus:outline-none disabled:opacity-45"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+											checked: settings.quietHours.enabled,
+											disabled: !settings.enabled,
+											onChange: (enabled) => onUpdateSettings({
+												...settings,
+												quietHours: {
+													...settings.quietHours,
+													enabled
+												}
+											}),
+											label: "Activar horario silencioso",
+											testId: "notif-switch-quiet"
+										})
+									]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-5 grid grid-cols-1 sm:grid-cols-3 gap-4",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "block text-xs font-bold text-[#e3ece8]",
+												children: "Alertas al guardar"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "block text-[11px] text-[#98aba2]",
+												children: "Tras gastos o facturas IA"
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+											checked: settings.notifyOnChanges,
+											disabled: !settings.enabled,
+											onChange: (notifyOnChanges) => onUpdateSettings({
+												...settings,
+												notifyOnChanges
+											}),
+											label: "Notificar inmediatamente al detectar alertas tras guardar cambios"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-1.5 text-xs font-bold text-[#e3ece8]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-3.5 h-3.5 text-[#98aba2]" }), "Sonido"]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "block text-[11px] text-[#98aba2]",
+												children: "Tono del sistema"
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+											checked: settings.soundEnabled,
+											disabled: !settings.enabled,
+											onChange: (soundEnabled) => onUpdateSettings({
+												...settings,
+												soundEnabled
+											}),
+											label: "Activar sonido en notificaciones del sistema"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-1.5 text-xs font-bold text-[#e3ece8]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-3.5 h-3.5 text-[#98aba2]" }), "Vibración"]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "block text-[11px] text-[#98aba2]",
+												children: "En teléfonos Android"
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+											checked: settings.vibrate,
+											disabled: !settings.enabled,
+											onChange: (vibrate) => onUpdateSettings({
+												...settings,
+												vibrate
+											}),
+											label: "Activar vibración en celular"
+										})]
+									})
+								]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "bg-[#17201c] border border-[#2e453a] rounded-xl overflow-hidden",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "px-5 py-4 border-b border-[#2e453a]/60",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-sm font-extrabold text-white",
+									children: "Recordatorios personalizados"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-[#98aba2] mt-0.5",
+									children: "Programa tus propios avisos recurrentes o puntuales para revisar facturas, inversiones o pagos."
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+								onSubmit: handleAddReminder,
+								className: "p-5 space-y-4 border-b border-[#2e453a]/50",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "space-y-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												htmlFor: "rem-title-input",
+												className: "text-xs font-semibold text-[#e3ece8]",
+												children: "Título del recordatorio"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												id: "rem-title-input",
+												"data-testid": "rem-title-input",
+												type: "text",
+												value: remTitle,
+												onChange: (e) => setRemTitle(e.target.value),
+												placeholder: "Ej. Subir facturas del mercado",
+												className: "w-full bg-[#0f1412] border border-[#2e453a] focus:border-[#bfdd31] rounded-lg px-3 py-2 text-sm text-white placeholder:text-[#98aba2]/55 focus:outline-none"
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "space-y-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+												htmlFor: "rem-msg-input",
+												className: "text-xs font-semibold text-[#e3ece8]",
+												children: "Mensaje (opcional)"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												id: "rem-msg-input",
+												type: "text",
+												value: remMessage,
+												onChange: (e) => setRemMessage(e.target.value),
+												placeholder: "Ej. Revisar recibos de la semana",
+												className: "w-full bg-[#0f1412] border border-[#2e453a] focus:border-[#bfdd31] rounded-lg px-3 py-2 text-sm text-white placeholder:text-[#98aba2]/55 focus:outline-none"
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-2 sm:grid-cols-4 gap-3 items-end",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													htmlFor: "rem-freq-select",
+													className: "block text-xs font-semibold text-[#98aba2]",
+													children: "Frecuencia"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+													id: "rem-freq-select",
+													"data-testid": "rem-freq-select",
+													value: remFrequency,
+													onChange: (e) => setRemFrequency(e.target.value),
+													className: "w-full h-9 bg-[#0f1412] border border-[#2e453a] focus:border-[#bfdd31] rounded-lg px-2.5 text-xs text-white focus:outline-none",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+															value: "Diario",
+															children: "Diario"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+															value: "Semanal",
+															children: "Semanal"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+															value: "Una vez",
+															children: "Una vez"
+														})
+													]
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													htmlFor: "rem-time-input",
+													className: "block text-xs font-semibold text-[#98aba2]",
+													children: "Hora"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													id: "rem-time-input",
+													"data-testid": "rem-time-input",
+													type: "time",
+													value: remTime,
+													onChange: (e) => setRemTime(e.target.value),
+													className: "w-full h-9 bg-[#0f1412] border border-[#2e453a] focus:border-[#bfdd31] rounded-lg px-2.5 text-xs font-mono tabular-nums text-white focus:outline-none"
+												})]
+											}),
+											remFrequency === "Semanal" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													htmlFor: "rem-day-select",
+													className: "block text-xs font-semibold text-[#98aba2]",
+													children: "Día"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+													id: "rem-day-select",
+													value: remWeekday,
+													onChange: (e) => setRemWeekday(Number(e.target.value)),
+													className: "w-full h-9 bg-[#0f1412] border border-[#2e453a] focus:border-[#bfdd31] rounded-lg px-2.5 text-xs text-white focus:outline-none",
+													children: WEEKDAYS.map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: d.value,
+														children: d.label
+													}, d.value))
+												})]
+											}) : remFrequency === "Una vez" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													htmlFor: "rem-date-input",
+													className: "block text-xs font-semibold text-[#98aba2]",
+													children: "Fecha"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													id: "rem-date-input",
+													type: "date",
+													value: remDate,
+													onChange: (e) => setRemDate(e.target.value),
+													className: "w-full h-9 bg-[#0f1412] border border-[#2e453a] focus:border-[#bfdd31] rounded-lg px-2.5 text-xs font-mono tabular-nums text-white focus:outline-none"
+												})]
+											}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "block text-xs font-semibold text-[#98aba2]",
+													children: "Repetición"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													className: "h-9 px-2.5 flex items-center text-xs text-[#98aba2] bg-[#0f1412]/60 border border-[#2e453a]/60 rounded-lg truncate",
+													children: "Todos los días"
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "space-y-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+													htmlFor: "rem-tab-select",
+													className: "block text-xs font-semibold text-[#98aba2]",
+													children: "Abrir módulo"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+													id: "rem-tab-select",
+													value: remTargetTab,
+													onChange: (e) => setRemTargetTab(e.target.value),
+													className: "w-full h-9 bg-[#0f1412] border border-[#2e453a] focus:border-[#bfdd31] rounded-lg px-2.5 text-xs text-white focus:outline-none",
+													children: MODULE_OPTIONS.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+														value: opt.value,
+														children: opt.label
+													}, opt.value))
+												})]
+											})
+										]
+									}),
+									remError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										role: "alert",
+										className: "text-xs text-red-300",
+										children: remError
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "submit",
+										"data-testid": "add-reminder-btn",
+										className: "min-h-[40px] px-4 py-2 bg-[#2e453a] hover:bg-[#3a5749] text-white border border-[#bfdd31]/30 rounded-lg text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4 text-[#bfdd31]" }), "Agregar recordatorio"]
+									})
+								]
+							}),
+							settings.customReminders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "p-5 text-xs text-[#98aba2]",
+								children: "Aún no tienes recordatorios personalizados. Crea uno arriba para recibir avisos en el horario que prefieras."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "divide-y divide-[#2e453a]/50",
+								children: settings.customReminders.map((rem) => {
+									const weekdayName = rem.frequency === "Semanal" ? WEEKDAYS.find((d) => d.value === rem.dayOfWeek)?.label || "Lunes" : null;
+									const targetLabel = MODULE_OPTIONS.find((m) => m.value === rem.targetTab)?.label || rem.targetTab;
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										"data-testid": "custom-reminder-row",
+										className: "p-4 flex items-center justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0 space-y-0.5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "block text-sm font-bold text-[#e3ece8] truncate",
+													children: rem.title
+												}),
+												rem.message && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "block text-xs text-[#98aba2] truncate",
+													children: rem.message
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex flex-wrap items-center gap-x-1.5 text-[11px] text-[#98aba2] font-mono tabular-nums",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: rem.frequency }),
+														weekdayName && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															"aria-hidden": "true",
+															children: "·"
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: weekdayName })] }),
+														rem.frequency === "Una vez" && rem.date && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															"aria-hidden": "true",
+															children: "·"
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: rem.date })] }),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															"aria-hidden": "true",
+															children: "·"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "text-[#bfdd31]",
+															children: rem.time
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															"aria-hidden": "true",
+															children: "·"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+															className: "font-sans",
+															children: targetLabel
+														})
+													]
+												})
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToggleSwitch, {
+												checked: rem.enabled,
+												onChange: (enabled) => handleToggleReminder(rem.id, enabled),
+												label: `Activar o pausar recordatorio ${rem.title}`
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => handleDeleteReminder(rem.id),
+												"aria-label": `Eliminar recordatorio ${rem.title}`,
+												className: "p-2 text-[#98aba2] hover:text-red-300 rounded-lg transition-colors",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
+											})]
+										})]
+									}, rem.id);
+								})
+							})
+						]
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "lg:col-span-5 space-y-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "bg-[#17201c] border border-[#2e453a] rounded-xl overflow-hidden",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-5 py-4 border-b border-[#2e453a]/60 flex items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
+							className: "text-sm font-extrabold text-white",
+							children: [
+								"Alertas activas ahora (",
+								liveAlerts.length,
+								")"
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-[#98aba2] mt-0.5",
+							children: "Calculadas en vivo según tus reglas actuales."
+						})] }), liveAlerts.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							"data-testid": "notif-send-all-btn",
+							disabled: sendingAll || !settings.enabled,
+							onClick: () => void handleSendAllClick(),
+							className: "px-3 py-1.5 rounded-lg bg-[#bfdd31] hover:bg-[#cde847] disabled:opacity-50 text-[#0f1412] text-xs font-extrabold whitespace-nowrap cursor-pointer",
+							children: sendingAll ? "Enviando..." : "Enviar ahora"
+						})]
+					}), !settings.enabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-6 text-center space-y-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BellOff, { className: "w-6 h-6 text-[#98aba2] mx-auto" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-[#98aba2]",
+							children: "Las notificaciones están pausadas. Activa el interruptor principal arriba para recibir avisos."
+						})]
+					}) : liveAlerts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-6 text-center space-y-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-6 h-6 text-[#bfdd31] mx-auto" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm font-bold text-white",
+								children: "Todo bajo control"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-[#98aba2]",
+								children: "Ningún presupuesto, deuda o meta supera tus umbrales de alerta en este momento."
+							})
+						]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "divide-y divide-[#2e453a]/50",
+						children: liveAlerts.map((alert) => {
+							const SeverityIcon = alert.severity === "critical" ? TriangleAlert : alert.severity === "success" ? CircleCheck : alert.severity === "warning" ? Clock : Info;
+							const severityTextClass = alert.severity === "critical" ? "text-red-300" : alert.severity === "warning" ? "text-[#d9a324]" : alert.severity === "success" ? "text-[#bfdd31]" : "text-sky-300";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "p-4 space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-start gap-2.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SeverityIcon, { className: `w-4 h-4 shrink-0 mt-0.5 ${severityTextClass}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "block text-xs font-bold text-white",
+											children: alert.title
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-[#98aba2] mt-0.5 leading-relaxed",
+											children: alert.body
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-end gap-2 pl-6",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void onSendSingleAlert(alert),
+										className: "px-2.5 py-1 rounded-md bg-[#0f1412] hover:bg-[#2e453a]/50 border border-[#2e453a] text-[11px] font-semibold text-[#e3ece8] transition-colors cursor-pointer",
+										children: "Enviar aviso"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => onNavigate(alert.targetTab),
+										className: "px-2.5 py-1 rounded-md text-[11px] font-bold text-[#bfdd31] hover:underline inline-flex items-center gap-1 cursor-pointer",
+										children: ["Abrir módulo", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3 h-3" })]
+									})]
+								})]
+							}, alert.id);
+						})
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "bg-[#17201c] border border-[#2e453a] rounded-xl overflow-hidden",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-5 py-4 border-b border-[#2e453a]/60 flex items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
+							className: "text-sm font-extrabold text-white",
+							children: [
+								"Historial enviado (",
+								history.length,
+								")"
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-[#98aba2] mt-0.5",
+							children: unreadCount > 0 ? `${unreadCount} sin leer` : "Todas al día"
+						})] }), history.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [unreadCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onMarkAllRead,
+								className: "text-xs font-semibold text-[#bfdd31] hover:underline inline-flex items-center gap-1 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), "Leídas"]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onClearHistory,
+								className: "text-xs font-semibold text-[#98aba2] hover:text-red-300 cursor-pointer",
+								children: "Limpiar"
+							})]
+						})]
+					}), history.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-6 text-center text-xs text-[#98aba2]",
+						children: [
+							"Todavía no se ha enviado ninguna notificación. Pulsa",
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+								className: "text-[#e3ece8]",
+								children: "Probar notificación"
+							}),
+							" para verificar cómo llega en tu dispositivo."
+						]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "divide-y divide-[#2e453a]/50 max-h-[380px] overflow-y-auto",
+						children: history.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-testid": "notif-history-item",
+							className: "p-4 flex items-start justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0 space-y-1",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "block text-xs font-bold text-white",
+										children: item.title
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-[#98aba2] leading-relaxed",
+										children: item.body
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap items-center gap-x-1.5 text-[11px] text-[#98aba2]",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "font-mono tabular-nums",
+												children: formatHistoryTimestamp(item.timestamp)
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												"aria-hidden": "true",
+												children: "·"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: item.deliveredVia === "os" ? "text-[#bfdd31] font-semibold" : "text-[#e3ece8]",
+												children: item.deliveredVia === "os" ? "Notificación del sistema" : "Aviso en app"
+											})
+										]
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => onNavigate(item.targetTab),
+								"aria-label": `Ir al módulo de ${item.title}`,
+								className: "p-1.5 text-[#98aba2] hover:text-[#bfdd31] rounded-lg shrink-0 cursor-pointer",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-4 h-4" })
+							})]
+						}, item.id))
+					})]
+				})]
+			})]
+		})]
+	});
+};
 // src/components/RecordModal.tsx
 var MODULE_LABELS = {
 	presupuestos: "Presupuesto",
@@ -98736,6 +102240,185 @@ var ToastContainer = ({ toasts, onDismiss }) => {
 		})
 	});
 };
+// src/services/notificationService.ts
+var SETTINGS_PREFIX = "zai_notifications_settings_v1_";
+var HISTORY_PREFIX = "zai_notifications_history_v1_";
+var SENT_DEDUPE_PREFIX = "zai_notifications_sent_v1_";
+var MAX_HISTORY_ITEMS = 60;
+function detectDeviceCapabilities() {
+	if (typeof window === "undefined" || typeof navigator === "undefined") return {
+		supported: false,
+		permission: "unsupported",
+		platform: "desktop",
+		isStandalone: false,
+		isEmbeddedIframe: false,
+		requiresIosHomeScreen: false,
+		serviceWorkerReady: false
+	};
+	const ua = navigator.userAgent.toLowerCase();
+	const isIOS = /iphone|ipad|ipod/.test(ua);
+	const isAndroid = /android/.test(ua);
+	const platform = isIOS ? "ios" : isAndroid ? "android" : "desktop";
+	const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+	let isEmbeddedIframe = false;
+	try {
+		isEmbeddedIframe = window.self !== window.top;
+	} catch {
+		isEmbeddedIframe = true;
+	}
+	const hasNotificationApi = "Notification" in window;
+	const requiresIosHomeScreen = isIOS && !isStandalone;
+	const supported = hasNotificationApi && !requiresIosHomeScreen;
+	let permission = "unsupported";
+	if (hasNotificationApi) try {
+		permission = Notification.permission;
+	} catch {
+		permission = "default";
+	}
+	return {
+		supported,
+		permission,
+		platform,
+		isStandalone,
+		isEmbeddedIframe,
+		requiresIosHomeScreen,
+		serviceWorkerReady: "serviceWorker" in navigator
+	};
+}
+async function requestOsNotificationPermission() {
+	if (typeof window === "undefined" || !("Notification" in window)) return "unsupported";
+	try {
+		if (Notification.permission === "granted") return "granted";
+		return await Notification.requestPermission();
+	} catch {
+		return Notification.permission || "denied";
+	}
+}
+function loadNotificationSettings(profileId) {
+	try {
+		const raw = localStorage.getItem(`${SETTINGS_PREFIX}${profileId}`);
+		if (!raw) return createDefaultNotificationSettings();
+		return sanitizeNotificationSettings(JSON.parse(raw));
+	} catch {
+		return createDefaultNotificationSettings();
+	}
+}
+function saveNotificationSettings(profileId, settings) {
+	const sanitized = sanitizeNotificationSettings(settings);
+	try {
+		localStorage.setItem(`${SETTINGS_PREFIX}${profileId}`, JSON.stringify(sanitized));
+	} catch {}
+	return sanitized;
+}
+function loadNotificationHistory(profileId) {
+	try {
+		const raw = localStorage.getItem(`${HISTORY_PREFIX}${profileId}`);
+		if (!raw) return [];
+		const parsed = JSON.parse(raw);
+		return Array.isArray(parsed) ? parsed.slice(0, MAX_HISTORY_ITEMS) : [];
+	} catch {
+		return [];
+	}
+}
+function saveNotificationHistory(profileId, items) {
+	const trimmed = items.slice(0, MAX_HISTORY_ITEMS);
+	try {
+		localStorage.setItem(`${HISTORY_PREFIX}${profileId}`, JSON.stringify(trimmed));
+	} catch {}
+	return trimmed;
+}
+function loadSentDedupeKeys(profileId) {
+	try {
+		const raw = localStorage.getItem(`${SENT_DEDUPE_PREFIX}${profileId}`);
+		if (!raw) return {};
+		const parsed = JSON.parse(raw);
+		if (!parsed || typeof parsed !== "object") return {};
+		const cutoff = Date.now() - 1728e5;
+		const pruned = {};
+		for (const [key, ts] of Object.entries(parsed)) if (typeof ts === "number" && ts >= cutoff) pruned[key] = ts;
+		return pruned;
+	} catch {
+		return {};
+	}
+}
+function markDedupeKeySent(profileId, dedupeKey) {
+	const current = loadSentDedupeKeys(profileId);
+	current[dedupeKey] = Date.now();
+	try {
+		localStorage.setItem(`${SENT_DEDUPE_PREFIX}${profileId}`, JSON.stringify(current));
+	} catch {}
+}
+function clearSentDedupeKeys(profileId) {
+	try {
+		localStorage.removeItem(`${SENT_DEDUPE_PREFIX}${profileId}`);
+	} catch {}
+}
+async function dispatchSystemNotification(alert, settings, onNavigate) {
+	let deliveredVia = "in-app";
+	if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
+		const baseOptions = {
+			body: alert.body,
+			icon: "./pwa-192x192.png",
+			badge: "./pwa-192x192.png",
+			tag: alert.tag,
+			silent: !settings.soundEnabled,
+			data: { targetTab: alert.targetTab },
+			renotify: true
+		};
+		if (settings.vibrate) baseOptions.vibrate = [
+			180,
+			80,
+			180
+		];
+		let shownViaSw = false;
+		try {
+			if ("serviceWorker" in navigator && navigator.serviceWorker) {
+				const reg = await navigator.serviceWorker.getRegistration();
+				if (reg && typeof reg.showNotification === "function") {
+					await reg.showNotification(alert.title, baseOptions);
+					shownViaSw = true;
+					deliveredVia = "os";
+				}
+			}
+		} catch {
+			shownViaSw = false;
+		}
+		if (!shownViaSw) try {
+			const notification = new Notification(alert.title, {
+				body: alert.body,
+				icon: "./pwa-192x192.png",
+				tag: alert.tag,
+				silent: !settings.soundEnabled,
+				data: { targetTab: alert.targetTab }
+			});
+			notification.onclick = () => {
+				try {
+					window.focus();
+					onNavigate?.(alert.targetTab);
+					notification.close();
+				} catch {}
+			};
+			deliveredVia = "os";
+		} catch {
+			deliveredVia = "in-app";
+		}
+	}
+	const historyItem = {
+		id: `${alert.id}-${Date.now()}`,
+		title: alert.title,
+		body: alert.body,
+		category: alert.category,
+		severity: alert.severity,
+		targetTab: alert.targetTab,
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		deliveredVia,
+		read: false
+	};
+	return {
+		deliveredVia,
+		historyItem
+	};
+}
 // src/App.tsx
 var BANANA_DELETE_QUOTES = [
 	"Vaya, eliminando pruebas de tus malas decisiones...",
@@ -98754,7 +102437,8 @@ var VALID_TABS = [
 	"trading",
 	"objetivos",
 	"economia",
-	"autorellenado"
+	"autorellenado",
+	"notificaciones"
 ];
 var TAB_META = {
 	dashboard: {
@@ -98796,6 +102480,10 @@ var TAB_META = {
 	autorellenado: {
 		title: "Motor de Autorellenado",
 		desc: "Plantillas personalizables para simular escenarios financieros."
+	},
+	notificaciones: {
+		title: "Centro de Notificaciones",
+		desc: "Alertas configurables para PC y celular, horario silencioso y recordatorios."
 	}
 };
 function resolveInitialTab() {
@@ -98852,6 +102540,9 @@ function App() {
 	(0, import_react.useEffect)(() => {
 		if (storageMode === "cloud") setHasLocalLegacyData(countLocalBrowserRecords() > 0);
 	}, [storageMode]);
+	const [notificationSettings, setNotificationSettings] = (0, import_react.useState)(() => createDefaultNotificationSettings());
+	const [notificationHistory, setNotificationHistory] = (0, import_react.useState)([]);
+	const [deviceNotifCaps, setDeviceNotifCaps] = (0, import_react.useState)(() => detectDeviceCapabilities());
 	const userUid = user?.uid ?? "";
 	const activeProfileId = activeProfile?.id ?? "";
 	(0, import_react.useEffect)(() => {
@@ -98923,6 +102614,105 @@ function App() {
 			behavior: "smooth"
 		});
 	}, []);
+	(0, import_react.useEffect)(() => {
+		if (!activeProfileId) return;
+		setNotificationSettings(loadNotificationSettings(activeProfileId));
+		setNotificationHistory(loadNotificationHistory(activeProfileId));
+		setDeviceNotifCaps(detectDeviceCapabilities());
+	}, [activeProfileId]);
+	(0, import_react.useEffect)(() => {
+		const refreshCaps = () => setDeviceNotifCaps(detectDeviceCapabilities());
+		const handleSwMessage = (event) => {
+			const payload = event.data;
+			if (payload?.type === "ZAI_NAVIGATE_TAB" && VALID_TABS.includes(payload.tab)) handleSelectTab(payload.tab);
+		};
+		window.addEventListener("focus", refreshCaps);
+		document.addEventListener("visibilitychange", refreshCaps);
+		if ("serviceWorker" in navigator && navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", handleSwMessage);
+		return () => {
+			window.removeEventListener("focus", refreshCaps);
+			document.removeEventListener("visibilitychange", refreshCaps);
+			if ("serviceWorker" in navigator && navigator.serviceWorker) navigator.serviceWorker.removeEventListener("message", handleSwMessage);
+		};
+	}, [handleSelectTab]);
+	const handleUpdateNotificationSettings = (0, import_react.useCallback)((next) => {
+		const saved = activeProfileId ? saveNotificationSettings(activeProfileId, next) : next;
+		setNotificationSettings(saved);
+		trackEvent("elemento_modificado", { modulo: "notificaciones" });
+	}, [activeProfileId]);
+	const appendHistoryItems = (0, import_react.useCallback)((items) => {
+		if (items.length === 0 || !activeProfileId) return;
+		setNotificationHistory((prev) => saveNotificationHistory(activeProfileId, [...items, ...prev]));
+	}, [activeProfileId]);
+	const activeAlertCount = (0, import_react.useMemo)(() => {
+		if (!activeProfile || !notificationSettings.enabled) return 0;
+		return evaluateFinancialAlerts(data, notificationSettings, activeProfile.currencySymbol || "$").length;
+	}, [
+		activeProfile,
+		data,
+		notificationSettings
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!activeProfile || !activeProfileId || loadingProfileData) return;
+		if (!notificationSettings.enabled) return;
+		const runEvaluation = async () => {
+			const now = /* @__PURE__ */ new Date();
+			if (isWithinQuietHours(notificationSettings, now)) return;
+			const sentKeys = loadSentDedupeKeys(activeProfileId);
+			const sym = activeProfile.currencySymbol || "$";
+			const financialAlerts = evaluateFinancialAlerts(data, notificationSettings, sym, now);
+			const customDue = evaluateDueCustomReminders(notificationSettings.customReminders, now);
+			const digest = evaluateDailyDigest(data, notificationSettings, sym, activeProfile.name, now);
+			const toSend = [
+				...customDue,
+				...digest ? [digest] : [],
+				...notificationSettings.notifyOnChanges ? financialAlerts : []
+			].filter((c) => !sentKeys[c.dedupeKey]).slice(0, 3);
+			if (toSend.length === 0) return;
+			const recorded = [];
+			let updatedReminders = notificationSettings.customReminders;
+			let reminderTouched = false;
+			for (const alert of toSend) {
+				markDedupeKeySent(activeProfileId, alert.dedupeKey);
+				const res = await dispatchSystemNotification(alert, notificationSettings, handleSelectTab);
+				recorded.push(res.historyItem);
+				if (alert.category === "recordatorio") {
+					const remId = alert.id.replace(/^rem-/, "");
+					updatedReminders = updatedReminders.map((r) => r.id === remId ? {
+						...r,
+						lastTriggeredKey: alert.dedupeKey
+					} : r);
+					reminderTouched = true;
+				}
+			}
+			if (recorded.length > 0) appendHistoryItems(recorded);
+			if (reminderTouched) {
+				const nextSettings = saveNotificationSettings(activeProfileId, {
+					...notificationSettings,
+					customReminders: updatedReminders
+				});
+				setNotificationSettings(nextSettings);
+			}
+		};
+		const initialTimer = window.setTimeout(() => {
+			runEvaluation();
+		}, 2500);
+		const intervalId = window.setInterval(() => {
+			runEvaluation();
+		}, 6e4);
+		return () => {
+			window.clearTimeout(initialTimer);
+			window.clearInterval(intervalId);
+		};
+	}, [
+		activeProfile,
+		activeProfileId,
+		loadingProfileData,
+		data,
+		notificationSettings,
+		appendHistoryItems,
+		handleSelectTab
+	]);
 	(0, import_react.useEffect)(() => {
 		const onHashChange = () => {
 			const hash = window.location.hash.replace("#", "");
@@ -99020,10 +102810,18 @@ function App() {
 		if (!isCloud) {
 			const next = saveLocalRecord(profileId, moduleKey, record, isEdit);
 			setData(next);
+			trackEvent(isEdit ? "elemento_modificado" : "elemento_creado", {
+				modulo: moduleKey,
+				modo: "local"
+			});
 			notify(isEdit ? "Registro actualizado en el navegador" : "Registro guardado en el navegador", "success");
 			return;
 		}
 		saveRecordInDb(uid, profileId, moduleKey, record, isEdit).then(() => {
+			trackEvent(isEdit ? "elemento_modificado" : "elemento_creado", {
+				modulo: moduleKey,
+				modo: "cloud"
+			});
 			notify(isEdit ? "Registro actualizado en la nube" : "Registro guardado en el perfil", "success");
 		}).catch(() => {
 			notify("No se pudo guardar el registro en la nube.", "error");
@@ -99077,20 +102875,44 @@ function App() {
 		const { estado } = evaluateBudgetStatus(target.montoAsignado, nextSpent);
 		if (!isCloud) {
 			setData(updateLocalBudgetSpent(profileId, id, nextSpent, estado));
+			trackEvent("elemento_modificado", {
+				modulo: "presupuestos",
+				accion: "registrar_gasto",
+				modo: "local"
+			});
 			notify("Gasto aplicado al presupuesto", "success");
 			return;
 		}
-		updateBudgetSpentInDb(uid, profileId, id, nextSpent, estado).then(() => notify("Gasto aplicado al presupuesto", "success")).catch(() => notify("No se pudo actualizar el presupuesto.", "error"));
+		updateBudgetSpentInDb(uid, profileId, id, nextSpent, estado).then(() => {
+			trackEvent("elemento_modificado", {
+				modulo: "presupuestos",
+				accion: "registrar_gasto",
+				modo: "cloud"
+			});
+			notify("Gasto aplicado al presupuesto", "success");
+		}).catch(() => notify("No se pudo actualizar el presupuesto.", "error"));
 	};
 	const handleTogglePasivoPaid = (id, checked) => {
 		const target = data.pasivos.find((item) => item.id === id);
 		if (!target) return;
 		if (!isCloud) {
 			setData(toggleLocalPasivoPaid(profileId, id, checked, todayISO()));
+			trackEvent("elemento_modificado", {
+				modulo: "pasivos",
+				accion: checked ? "marcar_pagado" : "marcar_activo",
+				modo: "local"
+			});
 			notify(`Pasivo marcado como ${checked ? "Pagado" : "Activo"}`, "success");
 			return;
 		}
-		togglePasivoPaidInDb(uid, profileId, target, checked, todayISO()).then(() => notify(`Pasivo marcado como ${checked ? "Pagado" : "Activo"}`, "success")).catch(() => notify("No se pudo actualizar el pasivo.", "error"));
+		togglePasivoPaidInDb(uid, profileId, target, checked, todayISO()).then(() => {
+			trackEvent("elemento_modificado", {
+				modulo: "pasivos",
+				accion: checked ? "marcar_pagado" : "marcar_activo",
+				modo: "cloud"
+			});
+			notify(`Pasivo marcado como ${checked ? "Pagado" : "Activo"}`, "success");
+		}).catch(() => notify("No se pudo actualizar el pasivo.", "error"));
 	};
 	const handleAutofillModule = (moduleKey) => {
 		const generated = generateModuleRecords(moduleKey, activeTemplate, todayISO(), todayISO());
@@ -99100,10 +102922,24 @@ function App() {
 		}));
 		if (!isCloud) {
 			setData(batchAddLocalRecords(profileId, entries));
+			trackEvent("elemento_creado", {
+				modulo: moduleKey,
+				accion: "autorellenar",
+				cantidad: entries.length,
+				modo: "local"
+			});
 			notify(`${generated.length} registros generados en ${moduleKey}`, "success");
 			return;
 		}
-		batchCreateRecordsInDb(uid, profileId, entries).then(() => notify(`${generated.length} registros generados en ${moduleKey}`, "success")).catch(() => notify("No se pudieron generar los registros.", "error"));
+		batchCreateRecordsInDb(uid, profileId, entries).then(() => {
+			trackEvent("elemento_creado", {
+				modulo: moduleKey,
+				accion: "autorellenar",
+				cantidad: entries.length,
+				modo: "cloud"
+			});
+			notify(`${generated.length} registros generados en ${moduleKey}`, "success");
+		}).catch(() => notify("No se pudieron generar los registros.", "error"));
 	};
 	const handleExecuteTemplateFill = (template, modules, startDate, endDate) => {
 		if (modules.length === 0) {
@@ -99191,21 +103027,45 @@ function App() {
 			for (const upd of plan.budgetUpdates) nextData = updateLocalBudgetSpent(profileId, upd.budgetId, upd.nextSpent, upd.nextStatus);
 			if (plan.newBudgets.length > 0) nextData = batchAddLocalRecords(profileId, plan.newBudgets);
 			setData(nextData);
+			trackEvent("elemento_creado", {
+				modulo: "presupuestos",
+				accion: "factura_ia",
+				cantidad: plan.budgetUpdates.length + plan.newBudgets.length,
+				modo: "local"
+			});
 			notify(`Factura de "${comercio}" aplicada a tus presupuestos`, "success");
 			return;
 		}
 		for (const upd of plan.budgetUpdates) await updateBudgetSpentInDb(uid, profileId, upd.budgetId, upd.nextSpent, upd.nextStatus);
 		if (plan.newBudgets.length > 0) await batchCreateRecordsInDb(uid, profileId, plan.newBudgets);
+		trackEvent("elemento_creado", {
+			modulo: "presupuestos",
+			accion: "factura_ia",
+			cantidad: plan.budgetUpdates.length + plan.newBudgets.length,
+			modo: "cloud"
+		});
 		notify(`Factura de "${comercio}" sincronizada en tus presupuestos`, "success");
 	};
 	const handleApplyInvestmentRecords = async (entries, projectName) => {
 		if (entries.length === 0) return;
 		if (!isCloud) {
 			setData(batchAddLocalRecords(profileId, entries));
+			trackEvent("elemento_creado", {
+				modulo: "inversion",
+				accion: "proyecto_ia",
+				cantidad: entries.length,
+				modo: "local"
+			});
 			notify(`Proyecto "${projectName}" cargado (${entries.length} registros)`, "success");
 			return;
 		}
 		await batchCreateRecordsInDb(uid, profileId, entries);
+		trackEvent("elemento_creado", {
+			modulo: "inversion",
+			accion: "proyecto_ia",
+			cantidad: entries.length,
+			modo: "cloud"
+		});
 		notify(`Proyecto "${projectName}" sincronizado (${entries.length} registros)`, "success");
 	};
 	const handleImportExcelFile = async (file) => {
@@ -99308,6 +103168,7 @@ function App() {
 				},
 				onOpenExcel: () => setExcelModalOpen(true),
 				onRequestReset: requestResetAll,
+				notificationAlertCount: activeAlertCount,
 				drawerOpen,
 				onCloseDrawer: () => setDrawerOpen(false)
 			}),
@@ -99363,6 +103224,17 @@ function App() {
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap",
 							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									"data-testid": "header-notifications-btn",
+									onClick: () => handleSelectTab("notificaciones"),
+									"aria-label": activeAlertCount > 0 ? `Abrir centro de notificaciones (${activeAlertCount} alertas activas)` : "Abrir centro de notificaciones",
+									className: `min-h-[38px] px-3 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer border ${activeTab === "notificaciones" ? "bg-[#2e453a] border-[#bfdd31]/50 text-[#bfdd31]" : "bg-[#17201c] hover:bg-[#2e453a]/60 border-[#2e453a] text-[#e3ece8]"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-4 h-4 text-[#bfdd31] shrink-0" }), activeAlertCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-mono tabular-nums font-bold text-[#bfdd31]",
+										children: activeAlertCount
+									})]
+								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => setProfileManagerOpen(true),
@@ -99421,6 +103293,81 @@ function App() {
 								onApplyInvestmentRecords: handleApplyInvestmentRecords,
 								onNavigate: handleSelectTab
 							}),
+							activeTab === "notificaciones" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotificationsView, {
+								activeProfile,
+								data,
+								settings: notificationSettings,
+								capabilities: deviceNotifCaps,
+								history: notificationHistory,
+								onUpdateSettings: handleUpdateNotificationSettings,
+								onRequestPermission: async () => {
+									const perm = await requestOsNotificationPermission();
+									setDeviceNotifCaps(detectDeviceCapabilities());
+									if (perm === "granted") {
+										notify("Notificaciones activadas en este dispositivo", "success");
+										const res = await dispatchSystemNotification({
+											id: "os-activated",
+											dedupeKey: `os-activated:${Date.now()}`,
+											category: "sistema",
+											severity: "success",
+											title: "Zai Analytics · Alertas activadas",
+											body: `Recibirás notificaciones configuradas para "${activeProfile.name}" en este dispositivo.`,
+											targetTab: "notificaciones",
+											tag: "zai-welcome"
+										}, notificationSettings, handleSelectTab);
+										appendHistoryItems([res.historyItem]);
+									} else if (perm === "denied") notify("Permiso denegado en el navegador. Actívalo desde el candado de la barra de direcciones.", "error");
+									else notify("Permiso de notificaciones pendiente.", "info");
+								},
+								onSendTestNotification: async () => {
+									const res = await dispatchSystemNotification({
+										id: "test-notif",
+										dedupeKey: `test:${Date.now()}`,
+										category: "sistema",
+										severity: "info",
+										title: "Zai Analytics · Notificación de prueba",
+										body: `Tus alertas de "${activeProfile.name}" están listas para avisarte en PC y celular.`,
+										targetTab: "notificaciones",
+										tag: "zai-test-notification"
+									}, notificationSettings, handleSelectTab);
+									appendHistoryItems([res.historyItem]);
+									notify(res.deliveredVia === "os" ? "Notificación enviada al sistema del dispositivo" : "Notificación de prueba registrada (activa el permiso para verla fuera de la app)", "success");
+								},
+								onSendSingleAlert: async (alert) => {
+									const res = await dispatchSystemNotification(alert, notificationSettings, handleSelectTab);
+									appendHistoryItems([res.historyItem]);
+									notify(res.deliveredVia === "os" ? `Notificación "${alert.title}" enviada al dispositivo` : `Alerta "${alert.title}" registrada en el historial`, "info");
+								},
+								onEvaluateAndSendAll: async () => {
+									clearSentDedupeKeys(activeProfileId);
+									const alerts = evaluateFinancialAlerts(data, notificationSettings, activeProfile.currencySymbol || "$");
+									if (alerts.length === 0) {
+										notify("No hay alertas activas según tu configuración actual.", "info");
+										return;
+									}
+									const items = [];
+									for (const alert of alerts.slice(0, 5)) {
+										markDedupeKeySent(activeProfileId, alert.dedupeKey);
+										const res = await dispatchSystemNotification(alert, notificationSettings, handleSelectTab);
+										items.push(res.historyItem);
+									}
+									appendHistoryItems(items);
+									notify(`${items.length} notificación(es) enviada(s) correctamente`, "success");
+								},
+								onMarkAllRead: () => {
+									const updated = notificationHistory.map((h) => ({
+										...h,
+										read: true
+									}));
+									setNotificationHistory(saveNotificationHistory(activeProfileId, updated));
+								},
+								onClearHistory: () => {
+									setNotificationHistory(saveNotificationHistory(activeProfileId, []));
+									clearSentDedupeKeys(activeProfileId);
+									notify("Historial de notificaciones limpiado", "info");
+								},
+								onNavigate: handleSelectTab
+							}),
 							activeTab === "presupuestos" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PresupuestosView, {
 								items: data.presupuestos,
 								onAdd: () => openNewRecord("presupuestos"),
@@ -99477,10 +103424,20 @@ function App() {
 								onSaveTemplate: (updated) => {
 									if (!isCloud) {
 										setTemplates(saveLocalTemplate(profileId, updated));
+										trackEvent("elemento_modificado", {
+											modulo: "plantillas",
+											modo: "local"
+										});
 										notify("Plantilla guardada en el navegador", "success");
 										return;
 									}
-									saveTemplateInDb(uid, profileId, updated, true).then(() => notify("Plantilla guardada en el perfil", "success")).catch(() => notify("No se pudo guardar la plantilla.", "error"));
+									saveTemplateInDb(uid, profileId, updated, true).then(() => {
+										trackEvent("elemento_modificado", {
+											modulo: "plantillas",
+											modo: "cloud"
+										});
+										notify("Plantilla guardada en el perfil", "success");
+									}).catch(() => notify("No se pudo guardar la plantilla.", "error"));
 								},
 								onCreateTemplate: () => {
 									const fresh = {
@@ -99497,10 +103454,20 @@ function App() {
 									setActiveTemplateId(fresh.id);
 									if (!isCloud) {
 										setTemplates(saveLocalTemplate(profileId, fresh));
+										trackEvent("elemento_creado", {
+											modulo: "plantillas",
+											modo: "local"
+										});
 										notify("Nueva plantilla creada", "info");
 										return;
 									}
-									saveTemplateInDb(uid, profileId, fresh, false).then(() => notify("Nueva plantilla creada", "info")).catch(() => notify("No se pudo crear la plantilla.", "error"));
+									saveTemplateInDb(uid, profileId, fresh, false).then(() => {
+										trackEvent("elemento_creado", {
+											modulo: "plantillas",
+											modo: "cloud"
+										});
+										notify("Nueva plantilla creada", "info");
+									}).catch(() => notify("No se pudo crear la plantilla.", "error"));
 								},
 								onDeleteTemplate: (id) => {
 									if (templates.length <= 1) {

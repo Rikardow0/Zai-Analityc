@@ -11,6 +11,7 @@ import {
   RotateCcw,
   LogOut,
   Cloud,
+  Bell,
 } from 'lucide-react';
 import type {
   ActivoItem,
@@ -41,6 +42,7 @@ import {
   parseExcelFileToRows,
 } from './utils/excel';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
+import { trackEvent } from './firebase';
 import { useFirebase } from './contexts/FirebaseContext';
 import {
   batchCreateRecordsInDb,
@@ -88,11 +90,37 @@ import {
 } from './components/FinanceTableViews';
 import { EconomiaView } from './components/EconomiaView';
 import { AutorellenadoView } from './components/AutorellenadoView';
+import { NotificationsView } from './components/NotificationsView';
 import { RecordModal } from './components/RecordModal';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
 import { ExcelModal } from './components/ExcelModal';
 import { BananaMascot } from './components/BananaMascot';
 import { ToastContainer } from './components/ToastContainer';
+import type {
+  EvaluatedAlert,
+  NotificationHistoryItem,
+  NotificationSettings,
+} from './types/notifications';
+import {
+  createDefaultNotificationSettings,
+  evaluateDailyDigest,
+  evaluateDueCustomReminders,
+  evaluateFinancialAlerts,
+  isWithinQuietHours,
+} from './utils/notifications';
+import {
+  clearSentDedupeKeys,
+  detectDeviceCapabilities,
+  dispatchSystemNotification,
+  loadNotificationHistory,
+  loadNotificationSettings,
+  loadSentDedupeKeys,
+  markDedupeKeySent,
+  requestOsNotificationPermission,
+  saveNotificationHistory,
+  saveNotificationSettings,
+  type DeviceNotificationCapabilities,
+} from './services/notificationService';
 
 const BANANA_DELETE_QUOTES = [
   'Vaya, eliminando pruebas de tus malas decisiones...',
@@ -113,6 +141,7 @@ const VALID_TABS: TabId[] = [
   'objetivos',
   'economia',
   'autorellenado',
+  'notificaciones',
 ];
 
 const TAB_META: Record<TabId, { title: string; desc: string }> = {
@@ -155,6 +184,10 @@ const TAB_META: Record<TabId, { title: string; desc: string }> = {
   autorellenado: {
     title: 'Motor de Autorellenado',
     desc: 'Plantillas personalizables para simular escenarios financieros.',
+  },
+  notificaciones: {
+    title: 'Centro de Notificaciones',
+    desc: 'Alertas configurables para PC y celular, horario silencioso y recordatorios.',
   },
 };
 
@@ -246,6 +279,14 @@ export default function App() {
       setHasLocalLegacyData(countLocalBrowserRecords() > 0);
     }
   }, [storageMode]);
+
+  const [notificationSettings, setNotificationSettings] = useState<NotificationSettings>(
+    () => createDefaultNotificationSettings()
+  );
+  const [notificationHistory, setNotificationHistory] = useState<NotificationHistoryItem[]>([]);
+  const [deviceNotifCaps, setDeviceNotifCaps] = useState<DeviceNotificationCapabilities>(() =>
+    detectDeviceCapabilities()
+  );
 
   const userUid = user?.uid ?? '';
   const activeProfileId = activeProfile?.id ?? '';
@@ -339,6 +380,140 @@ export default function App() {
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  // Load notification settings & history per active profile
+  useEffect(() => {
+    if (!activeProfileId) return;
+    setNotificationSettings(loadNotificationSettings(activeProfileId));
+    setNotificationHistory(loadNotificationHistory(activeProfileId));
+    setDeviceNotifCaps(detectDeviceCapabilities());
+  }, [activeProfileId]);
+
+  // Listen for Service Worker notification clicks & visibility permission changes
+  useEffect(() => {
+    const refreshCaps = () => setDeviceNotifCaps(detectDeviceCapabilities());
+    const handleSwMessage = (event: MessageEvent) => {
+      const payload = event.data as { type?: string; tab?: string } | null;
+      if (payload?.type === 'ZAI_NAVIGATE_TAB' && VALID_TABS.includes(payload.tab as TabId)) {
+        handleSelectTab(payload.tab as TabId);
+      }
+    };
+    window.addEventListener('focus', refreshCaps);
+    document.addEventListener('visibilitychange', refreshCaps);
+    if ('serviceWorker' in navigator && navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('message', handleSwMessage);
+    }
+    return () => {
+      window.removeEventListener('focus', refreshCaps);
+      document.removeEventListener('visibilitychange', refreshCaps);
+      if ('serviceWorker' in navigator && navigator.serviceWorker) {
+        navigator.serviceWorker.removeEventListener('message', handleSwMessage);
+      }
+    };
+  }, [handleSelectTab]);
+
+  const handleUpdateNotificationSettings = useCallback(
+    (next: NotificationSettings) => {
+      const saved = activeProfileId ? saveNotificationSettings(activeProfileId, next) : next;
+      setNotificationSettings(saved);
+      trackEvent('elemento_modificado', { modulo: 'notificaciones' });
+    },
+    [activeProfileId]
+  );
+
+  const appendHistoryItems = useCallback(
+    (items: NotificationHistoryItem[]) => {
+      if (items.length === 0 || !activeProfileId) return;
+      setNotificationHistory((prev) =>
+        saveNotificationHistory(activeProfileId, [...items, ...prev])
+      );
+    },
+    [activeProfileId]
+  );
+
+  const activeAlertCount = useMemo(() => {
+    if (!activeProfile || !notificationSettings.enabled) return 0;
+    return evaluateFinancialAlerts(
+      data,
+      notificationSettings,
+      activeProfile.currencySymbol || '$'
+    ).length;
+  }, [activeProfile, data, notificationSettings]);
+
+  // Periodic + data-driven scheduler for PC & mobile notifications
+  useEffect(() => {
+    if (!activeProfile || !activeProfileId || loadingProfileData) return;
+    if (!notificationSettings.enabled) return;
+
+    const runEvaluation = async () => {
+      const now = new Date();
+      if (isWithinQuietHours(notificationSettings, now)) return;
+
+      const sentKeys = loadSentDedupeKeys(activeProfileId);
+      const sym = activeProfile.currencySymbol || '$';
+
+      const financialAlerts = evaluateFinancialAlerts(data, notificationSettings, sym, now);
+      const customDue = evaluateDueCustomReminders(notificationSettings.customReminders, now);
+      const digest = evaluateDailyDigest(data, notificationSettings, sym, activeProfile.name, now);
+
+      const candidates: EvaluatedAlert[] = [
+        ...customDue,
+        ...(digest ? [digest] : []),
+        ...(notificationSettings.notifyOnChanges ? financialAlerts : []),
+      ];
+
+      const toSend = candidates.filter((c) => !sentKeys[c.dedupeKey]).slice(0, 3);
+      if (toSend.length === 0) return;
+
+      const recorded: NotificationHistoryItem[] = [];
+      let updatedReminders = notificationSettings.customReminders;
+      let reminderTouched = false;
+
+      for (const alert of toSend) {
+        markDedupeKeySent(activeProfileId, alert.dedupeKey);
+        const res = await dispatchSystemNotification(alert, notificationSettings, handleSelectTab);
+        recorded.push(res.historyItem);
+        if (alert.category === 'recordatorio') {
+          const remId = alert.id.replace(/^rem-/, '');
+          updatedReminders = updatedReminders.map((r) =>
+            r.id === remId ? { ...r, lastTriggeredKey: alert.dedupeKey } : r
+          );
+          reminderTouched = true;
+        }
+      }
+
+      if (recorded.length > 0) {
+        appendHistoryItems(recorded);
+      }
+      if (reminderTouched) {
+        const nextSettings = saveNotificationSettings(activeProfileId, {
+          ...notificationSettings,
+          customReminders: updatedReminders,
+        });
+        setNotificationSettings(nextSettings);
+      }
+    };
+
+    const initialTimer = window.setTimeout(() => {
+      void runEvaluation();
+    }, 2500);
+    const intervalId = window.setInterval(() => {
+      void runEvaluation();
+    }, 60_000);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(intervalId);
+    };
+  }, [
+    activeProfile,
+    activeProfileId,
+    loadingProfileData,
+    data,
+    notificationSettings,
+    appendHistoryItems,
+    handleSelectTab,
+  ]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -480,6 +655,10 @@ export default function App() {
     if (!isCloud) {
       const next = saveLocalRecord(profileId, moduleKey, record, isEdit);
       setData(next);
+      trackEvent(isEdit ? 'elemento_modificado' : 'elemento_creado', {
+        modulo: moduleKey,
+        modo: 'local',
+      });
       notify(
         isEdit ? 'Registro actualizado en el navegador' : 'Registro guardado en el navegador',
         'success'
@@ -489,6 +668,10 @@ export default function App() {
 
     void saveRecordInDb(uid, profileId, moduleKey, record, isEdit)
       .then(() => {
+        trackEvent(isEdit ? 'elemento_modificado' : 'elemento_creado', {
+          modulo: moduleKey,
+          modo: 'cloud',
+        });
         notify(
           isEdit ? 'Registro actualizado en la nube' : 'Registro guardado en el perfil',
           'success'
@@ -560,12 +743,24 @@ export default function App() {
 
     if (!isCloud) {
       setData(updateLocalBudgetSpent(profileId, id, nextSpent, estado));
+      trackEvent('elemento_modificado', {
+        modulo: 'presupuestos',
+        accion: 'registrar_gasto',
+        modo: 'local',
+      });
       notify('Gasto aplicado al presupuesto', 'success');
       return;
     }
 
     void updateBudgetSpentInDb(uid, profileId, id, nextSpent, estado)
-      .then(() => notify('Gasto aplicado al presupuesto', 'success'))
+      .then(() => {
+        trackEvent('elemento_modificado', {
+          modulo: 'presupuestos',
+          accion: 'registrar_gasto',
+          modo: 'cloud',
+        });
+        notify('Gasto aplicado al presupuesto', 'success');
+      })
       .catch(() => notify('No se pudo actualizar el presupuesto.', 'error'));
   };
 
@@ -575,12 +770,24 @@ export default function App() {
 
     if (!isCloud) {
       setData(toggleLocalPasivoPaid(profileId, id, checked, todayISO()));
+      trackEvent('elemento_modificado', {
+        modulo: 'pasivos',
+        accion: checked ? 'marcar_pagado' : 'marcar_activo',
+        modo: 'local',
+      });
       notify(`Pasivo marcado como ${checked ? 'Pagado' : 'Activo'}`, 'success');
       return;
     }
 
     void togglePasivoPaidInDb(uid, profileId, target, checked, todayISO())
-      .then(() => notify(`Pasivo marcado como ${checked ? 'Pagado' : 'Activo'}`, 'success'))
+      .then(() => {
+        trackEvent('elemento_modificado', {
+          modulo: 'pasivos',
+          accion: checked ? 'marcar_pagado' : 'marcar_activo',
+          modo: 'cloud',
+        });
+        notify(`Pasivo marcado como ${checked ? 'Pagado' : 'Activo'}`, 'success');
+      })
       .catch(() => notify('No se pudo actualizar el pasivo.', 'error'));
   };
 
@@ -593,12 +800,26 @@ export default function App() {
 
     if (!isCloud) {
       setData(batchAddLocalRecords(profileId, entries));
+      trackEvent('elemento_creado', {
+        modulo: moduleKey,
+        accion: 'autorellenar',
+        cantidad: entries.length,
+        modo: 'local',
+      });
       notify(`${generated.length} registros generados en ${moduleKey}`, 'success');
       return;
     }
 
     void batchCreateRecordsInDb(uid, profileId, entries)
-      .then(() => notify(`${generated.length} registros generados en ${moduleKey}`, 'success'))
+      .then(() => {
+        trackEvent('elemento_creado', {
+          modulo: moduleKey,
+          accion: 'autorellenar',
+          cantidad: entries.length,
+          modo: 'cloud',
+        });
+        notify(`${generated.length} registros generados en ${moduleKey}`, 'success');
+      })
       .catch(() => notify('No se pudieron generar los registros.', 'error'));
   };
 
@@ -705,6 +926,12 @@ export default function App() {
         nextData = batchAddLocalRecords(profileId, plan.newBudgets);
       }
       setData(nextData);
+      trackEvent('elemento_creado', {
+        modulo: 'presupuestos',
+        accion: 'factura_ia',
+        cantidad: plan.budgetUpdates.length + plan.newBudgets.length,
+        modo: 'local',
+      });
       notify(`Factura de "${comercio}" aplicada a tus presupuestos`, 'success');
       return;
     }
@@ -715,6 +942,12 @@ export default function App() {
     if (plan.newBudgets.length > 0) {
       await batchCreateRecordsInDb(uid, profileId, plan.newBudgets);
     }
+    trackEvent('elemento_creado', {
+      modulo: 'presupuestos',
+      accion: 'factura_ia',
+      cantidad: plan.budgetUpdates.length + plan.newBudgets.length,
+      modo: 'cloud',
+    });
     notify(`Factura de "${comercio}" sincronizada en tus presupuestos`, 'success');
   };
 
@@ -725,10 +958,22 @@ export default function App() {
     if (entries.length === 0) return;
     if (!isCloud) {
       setData(batchAddLocalRecords(profileId, entries));
+      trackEvent('elemento_creado', {
+        modulo: 'inversion',
+        accion: 'proyecto_ia',
+        cantidad: entries.length,
+        modo: 'local',
+      });
       notify(`Proyecto "${projectName}" cargado (${entries.length} registros)`, 'success');
       return;
     }
     await batchCreateRecordsInDb(uid, profileId, entries);
+    trackEvent('elemento_creado', {
+      modulo: 'inversion',
+      accion: 'proyecto_ia',
+      cantidad: entries.length,
+      modo: 'cloud',
+    });
     notify(`Proyecto "${projectName}" sincronizado (${entries.length} registros)`, 'success');
   };
 
@@ -826,6 +1071,7 @@ export default function App() {
         }}
         onOpenExcel={() => setExcelModalOpen(true)}
         onRequestReset={requestResetAll}
+        notificationAlertCount={activeAlertCount}
         drawerOpen={drawerOpen}
         onCloseDrawer={() => setDrawerOpen(false)}
       />
@@ -892,6 +1138,28 @@ export default function App() {
           <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
             <button
               type="button"
+              data-testid="header-notifications-btn"
+              onClick={() => handleSelectTab('notificaciones')}
+              aria-label={
+                activeAlertCount > 0
+                  ? `Abrir centro de notificaciones (${activeAlertCount} alertas activas)`
+                  : 'Abrir centro de notificaciones'
+              }
+              className={`min-h-[38px] px-3 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer border ${
+                activeTab === 'notificaciones'
+                  ? 'bg-[#2e453a] border-[#bfdd31]/50 text-[#bfdd31]'
+                  : 'bg-[#17201c] hover:bg-[#2e453a]/60 border-[#2e453a] text-[#e3ece8]'
+              }`}
+            >
+              <Bell className="w-4 h-4 text-[#bfdd31] shrink-0" />
+              {activeAlertCount > 0 && (
+                <span className="font-mono tabular-nums font-bold text-[#bfdd31]">
+                  {activeAlertCount}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
               onClick={() => setProfileManagerOpen(true)}
               className="px-3 py-2 bg-[#17201c] hover:bg-[#2e453a]/60 border border-[#2e453a] text-[#e3ece8] rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
@@ -947,6 +1215,122 @@ export default function App() {
                   activeProfile={activeProfile}
                   onApplyReceiptPlan={handleApplyReceiptPlan}
                   onApplyInvestmentRecords={handleApplyInvestmentRecords}
+                  onNavigate={handleSelectTab}
+                />
+              )}
+
+              {activeTab === 'notificaciones' && (
+                <NotificationsView
+                  activeProfile={activeProfile}
+                  data={data}
+                  settings={notificationSettings}
+                  capabilities={deviceNotifCaps}
+                  history={notificationHistory}
+                  onUpdateSettings={handleUpdateNotificationSettings}
+                  onRequestPermission={async () => {
+                    const perm = await requestOsNotificationPermission();
+                    setDeviceNotifCaps(detectDeviceCapabilities());
+                    if (perm === 'granted') {
+                      notify('Notificaciones activadas en este dispositivo', 'success');
+                      const welcome: EvaluatedAlert = {
+                        id: 'os-activated',
+                        dedupeKey: `os-activated:${Date.now()}`,
+                        category: 'sistema',
+                        severity: 'success',
+                        title: 'Zai Analytics · Alertas activadas',
+                        body: `Recibirás notificaciones configuradas para "${activeProfile.name}" en este dispositivo.`,
+                        targetTab: 'notificaciones',
+                        tag: 'zai-welcome',
+                      };
+                      const res = await dispatchSystemNotification(
+                        welcome,
+                        notificationSettings,
+                        handleSelectTab
+                      );
+                      appendHistoryItems([res.historyItem]);
+                    } else if (perm === 'denied') {
+                      notify(
+                        'Permiso denegado en el navegador. Actívalo desde el candado de la barra de direcciones.',
+                        'error'
+                      );
+                    } else {
+                      notify('Permiso de notificaciones pendiente.', 'info');
+                    }
+                  }}
+                  onSendTestNotification={async () => {
+                    const testAlert: EvaluatedAlert = {
+                      id: 'test-notif',
+                      dedupeKey: `test:${Date.now()}`,
+                      category: 'sistema',
+                      severity: 'info',
+                      title: 'Zai Analytics · Notificación de prueba',
+                      body: `Tus alertas de "${activeProfile.name}" están listas para avisarte en PC y celular.`,
+                      targetTab: 'notificaciones',
+                      tag: 'zai-test-notification',
+                    };
+                    const res = await dispatchSystemNotification(
+                      testAlert,
+                      notificationSettings,
+                      handleSelectTab
+                    );
+                    appendHistoryItems([res.historyItem]);
+                    notify(
+                      res.deliveredVia === 'os'
+                        ? 'Notificación enviada al sistema del dispositivo'
+                        : 'Notificación de prueba registrada (activa el permiso para verla fuera de la app)',
+                      'success'
+                    );
+                  }}
+                  onSendSingleAlert={async (alert) => {
+                    const res = await dispatchSystemNotification(
+                      alert,
+                      notificationSettings,
+                      handleSelectTab
+                    );
+                    appendHistoryItems([res.historyItem]);
+                    notify(
+                      res.deliveredVia === 'os'
+                        ? `Notificación "${alert.title}" enviada al dispositivo`
+                        : `Alerta "${alert.title}" registrada en el historial`,
+                      'info'
+                    );
+                  }}
+                  onEvaluateAndSendAll={async () => {
+                    clearSentDedupeKeys(activeProfileId);
+                    const alerts = evaluateFinancialAlerts(
+                      data,
+                      notificationSettings,
+                      activeProfile.currencySymbol || '$'
+                    );
+                    if (alerts.length === 0) {
+                      notify('No hay alertas activas según tu configuración actual.', 'info');
+                      return;
+                    }
+                    const items: NotificationHistoryItem[] = [];
+                    for (const alert of alerts.slice(0, 5)) {
+                      markDedupeKeySent(activeProfileId, alert.dedupeKey);
+                      const res = await dispatchSystemNotification(
+                        alert,
+                        notificationSettings,
+                        handleSelectTab
+                      );
+                      items.push(res.historyItem);
+                    }
+                    appendHistoryItems(items);
+                    notify(
+                      `${items.length} notificación(es) enviada(s) correctamente`,
+                      'success'
+                    );
+                  }}
+                  onMarkAllRead={() => {
+                    const updated = notificationHistory.map((h) => ({ ...h, read: true }));
+                    setNotificationHistory(saveNotificationHistory(activeProfileId, updated));
+                  }}
+                  onClearHistory={() => {
+                    setNotificationHistory(saveNotificationHistory(activeProfileId, []));
+                    clearSentDedupeKeys(activeProfileId);
+                    notify('Historial de notificaciones limpiado', 'info');
+                  }}
                   onNavigate={handleSelectTab}
                 />
               )}
@@ -1029,11 +1413,15 @@ export default function App() {
                   onSaveTemplate={(updated) => {
                     if (!isCloud) {
                       setTemplates(saveLocalTemplate(profileId, updated));
+                      trackEvent('elemento_modificado', { modulo: 'plantillas', modo: 'local' });
                       notify('Plantilla guardada en el navegador', 'success');
                       return;
                     }
                     void saveTemplateInDb(uid, profileId, updated, true)
-                      .then(() => notify('Plantilla guardada en el perfil', 'success'))
+                      .then(() => {
+                        trackEvent('elemento_modificado', { modulo: 'plantillas', modo: 'cloud' });
+                        notify('Plantilla guardada en el perfil', 'success');
+                      })
                       .catch(() => notify('No se pudo guardar la plantilla.', 'error'));
                   }}
                   onCreateTemplate={() => {
@@ -1051,11 +1439,15 @@ export default function App() {
                     setActiveTemplateId(fresh.id);
                     if (!isCloud) {
                       setTemplates(saveLocalTemplate(profileId, fresh));
+                      trackEvent('elemento_creado', { modulo: 'plantillas', modo: 'local' });
                       notify('Nueva plantilla creada', 'info');
                       return;
                     }
                     void saveTemplateInDb(uid, profileId, fresh, false)
-                      .then(() => notify('Nueva plantilla creada', 'info'))
+                      .then(() => {
+                        trackEvent('elemento_creado', { modulo: 'plantillas', modo: 'cloud' });
+                        notify('Nueva plantilla creada', 'info');
+                      })
                       .catch(() => notify('No se pudo crear la plantilla.', 'error'));
                   }}
                   onDeleteTemplate={(id) => {

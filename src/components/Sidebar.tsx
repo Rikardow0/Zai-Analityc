@@ -23,6 +23,7 @@ import {
   Cloud,
   Loader2,
   Bot,
+  Bell,
 } from 'lucide-react';
 import type { FinancialProfile, ProfileType, TabId, UserAccount } from '../types/finance';
 import type { StorageMode } from '../services/localWorkspaceService';
@@ -42,6 +43,7 @@ interface SidebarProps {
   onSignOut: () => void;
   onOpenExcel: () => void;
   onRequestReset: () => void;
+  notificationAlertCount?: number;
   drawerOpen: boolean;
   onCloseDrawer: () => void;
 }
@@ -62,6 +64,7 @@ export const NAV_ITEMS: Array<{
   { id: 'objetivos', label: 'Objetivos', shortLabel: 'Metas', icon: Target },
   { id: 'economia', label: 'Economía y Simuladores', shortLabel: 'Economía', icon: Calculator },
   { id: 'autorellenado', label: 'Motor Autorellenado', shortLabel: 'Plantillas', icon: Sparkles },
+  { id: 'notificaciones', label: 'Notificaciones', shortLabel: 'Alertas', icon: Bell },
 ];
 
 const PROFILE_ICON: Record<ProfileType, React.ComponentType<{ className?: string }>> = {
@@ -92,6 +95,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSignOut,
   onOpenExcel,
   onRequestReset,
+  notificationAlertCount = 0,
   drawerOpen,
   onCloseDrawer,
 }) => {
@@ -253,7 +257,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       isActive ? 'text-[#bfdd31]' : 'text-[#98aba2]'
                     }`}
                   />
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate flex-1">{item.label}</span>
+                  {item.id === 'notificaciones' && notificationAlertCount > 0 && (
+                    <span className="text-[11px] font-mono tabular-nums font-bold text-[#bfdd31] shrink-0">
+                      {notificationAlertCount}
+                    </span>
+                  )}
                 </button>
               );
             })}

@@ -16,7 +16,8 @@ export type TabId =
   | 'trading'
   | 'objetivos'
   | 'economia'
-  | 'autorellenado';
+  | 'autorellenado'
+  | 'notificaciones';
 
 export interface BaseRecord {
   id: string;

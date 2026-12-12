@@ -8,7 +8,7 @@ import React, {
   useState,
 } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { auth, googleProvider } from '../firebase';
+import { auth, googleProvider, trackEvent } from '../firebase';
 import type { CurrencyCode, FinancialProfile, ProfileType, UserAccount } from '../types/finance';
 import {
   linkGoogleAccountWithPopup,
@@ -507,12 +507,24 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           )
         );
         setLocalActiveProfileId(created.id);
+        trackEvent('elemento_creado', {
+          modulo: 'perfiles',
+          tipo: input.profileType,
+          moneda: input.currencyCode,
+          modo: 'cloud',
+        });
         return created;
       }
       if (storageMode === 'local') {
         const { created, profiles: nextProfiles } = createLocalProfile(input);
         setProfiles(nextProfiles);
         setLocalActiveProfileId(created.id);
+        trackEvent('elemento_creado', {
+          modulo: 'perfiles',
+          tipo: input.profileType,
+          moneda: input.currencyCode,
+          modo: 'local',
+        });
         return created;
       }
       throw new Error('Sesión no iniciada');
@@ -532,11 +544,23 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     ) => {
       if (storageMode === 'cloud' && userUid) {
         await updateProfileInDb(userUid, profileId, input);
+        trackEvent('elemento_modificado', {
+          modulo: 'perfiles',
+          tipo: input.profileType,
+          moneda: input.currencyCode,
+          modo: 'cloud',
+        });
         return;
       }
       if (storageMode === 'local') {
         const nextProfiles = updateLocalProfile(profileId, input);
         setProfiles(nextProfiles);
+        trackEvent('elemento_modificado', {
+          modulo: 'perfiles',
+          tipo: input.profileType,
+          moneda: input.currencyCode,
+          modo: 'local',
+        });
         return;
       }
       throw new Error('Sesión no iniciada');
@@ -548,11 +572,13 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     async (profileId: string, notes: string) => {
       if (storageMode === 'cloud' && userUid) {
         await updateProfileBananaNotesInDb(userUid, profileId, notes);
+        trackEvent('elemento_modificado', { modulo: 'notas', modo: 'cloud' });
         return;
       }
       if (storageMode === 'local') {
         const nextProfiles = updateLocalBananaNotes(profileId, notes);
         setProfiles(nextProfiles);
+        trackEvent('elemento_modificado', { modulo: 'notas', modo: 'local' });
       }
     },
     [storageMode, userUid]

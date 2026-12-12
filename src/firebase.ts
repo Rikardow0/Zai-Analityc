@@ -1,4 +1,5 @@
 import { getApp, getApps, initializeApp } from 'firebase/app';
+import { getAnalytics, isSupported, logEvent, type Analytics } from 'firebase/analytics';
 import {
   browserPopupRedirectResolver,
   getAuth,
@@ -14,10 +15,57 @@ import {
   initializeFirestore,
   type Firestore,
 } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
+import firebaseAppletConfig from '../firebase-applet-config.json';
+
+export const firebaseConfig = {
+  ...firebaseAppletConfig,
+  measurementId: 'PEGA_AQUI_EL_G_DE_ESTA_APP',
+};
 
 export const firebaseApp =
   getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+
+let analyticsInstance: Analytics | null = null;
+
+function isConfiguredMeasurementId(id: string | undefined): boolean {
+  const value = (id ?? '').trim();
+  return value.length > 0 && value !== 'PEGA_AQUI_EL_G_DE_ESTA_APP';
+}
+
+export const analyticsReady: Promise<Analytics | null> = (async () => {
+  if (typeof window === 'undefined') return null;
+  try {
+    const supported = await isSupported();
+    if (!supported || !isConfiguredMeasurementId(firebaseConfig.measurementId)) {
+      return null;
+    }
+    analyticsInstance = getAnalytics(firebaseApp);
+    logEvent(analyticsInstance, 'app_abierta', { origen: 'EnCeros' });
+    return analyticsInstance;
+  } catch {
+    return null;
+  }
+})();
+
+export function trackEvent(
+  eventName: string,
+  params?: Record<string, string | number | boolean>
+): void {
+  if (typeof window === 'undefined') return;
+  const emit = (instance: Analytics | null) => {
+    if (!instance) return;
+    try {
+      logEvent(instance, eventName, params);
+    } catch {
+      // Ignore analytics failures (e.g. ad blockers or restricted environments)
+    }
+  };
+  if (analyticsInstance) {
+    emit(analyticsInstance);
+    return;
+  }
+  void analyticsReady.then(emit);
+}
 
 function createFirestoreInstance(): Firestore {
   try {
@@ -45,7 +93,7 @@ function createAuthInstance(): Auth {
   }
 }
 
-// Connect explicitly to the provisioned named Firestore database with auto long-polling.
+// Connect explicitly to the provisioned named Firestore database with forced long-polling.
 export const db = createFirestoreInstance();
 export const auth = createAuthInstance();
 

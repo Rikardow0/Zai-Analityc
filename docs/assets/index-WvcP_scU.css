@@ -93,6 +93,7 @@
     --color-yellow-300: oklch(90.5% .182 98.111);
     --color-yellow-400: oklch(85.2% .199 91.936);
     --color-yellow-500: oklch(79.5% .184 86.047);
+    --color-sky-300: oklch(82.8% .111 230.318);
     --color-black: #000;
     --color-white: #fff;
     --spacing: .25rem;
@@ -752,6 +753,10 @@
     margin-left: calc(var(--spacing) * -2);
   }
 
+  .ml-1\.5 {
+    margin-left: calc(var(--spacing) * 1.5);
+  }
+
   .ml-auto {
     margin-left: auto;
   }
@@ -852,6 +857,10 @@
     height: calc(var(--spacing) * 8);
   }
 
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
@@ -940,12 +949,24 @@
     max-height: 92dvh;
   }
 
+  .max-h-\[380px\] {
+    max-height: 380px;
+  }
+
   .max-h-\[400px\] {
     max-height: 400px;
   }
 
+  .min-h-\[38px\] {
+    min-height: 38px;
+  }
+
   .min-h-\[40px\] {
     min-height: 40px;
+  }
+
+  .min-h-\[42px\] {
+    min-height: 42px;
   }
 
   .min-h-\[44px\] {
@@ -1154,6 +1175,16 @@
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
 
+  .translate-x-1 {
+    --tw-translate-x: var(--spacing);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
+  .translate-x-5\.5 {
+    --tw-translate-x: calc(var(--spacing) * 5.5);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+
   .-translate-y-1\/2 {
     --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -1307,6 +1338,12 @@
     gap: calc(var(--spacing) * 8);
   }
 
+  :where(.space-y-0\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * .5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * .5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
   :where(.space-y-1 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
@@ -1353,6 +1390,10 @@
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  .gap-x-1\.5 {
+    column-gap: calc(var(--spacing) * 1.5);
   }
 
   .gap-x-2 {
@@ -1530,6 +1571,10 @@
     border-color: oklab(36.7601% -.0330378 .00982305 / .8);
   }
 
+  .border-\[\#bfdd31\] {
+    border-color: #bfdd31;
+  }
+
   .border-\[\#bfdd31\]\/25 {
     border-color: oklab(84.6827% -.0919949 .162205 / .25);
   }
@@ -1700,6 +1745,10 @@
     background-color: oklab(18.5089% -.00859513 .00163995 / .5);
   }
 
+  .bg-\[\#0f1412\]\/60 {
+    background-color: oklab(18.5089% -.00859513 .00163995 / .6);
+  }
+
   .bg-\[\#0f1412\]\/70 {
     background-color: oklab(18.5089% -.00859513 .00163995 / .7);
   }
@@ -1730,6 +1779,10 @@
 
   .bg-\[\#2e453a\]\/60 {
     background-color: oklab(36.7601% -.0330378 .00982305 / .6);
+  }
+
+  .bg-\[\#98aba2\] {
+    background-color: #98aba2;
   }
 
   .bg-\[\#17201c\] {
@@ -2135,6 +2188,10 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
 
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+
   .pl-7 {
     padding-left: calc(var(--spacing) * 7);
   }
@@ -2157,6 +2214,10 @@
 
   .font-mono {
     font-family: var(--font-mono);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
   }
 
   .text-2xl {
@@ -2373,6 +2434,10 @@
 
   .text-red-500 {
     color: var(--color-red-500);
+  }
+
+  .text-sky-300 {
+    color: var(--color-sky-300);
   }
 
   .text-transparent {
@@ -2863,6 +2928,10 @@
       color: #0f1412;
     }
 
+    .hover\:text-\[\#bfdd31\]:hover {
+      color: #bfdd31;
+    }
+
     .hover\:text-red-300:hover {
       color: var(--color-red-300);
     }
@@ -2938,6 +3007,10 @@
     cursor: wait;
   }
 
+  .disabled\:opacity-45:disabled {
+    opacity: .45;
+  }
+
   .disabled\:opacity-50:disabled {
     opacity: .5;
   }
@@ -2989,6 +3062,10 @@
 
     .sm\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .sm\:flex-col {
